@@ -164,7 +164,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
 
 function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCredentials }) {
   const navigate = useNavigate()
-  const { state, error, hostOnline, online, connected, refetch } = useLiveGame(sessionId, 'player', creds)
+  const { state, error, hostOnline, connected, refetch } = useLiveGame(sessionId, 'player', creds)
 
   useEffect(() => {
     if (!state) return
@@ -220,7 +220,7 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
               transition={{ delay: Math.min(i * 0.03, 0.6), type: 'spring', stiffness: 400, damping: 18 }}
               className="glass flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm font-semibold"
             >
-              <PlayerAvatar avatar={p.avatar} size="xs" online={online.has(p.id)} />
+              <PlayerAvatar avatar={p.avatar} size="xs" />
               {p.nickname}
             </motion.span>
           ))}
@@ -253,7 +253,7 @@ export function ConnectionPill({ connected }: { connected: boolean }) {
         'flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold',
         connected ? 'bg-success/15 text-success' : 'bg-warning/15 text-warning',
       )}
-      title={connected ? 'Live connection' : 'Reconnecting — updates continue via polling'}
+      title={connected ? 'Connected — the game updates automatically' : 'Connection lost — retrying'}
     >
       {connected ? <Wifi className="size-3.5" /> : <WifiOff className="size-3.5" />}
       {connected ? 'Live' : 'Reconnecting'}

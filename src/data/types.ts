@@ -99,8 +99,10 @@ export interface PlayerSummary {
   nickname: string
   avatar: string
   team: number | null
+  // host only
   score?: number | null
   last_seen_at?: string | null
+  online?: boolean
   submitted?: boolean | null
 }
 
@@ -200,6 +202,8 @@ export interface SessionInfo {
   end_reason: EndReason | null
   expires_at: string
   player_count: number
+  /** Whether the host screen polled in the last 45 s (always true for the host). */
+  host_online?: boolean
 }
 
 export interface MeInfo {
@@ -214,14 +218,38 @@ export interface MeInfo {
 
 export interface GameState {
   server_now: string
+  /** Changes whenever this client must refetch the full state (see PollState). */
+  version: string
   role: 'host' | 'player'
   session: SessionInfo
   round: RoundState | null
   me: MeInfo | null
   leaderboard: LeaderboardEntry[] | null
   teams: TeamStanding[] | null
+  /** Host: everyone, in join order. Player: the 48 most recent arrivals, newest first. */
   players: PlayerSummary[]
   rounds: { id: string; index: number; kind: RoundKind; status: RoundStatus }[] | null
+}
+
+/**
+ * The small, frequent read (`poll_player_state` / `poll_host_state`).
+ * When `version` differs from the cached GameState's, refetch the full state;
+ * otherwise merge the counters. Absent keys mean "not applicable".
+ */
+export interface PollState {
+  server_now: string
+  version: string
+  status: SessionStatus
+  player_count: number
+  round_id?: string
+  answered_count?: number
+  eligible_count?: number
+  live_counts?: { a: number; b: number }
+  submission_count?: number
+  /** player poll only */
+  host_online?: boolean
+  /** host poll only */
+  online_count?: number
 }
 
 export interface PinLookup {

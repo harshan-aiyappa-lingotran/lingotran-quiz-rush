@@ -1,5 +1,5 @@
 import { rpc } from './rpc'
-import type { GameState, HostDashboard, SessionSettings } from './types'
+import type { GameState, HostDashboard, PollState, SessionSettings } from './types'
 
 // Host-only RPCs. Each one is authorised in the database (auth.uid() must be
 // the session's host); the client never decides who is allowed to do what.
@@ -19,6 +19,8 @@ export function createSession(input: {
 }
 
 export const getHostState = (sessionId: string) => rpc<GameState>('get_host_state', { p_session_id: sessionId })
+/** Cheap read polled about every second; see PollState. */
+export const pollHostState = (sessionId: string) => rpc<PollState>('poll_host_state', { p_session_id: sessionId })
 export const openLobby = (sessionId: string) => rpc('open_lobby', { p_session_id: sessionId })
 export const startSession = (sessionId: string) => rpc('start_session', { p_session_id: sessionId })
 export const closeSubmissions = (sessionId: string) => rpc('close_submissions', { p_session_id: sessionId })

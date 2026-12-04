@@ -208,6 +208,97 @@ describe.skipIf(!configured)('QuizRush on a live Supabase project', () => {
     await call(host, 'end_session', { p_session_id: g.session_id })
   })
 
+  it('polling: small reads, versions, presence; votes are not broadcast', async () => {
+    const g = await newGame('this-or-that', { rounds: 2, duration_seconds: 30 })
+    const a = await join(g.pin, 'Poll A')
+    const b = await join(g.pin, 'Poll B')
+    const poll = async (p: Player) => (await call(p.client, 'poll_player_state', creds(p))).data!
+    const hostPoll = async () => (await call(host, 'poll_host_state', { p_session_id: g.session_id })).data!
+
+    const p0 = await poll(a)
+    expect(p0.version).toBe((await view(a)).version)
+    expect(p0.player_count).toBe(2)
+    expect(JSON.stringify(p0).length).toBeLessThan(400)
+    expect((await call(a.client, 'poll_player_state', { ...creds(a), p_token: 'z'.repeat(48) })).error).not.toBeNull()
+    expect((await call(intruder, 'poll_host_state', { p_session_id: g.session_id })).error).not.toBeNull()
+    expect((await call(a.client, 'poll_host_state', { p_session_id: g.session_id })).error).not.toBeNull()
+
+    // Presence comes from polls, not Realtime.
+    const h0 = await hostPoll()
+    expect(h0.online_count).toBe(2)
+    expect(h0.version).toBe((await hostState(g.session_id)).version)
+    expect((await poll(a)).host_online).toBe(true)
+
+    // A join changes the host's version (new roster) but not the players'.
+    const c = await join(g.pin, 'Poll C')
+    expect((await hostPoll()).version).not.toBe(h0.version)
+    const p1 = await poll(a)
+    expect(p1.version).toBe(p0.version)
+    expect(p1.player_count).toBe(3)
+
+    const watcher = newClient()
+    const events: string[] = []
+    const channel = watcher.channel(`quizrush:${g.session_id}`, { config: { private: false } })
+    channels.push({ client: watcher, channel })
+    await new Promise<void>((resolve, reject) => {
+      for (const event of ['progress', 'state', 'players']) channel.on('broadcast', { event }, () => events.push(event))
+      channel.subscribe((status) => {
+        if (status === 'SUBSCRIBED') resolve()
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') reject(new Error(status))
+      })
+    })
+
+    await call(host, 'start_session', { p_session_id: g.session_id })
+    const round = (await view(a)).round
+    await shiftRound(round.id, { opensAgoMs: 1000 })
+    const before = await poll(a)
+    await call(b.client, 'submit_vote', { ...creds(b), p_round_id: round.id, p_choice: 'a' })
+    const after = await poll(a)
+    expect(after.version).toBe(before.version) // counters only
+    expect(after.answered_count).toBe(1)
+    expect(after.live_counts).toEqual({ a: 1, b: 0 })
+
+    await call(a.client, 'submit_vote', { ...creds(a), p_round_id: round.id, p_choice: 'b' })
+    await call(c.client, 'submit_vote', { ...creds(c as Player), p_round_id: round.id, p_choice: 'b' })
+    const revealed = await poll(a) // everyone answered: this read reveals the round
+    expect(revealed.version).not.toBe(before.version)
+    expect((await view(a)).round.status).toBe('revealed')
+    for (let i = 0; i < 20 && !events.includes('state'); i++) await sleep(250)
+    expect(events).toContain('state')
+    expect(events).not.toContain('progress')
+    await call(host, 'end_session', { p_session_id: g.session_id })
+  })
+
+  it('concurrent reads and votes at a deadline do not deadlock', async () => {
+    const g = await newGame('this-or-that', { rounds: 1, duration_seconds: 30 })
+    const players: Player[] = []
+    for (let i = 0; i < 6; i++) players.push((await join(g.pin, `Rush ${i}`)) as Player)
+    await call(host, 'start_session', { p_session_id: g.session_id })
+    const round = (await view(players[0])).round
+    await shiftRound(round.id, { opensAgoMs: 1000, endsInMs: 600 })
+
+    // Votes, polls, full reads and host reads all racing the reveal.
+    const results = await Promise.all([
+      ...players.map((p, i) => call(p.client, 'submit_vote', { ...creds(p), p_round_id: round.id, p_choice: i % 2 ? 'a' : 'b' })),
+      ...Array.from({ length: 4 }, () => players.map((p) => call(p.client, 'poll_player_state', creds(p)))).flat(),
+      ...players.map((p) => call(p.client, 'get_player_state', creds(p))),
+      call(host, 'poll_host_state', { p_session_id: g.session_id }),
+      call(host, 'get_host_state', { p_session_id: g.session_id }),
+      sleep(700).then(() => Promise.all(players.map((p) => call(p.client, 'poll_player_state', creds(p))))),
+    ])
+    const errors = results.flat().map((r) => r.error).filter((e): e is string => Boolean(e))
+    expect(errors.filter((e) => /deadlock|could not serialize|canceling statement/i.test(e))).toEqual([])
+    // Late votes may be refused once the round is revealed; nothing else may fail.
+    expect(errors.filter((e) => !/round_closed|time_up|already_answered/.test(e))).toEqual([])
+
+    for (let i = 0; i < 20; i++) {
+      if ((await view(players[0])).round.status === 'revealed') break
+      await sleep(300)
+    }
+    expect((await view(players[0])).round.status).toBe('revealed')
+    await call(host, 'end_session', { p_session_id: g.session_id })
+  })
+
   // ---------------------------------------------------------------------------
   describe('Would You Rather — full round cycle', () => {
     let g: { session_id: string; pin: string }

@@ -1,5 +1,5 @@
 import { assertOk, rpc } from './rpc'
-import type { GameState, JoinResult, PinLookup, PlayerCredentials, PublicLeaderboard, SessionResults } from './types'
+import type { GameState, JoinResult, PinLookup, PlayerCredentials, PollState, PublicLeaderboard, SessionResults } from './types'
 
 // Player RPCs. Players have no account: their identity is the player id plus
 // a random secret token returned once by join_session and kept on the device.
@@ -29,6 +29,8 @@ export async function joinSession(pin: string, nickname: string, avatar: string)
 const creds = (c: PlayerCredentials) => ({ p_session_id: c.sessionId, p_player_id: c.playerId, p_token: c.token })
 
 export const getPlayerState = (c: PlayerCredentials) => rpc<GameState>('get_player_state', creds(c))
+/** Cheap read polled every couple of seconds; see PollState. */
+export const pollPlayerState = (c: PlayerCredentials) => rpc<PollState>('poll_player_state', creds(c))
 export const leaveSession = (c: PlayerCredentials) => rpc('leave_session', creds(c))
 
 export const submitVote = (c: PlayerCredentials, roundId: string, choice: string) =>
