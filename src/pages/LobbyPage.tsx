@@ -249,14 +249,15 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
 export function ConnectionPill({ connected }: { connected: boolean }) {
   return (
     <span
+      role="status"
       className={cn(
         'flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold',
         connected ? 'bg-success/15 text-success' : 'bg-warning/15 text-warning',
       )}
       title={connected ? 'Connected — the game updates automatically' : 'Connection lost — retrying'}
     >
-      {connected ? <Wifi className="size-3.5" /> : <WifiOff className="size-3.5" />}
-      {connected ? 'Live' : 'Reconnecting'}
+      {connected ? <Wifi className="size-3.5" aria-hidden /> : <WifiOff className="size-3.5" aria-hidden />}
+      {connected ? 'Online' : 'Reconnecting'}
     </span>
   )
 }

@@ -7,7 +7,8 @@ import type { CluesContent, DiscussionContent, GameState, GuessContent, LieConte
 import { pollPrompt } from './PlayerRound'
 
 /** Presenter (big screen) view of the live round, per engine. Never shows answers. */
-export function HostRound({ state }: { state: GameState }) {
+/** `promptOnly`: on the reveal screen, show just the question; ResultReveal shows the options with counts. */
+export function HostRound({ state, promptOnly = false }: { state: GameState; promptOnly?: boolean }) {
   const round = state.round!
   const s = state.session
   const engine = s.mode.engine
@@ -44,6 +45,7 @@ export function HostRound({ state }: { state: GameState }) {
     }
     case 'lie': {
       const c = round.content as unknown as LieContent
+      if (promptOnly) return null
       return (
         <QuestionCard eyebrow="Two truths and a lie" roundIndex={round.index} roundCount={s.round_count} prompt="Which one is the lie?" size="lg">
           <ol className="mx-auto flex max-w-3xl flex-col gap-3 text-left">
@@ -60,11 +62,13 @@ export function HostRound({ state }: { state: GameState }) {
       return (
         <div className="flex flex-col gap-5">
           <QuestionCard roundIndex={round.index} roundCount={s.round_count} prompt={c.prompt} visual={c.visual} size="xl" />
-          <div className="grid gap-3 md:grid-cols-2">
-            {c.options.map((opt, i) => (
-              <AnswerOption key={i} index={i} label={opt} />
-            ))}
-          </div>
+          {!promptOnly && (
+            <div className="grid gap-3 md:grid-cols-2">
+              {c.options.map((opt, i) => (
+                <AnswerOption key={i} index={i} label={opt} />
+              ))}
+            </div>
+          )}
         </div>
       )
     }

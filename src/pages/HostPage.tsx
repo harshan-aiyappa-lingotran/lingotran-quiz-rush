@@ -136,7 +136,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
                   <h2 className="text-center text-sm font-bold tracking-[0.25em] text-muted-foreground uppercase">
                     Round {round.index} results
                   </h2>
-                  {round.results?.type !== 'discussion' && round.results?.type !== 'poll' && <HostRound state={state} />}
+                  {round.results?.type !== 'discussion' && round.results?.type !== 'poll' && <HostRound state={state} promptOnly />}
                   <ResultReveal round={round} />
                 </>
               )}
