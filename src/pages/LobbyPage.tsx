@@ -84,7 +84,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
           <SessionStatusBadge session={s} />
         </div>
       </header>
-      <main className="pb-safe-corner mx-auto grid w-full max-w-7xl flex-1 gap-8 px-4 md:px-8 lg:grid-cols-[minmax(0,420px)_1fr] xl:grid-cols-[minmax(0,540px)_1fr]">
+      <main className="pb-safe-corner mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-8 px-4 md:px-8 lg:grid-cols-[minmax(0,420px)_1fr] xl:grid-cols-[minmax(0,540px)_1fr]">
         <motion.section
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
@@ -96,7 +96,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
             </p>
             <h1 className="mt-1 text-3xl font-black md:text-4xl">{s.title}</h1>
             <p className="mt-2 text-muted-foreground">
-              Join at <span className="font-semibold text-foreground">{url.replace(/^https?:\/\//, '').replace(/\/join.*$/, '/join')}</span>
+              Join at <span className="font-semibold text-foreground [overflow-wrap:anywhere]">{url.replace(/^https?:\/\//, '').replace(/\/join.*$/, '/join')}</span>
             </p>
           </div>
           <RoomCodeDisplay pin={s.pin} size="xl" />

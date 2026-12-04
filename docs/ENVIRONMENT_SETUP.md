@@ -130,10 +130,15 @@ throwaway hosts and delete them afterwards.
 | `controls.spec.ts` | Lobby and host controls, cancelling, and that no button sits under the "Powered by Netlify" badge |
 
 ```bash
-npm run build && npx vite preview --port 5391 --host 127.0.0.1   # test the production build…
+# test the production build…
+VITE_PUBLIC_SITE_URL=https://lingotran-quiz-rush.netlify.app npm run build
+npx vite preview --port 5391 --host 127.0.0.1
 E2E_BASE_URL=http://127.0.0.1:5391 npm run test:e2e
 E2E_BASE_URL=https://lingotran-quiz-rush.netlify.app npm run test:e2e   # …or the live site
 ```
+
+Build with the live `VITE_PUBLIC_SITE_URL`, as above. The lobby then shows the same long join address as
+production, and the phone-width checks catch an address that doesn't fit; a `127.0.0.1` address hides that.
 
 With no `E2E_BASE_URL`, the tests start (or reuse) the dev server on port 5390. They run one game at a time
 and take about 10 minutes. The same advice applies as for the integration tests: run them outside live events.

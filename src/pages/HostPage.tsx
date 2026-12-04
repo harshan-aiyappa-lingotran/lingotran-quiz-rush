@@ -98,7 +98,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
         </Button>
       </header>
 
-      <div className="mx-auto grid w-full max-w-[1500px] flex-1 gap-6 px-4 pb-44 md:px-6 xl:pb-28 xl:grid-cols-[1fr_340px]">
+      <div className="mx-auto grid w-full max-w-[1500px] flex-1 grid-cols-1 gap-6 px-4 pb-44 md:px-6 xl:pb-28 xl:grid-cols-[1fr_340px]">
         <main className="flex min-w-0 flex-col gap-5">
           {/* Progress + timer strip */}
           {(stage === 'answering' || stage === 'get_ready') && round?.kind === 'discussion' && (

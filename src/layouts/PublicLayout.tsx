@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { BrandLogo, QuizRushMark } from '@/components/BrandLogo'
+import { BrandLogo } from '@/components/BrandLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/useAuth'
@@ -43,7 +43,6 @@ export function PublicFooter() {
     <footer className="mx-auto w-full max-w-7xl px-4 pt-10 pb-8 md:px-8">
       <div className="flex flex-col items-center justify-between gap-5 border-t border-border pt-6 sm:flex-row">
         <div className="flex flex-col items-center gap-1.5 sm:items-start">
-          <QuizRushMark size="sm" />
           <p className="text-xs text-muted-foreground">Break the Ice. Spark Connections. Have Fun.</p>
         </div>
         <div className="flex flex-col items-center gap-1.5 sm:items-end">

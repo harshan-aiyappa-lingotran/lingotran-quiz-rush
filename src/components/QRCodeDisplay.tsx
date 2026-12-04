@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import { Check, Link2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
-import { QuizRushMark } from './BrandLogo'
 
 /**
  * White, printable join card: QR code + short link, Lingotran branded.
@@ -45,7 +44,7 @@ export function QRCodeDisplay({ url, size = 220, className }: { url: string; siz
       initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
       transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-      className={cn('flex flex-col items-center gap-3 rounded-3xl border border-lingotran-100 bg-white p-4 text-navy-950 shadow-sm', className)}
+      className={cn('flex max-w-full flex-col items-center gap-3 rounded-3xl border border-lingotran-100 bg-white p-4 text-navy-950 shadow-sm', className)}
     >
       <div className="grid place-items-center" style={{ width: size, height: size }}>
         {dataUrl ? (
@@ -61,9 +60,8 @@ export function QRCodeDisplay({ url, size = 220, className }: { url: string; siz
         className="flex max-w-full items-center gap-1.5 rounded-full bg-lingotran-50 px-3 py-1 text-xs font-medium text-lingotran-900 ring-1 ring-lingotran-100 hover:bg-lingotran-100"
       >
         {copied ? <Check className="size-3.5" /> : <Link2 className="size-3.5" />}
-        <span className="truncate">{url.replace(/^https?:\/\//, '')}</span>
+        <span className="min-w-0 truncate">{url.replace(/^https?:\/\//, '')}</span>
       </button>
-      <QuizRushMark size="sm" tone="light" />
     </motion.div>
   )
 }

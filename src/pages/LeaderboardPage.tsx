@@ -60,7 +60,7 @@ export default function LeaderboardPage() {
           </p>
         </motion.div>
       ) : (
-        <div className="mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-[1fr_1fr]">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr]">
           <div className="flex flex-col justify-end">
             <WinnerPodium entries={data.leaderboard} />
           </div>

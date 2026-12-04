@@ -115,7 +115,7 @@ export default function ResultsPage() {
         <p className="text-center text-muted-foreground">No players took part in this game.</p>
       )}
 
-      <div className="mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-3">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
           {stats && (
             // Bento: the head-count large in brand purple, the other numbers around it
