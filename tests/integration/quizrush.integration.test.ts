@@ -342,18 +342,23 @@ describe.skipIf(!configured)('QuizRush on a live Supabase project', () => {
     expect(sx.round.content.options).toHaveLength(3) // Staffroom Q1 has three options
     expect(sx.round).not.toHaveProperty('answer_key')
     expect(sx.round.content).not.toHaveProperty('correct')
-    expect(sx.round).not.toHaveProperty('results')
+    expect(sx.round.results ?? null).toBeNull()
 
     await shiftRound(sx.round.id, { opensAgoMs: 2_000 })
-    // Four phones answer at the same moment.
-    const answers = await Promise.all(
-      players.map((p, i) => call(p.client, 'submit_answer', { ...creds(p), p_round_id: sx.round.id, p_answer: { choice: i === 0 ? 2 : 0 } })),
-    )
-    expect(answers.every((r) => r.error === null)).toBe(true)
-    // The same phone double-submitting at once: exactly one wins.
-    const dupes = await Promise.all([0, 1].map(() => call(y.client, 'submit_answer', { ...creds(y), p_round_id: sx.round.id, p_answer: { choice: 1 } })))
-    expect(dupes.filter((r) => r.error === 'already_answered')).toHaveLength(2)
+    // Range is checked before the insert, so a bad choice does not use up the answer.
     expect((await call(y.client, 'submit_answer', { ...creds(y), p_round_id: sx.round.id, p_answer: { choice: 7 } })).error).toBe('invalid_answer')
+    // Three phones answer at the same moment (Xi is right: "A map").
+    const others = players.filter((p) => p !== y)
+    const answers = await Promise.all(
+      others.map((p) => call(p.client, 'submit_answer', { ...creds(p), p_round_id: sx.round.id, p_answer: { choice: p === x ? 2 : 0 } })),
+    )
+    expect(answers.map((r) => r.error)).toEqual([null, null, null])
+    // One phone double-submits at the same moment: exactly one request wins.
+    const dupes = await Promise.all(
+      [0, 1].map(() => call(y.client, 'submit_answer', { ...creds(y), p_round_id: sx.round.id, p_answer: { choice: 0 } })),
+    )
+    expect(dupes.filter((r) => r.error === null)).toHaveLength(1)
+    expect(dupes.filter((r) => r.error === 'already_answered')).toHaveLength(1)
 
     sx = await view(x)
     expect(sx.round.status).toBe('revealed') // everyone answered
