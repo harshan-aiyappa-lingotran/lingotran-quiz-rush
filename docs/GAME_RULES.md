@@ -148,6 +148,8 @@ each value within limits, for example `speed_bonus_max` from 0 to 200. With `spe
   - `always`
   - `after_reveal`: while a round is revealed
   - `end`: only when the game is over
+- The setting also applies to `/leaderboard/<session id>` for anyone who isn't the host, such as a second screen that isn't signed in.
+- The host's own screens always show the scores, whatever the setting.
 - Everyone sees the final standings.
 - In team games, the results include team totals.
 

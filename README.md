@@ -73,6 +73,7 @@ Full setup steps are in [docs/ENVIRONMENT_SETUP.md](docs/ENVIRONMENT_SETUP.md).
 | `npm test` | Runs all tests. Integration tests are skipped when no test credentials are set. |
 | `npm run test:watch` | Runs the tests in watch mode |
 | `npm run test:integration` | Runs only the end-to-end database tests against a real Supabase project |
+| `npm run test:e2e` | Runs the Playwright browser tests (local dev server, or the live site with `E2E_BASE_URL`) |
 | `npm run db:push` | Applies the migrations to the linked Supabase project |
 
 ## Documentation
@@ -88,6 +89,9 @@ Full setup steps are in [docs/ENVIRONMENT_SETUP.md](docs/ENVIRONMENT_SETUP.md).
 
 ## Status
 
-- The app builds and the unit tests pass locally.
-- The integration suite has not run against the live project yet. It needs a test-only secret key; see [ENVIRONMENT_SETUP.md](docs/ENVIRONMENT_SETUP.md#integration-tests).
-- **Production deployment on Netlify has not been verified yet.** Follow [DEPLOYMENT.md](docs/DEPLOYMENT.md), then add the live URL here once the post-deploy checklist passes.
+- **Live:** https://lingotran-quiz-rush.netlify.app (Netlify Free, deployed from `main`), on a Supabase Free project.
+- The unit tests pass, and the integration suite passes against the live Supabase project. It needs a test-only
+  secret key; see [ENVIRONMENT_SETUP.md](docs/ENVIRONMENT_SETUP.md#integration-tests).
+- **Capacity:** up to 200 players per game. Load-tested on the live project with 200 players in one game and
+  400 across two games at once, with no errors. The numbers, and the monthly egress limit that matters most on
+  the Free plan, are in [ARCHITECTURE.md](docs/ARCHITECTURE.md#free-tier-capacity).

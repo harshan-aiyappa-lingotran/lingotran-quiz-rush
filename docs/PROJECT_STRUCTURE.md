@@ -26,7 +26,7 @@ lingotran-quiz-rush/
     ├── components/             Shared UI pieces (+ shadcn/ui primitives in ui/)
     ├── layouts/                Dashboard (signed-in) and public layouts
     ├── pages/                  One file per route
-    └── lib/utils.ts            Class-name helper
+    └── lib/                    Class-name helper, reload after a deploy, new-version prompt
 ```
 
 ## `src/data/`: Supabase access
@@ -41,7 +41,7 @@ lingotran-quiz-rush/
 | `catalog.ts` | Game modes, packs and questions (host content) |
 | `host.ts` | Host RPCs: create, start, reveal, next, pause, end, bonus, dashboard |
 | `player.ts` | Player RPCs: lookup PIN, join, state, vote, answer, statements, leave |
-| `playerStorage.ts` | Player id + token in `localStorage` for reconnecting |
+| `playerStorage.ts` | Player id + token for reconnecting: per tab (`sessionStorage`) and per browser (`localStorage`) |
 | `types.ts` | TypeScript types for every RPC payload |
 
 ## `src/game/`: game logic and views
@@ -63,7 +63,7 @@ lingotran-quiz-rush/
 |---|---|
 | `useAuth.tsx` | Auth context and the current host |
 | `useNow.ts` | Ticking server-synchronised "now" for countdowns |
-| `useLiveGame.ts` | Live host or player state: RPC fetch, realtime hints, presence, deadline refetches, polling fallback |
+| `useLiveGame.ts` | Live host or player state: a small version poll (players every 2 s, host every 1 s), a full refetch when the version changes, Realtime hints for the host, deadline timers |
 | `useHostActions.ts` | Host commands as mutations. Every command refetches state. |
 | `useSessionSignals.ts` | Lightweight realtime listener for leaderboard and results pages |
 

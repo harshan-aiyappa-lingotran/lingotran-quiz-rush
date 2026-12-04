@@ -15,6 +15,9 @@ Apply them in file-name order with `npm run db:push`.
 | `20261204000400_realtime.sql` | Broadcast triggers (`realtime.send` on `quizrush:<session_id>`) |
 | `20261204000500_retention.sql` | `private.cleanup()` and the hourly pg_cron job |
 | `20261204000600_seed_content.sql` | The 6 game modes and the 12 built-in packs (fixed UUIDs, safe to re-run) |
+| `20261204000700_statements_error_code.sql` | `submit_statements` reports length problems as `invalid_statements` |
+| `20261204000800_scale_polling.sql` | Polling for 200 players: presence tables, state versions, `poll_player_state` and `poll_host_state`, a short player roster, non-blocking clock transitions; removes the per-answer broadcasts |
+| `20261204000900_join_limits.sql` | Join limits sized for a whole room on one IP, with wrong PINs limited separately |
 
 Migrations only move forward. To undo a change, add a new migration that reverses it.
 
@@ -23,7 +26,7 @@ Migrations only move forward. To undo a change, add a new migration that reverse
 | Schema | Exposed by the API | Contents |
 |---|---|---|
 | `public` | Yes (behind RLS and grants) | Tables and the RPC functions clients call |
-| `private` | No | Engine helpers, scoring, broadcast and cleanup functions, `rate_limits` |
+| `private` | No | Engine helpers, scoring, broadcast and cleanup functions, `rate_limits`, presence tables |
 
 ## Enums
 
@@ -59,6 +62,8 @@ Migrations only move forward. To undo a change, add a new migration that reverse
 | `scores` | `session_id`, `player_id`, `round_id`, `points` (0–1000), `reason`, `note` | Points ledger. Reasons: `correct`, `speed`, `participation`, `lie_guess`, `challenge_winner`, `creativity`, `clue_bonus`. The `scores_apply` trigger adds each row to `players.score`. |
 | `session_results` | `session_id`, `winner_player_id`, `standings`, `team_standings`, `awards`, `stats`, `completed_at` | Written once when a game completes |
 | `private.rate_limits` | `key`, `window_start`, `hits` | Fixed-window counters |
+| `private.player_presence` | `player_id` (primary key), `session_id`, `seen_at` | Last authenticated call per player, written at most every 15 s. Online = seen in the last 45 s. A trigger adds the row on join. |
+| `private.host_presence` | `session_id` (primary key), `seen_at` | Same, for the host screen |
 
 Deleting a host user deletes their packs and sessions. Deleting a session cascades to its players,
 rounds, submissions, votes, responses, scores and results.
@@ -85,9 +90,10 @@ for example `invalid_pin`, `round_closed` or `already_answered`. `src/data/error
 | Function | Purpose |
 |---|---|
 | `server_time()` | The database clock, for client clock sync |
-| `lookup_pin(p_pin)` | Checks a room code before joining. 40 per minute per IP. |
-| `join_session(p_pin, p_nickname, p_avatar)` | Creates a player. Returns the player id and token. 60 per minute per IP. |
-| `get_player_state(p_session_id, p_player_id, p_token)` | The player's view: session, current round, own answer and points, leaderboard when visible |
+| `lookup_pin(p_pin)` | Checks a room code before joining. 600 per minute per IP; 30 wrong PINs per minute per IP block lookups and joins from that IP for the rest of the minute. |
+| `join_session(p_pin, p_nickname, p_avatar)` | Creates a player. Returns the player id and token. 300 per minute per IP, with the same wrong-PIN block. |
+| `get_player_state(p_session_id, p_player_id, p_token)` | The player's view: session, current round, own answer and points, leaderboard when visible, the 48 newest players, and a `version` |
+| `poll_player_state(p_session_id, p_player_id, p_token)` | Small poll (about 270 bytes): `version`, status, player count, answer counts, live poll results when visible, `host_online`. Also applies due clock transitions. |
 | `leave_session(p_session_id, p_player_id, p_token)` | Leaves the game |
 | `submit_vote(…, p_round_id, p_choice)` | Poll modes (`a` or `b`) and Two Truths (`0`–`2`) |
 | `submit_answer(…, p_round_id, p_answer)` | Rapid Fire `{ "choice": n }`; Who Am I and Emoji `{ "guess": "…" }` |
@@ -102,7 +108,8 @@ for example `invalid_pin`, `round_closed` or `already_answered`. `src/data/error
 | Function | Purpose |
 |---|---|
 | `create_session(p_mode_id, p_pack_id, p_title, p_settings)` | New game with a unique PIN. Settings are merged with the mode defaults and clamped. |
-| `get_host_state(p_session_id)` | The host's view, including the roster and progress |
+| `get_host_state(p_session_id)` | The host's view, including every player with an `online` flag, progress and a `version` |
+| `poll_host_state(p_session_id)` | Small poll: `version`, counts and `online_count`. Also applies due clock transitions. |
 | `open_lobby`, `start_session`, `close_submissions` | Lobby and start; Two Truths submission window |
 | `reveal_current_round`, `next_round(p_session_id, p_expected_round_id)` | Reveal now; move to the next round. A repeat call returns `stale`. |
 | `pause_session`, `resume_session`, `end_session` | Pause, resume or end the game |
@@ -123,7 +130,9 @@ Host functions that take `p_session_id` reject anyone who isn't that session's h
 | `questions_validate`, `game_packs_validate` | `questions`, `game_packs` | Validate content for the mode's engine. Errors read `invalid_content: <detail>`. |
 | `sessions_broadcast`, `rounds_broadcast` | `sessions`, `rounds` | Broadcast `state` |
 | `players_broadcast` | `players` | Broadcasts `players` on join or removal |
-| `votes_broadcast`, `responses_broadcast`, `submissions_broadcast` | `votes`, `responses`, `submissions` | Broadcast `progress` (counts only) |
+| `players_presence` | `players` | Adds the new player's `private.player_presence` row |
+
+Votes, responses and submissions are not broadcast (removed in `20261204000800`); screens read the counts from the polls.
 
 ## Retention
 

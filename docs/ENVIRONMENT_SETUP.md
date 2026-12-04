@@ -87,7 +87,8 @@ npm run lint
 
 `tests/integration/quizrush.integration.test.ts` plays real games against a Supabase project. Each test
 player is its own client. It covers RLS, every mode's scoring, simultaneous answers, pause and resume,
-reconnects, expiry, content validation and realtime broadcasts.
+reconnects, expiry, content validation, realtime broadcasts, polling and presence, and reads racing answers
+at a round deadline.
 
 The suite needs a test-only key that can create users and fast-forward round clocks. Put it in
 **`.env.test.local`**, which is gitignored and never committed:
@@ -105,10 +106,34 @@ npm run test:integration
 ```
 
 - **Use a test project, or run it outside live events.** It creates two throwaway host users
-  (`quizrush-…@example.com`), nine short games and two packs, then deletes the users.
+  (`quizrush-…@example.com`), eleven short games and two packs, then deletes the users.
   Deleting the users also deletes their games and packs.
-- It sends about 20 join requests from your IP. The limit is 60 per minute, so don't run it twice back-to-back.
+- It sends about 30 join requests from your IP, well under the limit of 300 per minute.
 - If it fails with "service role could not update rounds", the `service_role` role lacks table privileges in
   `public`. Supabase normally grants them; check **Project Settings → Data API**, or add a migration with
   `grant select, update on public.rounds, public.sessions to service_role;`.
 - Never use this key in frontend code, in Netlify, or in CI logs.
+
+### Browser tests (Playwright)
+
+`tests/e2e/` drives the real app in Chromium: a desktop host and phone-sized players, against the Supabase
+project in `.env.local`. They use the same `SUPABASE_SERVICE_ROLE_KEY` as the integration tests, to create
+throwaway hosts and delete them afterwards.
+
+| File | Covers |
+|---|---|
+| `quizrush.spec.ts`, `public.spec.ts` | Sign-up, a full game, landing, 404, theme, PIN validation |
+| `auth.spec.ts` | Sign in and out, wrong password, password-reset form |
+| `content.spec.ts` | Packs and questions, duplicating a pack, "Host with this pack", the phone menu |
+| `modes.spec.ts` | Every game mode with 1 host and 2 players, including a discussion round |
+| `settings.spec.ts` | Game setup options: teams (2, 3, 4), when scores show, speed bonus, shuffle, late joiners, live vote bars, get-ready countdown, a round ending on the clock, Two Truths with pack statements, and the writing time running out |
+| `controls.spec.ts` | Lobby and host controls, cancelling, and that no button sits under the "Powered by Netlify" badge |
+
+```bash
+npm run build && npx vite preview --port 5391 --host 127.0.0.1   # test the production build…
+E2E_BASE_URL=http://127.0.0.1:5391 npm run test:e2e
+E2E_BASE_URL=https://lingotran-quiz-rush.netlify.app npm run test:e2e   # …or the live site
+```
+
+With no `E2E_BASE_URL`, the tests start (or reuse) the dev server on port 5390. They run one game at a time
+and take about 10 minutes. The same advice applies as for the integration tests: run them outside live events.
