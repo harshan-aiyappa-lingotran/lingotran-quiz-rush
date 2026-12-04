@@ -14,6 +14,7 @@ import type { HostSessionSummary } from '@/data/types'
 import { BUILT_IN_MODES, modeVisual } from '@/game/modes'
 import { useOpenMenu } from '@/layouts/DashboardLayout'
 import { cn } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 function sessionLink(s: HostSessionSummary): string {
   if (s.status === 'completed') return `/results/${s.id}`
@@ -22,6 +23,7 @@ function sessionLink(s: HostSessionSummary): string {
 }
 
 export default function DashboardPage() {
+  usePageTitle('Overview')
   const openMenu = useOpenMenu()
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['host-dashboard'],

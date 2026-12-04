@@ -21,6 +21,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useHostActions } from '@/hooks/useHostActions'
 import { useLiveGame } from '@/hooks/useLiveGame'
 import { cn } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 /**
  * /lobby/:sessionId — the waiting room. Players with saved credentials for
@@ -40,6 +41,7 @@ export default function LobbyPage() {
 function HostLobby({ sessionId }: { sessionId: string }) {
   const navigate = useNavigate()
   const { state, error, connected, online, refetch } = useLiveGame(sessionId, 'host')
+  usePageTitle(state ? `Lobby: ${state.session.title}` : 'Lobby')
   const actions = useHostActions(sessionId)
   const opened = useRef(false)
   // Set while the host cancels from the lobby: they go to the dashboard, not the results page.
@@ -170,6 +172,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
 function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCredentials }) {
   const navigate = useNavigate()
   const { state, error, hostOnline, connected, refetch } = useLiveGame(sessionId, 'player', creds)
+  usePageTitle(state ? `Waiting to start: ${state.session.title}` : 'Lobby')
 
   useEffect(() => {
     if (!state) return

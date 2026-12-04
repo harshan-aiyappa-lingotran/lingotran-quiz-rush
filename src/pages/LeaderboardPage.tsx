@@ -11,6 +11,7 @@ import { SessionStatusBadge } from '@/components/SessionStatusBadge'
 import { WinnerPodium } from '@/components/WinnerPodium'
 import { getLeaderboard } from '@/data/player'
 import { useSessionSignals } from '@/hooks/useSessionSignals'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 /** Big-screen live leaderboard — safe to project; respects the host's visibility setting. */
 export default function LeaderboardPage() {
@@ -22,6 +23,7 @@ export default function LeaderboardPage() {
     queryFn: () => getLeaderboard(sessionId),
     refetchInterval: (q) => (q.state.data?.session.status === 'completed' ? false : 10_000),
   })
+  usePageTitle(data ? `Leaderboard: ${data.session.title}` : 'Leaderboard')
   const onSignal = useCallback(() => void queryClient.invalidateQueries({ queryKey: ['leaderboard', sessionId] }), [queryClient, sessionId])
   useSessionSignals(sessionId, onSignal, data?.session.status !== 'completed')
 

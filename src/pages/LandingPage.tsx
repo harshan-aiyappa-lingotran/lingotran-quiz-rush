@@ -29,6 +29,7 @@ import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { PublicLayout } from '@/layouts/PublicLayout'
 import { normalizePin } from '@/data/player'
 import { BUILT_IN_MODES } from '@/game/modes'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 const STEPS = [
   { icon: Presentation, title: 'Host picks a game', text: 'Choose a mode and a ready-made pack — or write your own questions.' },
@@ -62,6 +63,7 @@ const AUDIENCES = [
 ]
 
 export default function LandingPage() {
+  usePageTitle(null)
   const navigate = useNavigate()
   const [pin, setPin] = useState('')
   const { scrollY } = useScroll()
@@ -76,7 +78,7 @@ export default function LandingPage() {
   return (
     <PublicLayout className="gap-28 pb-10">
       {/* HERO */}
-      <section className="grid items-center gap-12 pt-6 md:pt-14 lg:grid-cols-[1.15fr_1fr]">
+      <section className="grid grid-cols-1 items-center gap-12 pt-6 md:pt-14 lg:grid-cols-[1.15fr_1fr]">
         <div className="flex flex-col gap-7">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -88,7 +90,7 @@ export default function LandingPage() {
               A new social game experience from Lingotran
             </span>
           </motion.div>
-          <h1 className="text-5xl leading-[0.95] font-black md:text-7xl">
+          <h1 className="text-[2.5rem] leading-[0.95] font-black break-words min-[360px]:text-5xl md:text-7xl">
             {['Break the Ice.', 'Spark Connections.', 'Have Fun.'].map((line, i) => (
               <motion.span
                 key={line}

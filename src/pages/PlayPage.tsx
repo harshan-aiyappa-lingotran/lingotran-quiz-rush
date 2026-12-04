@@ -10,12 +10,13 @@ import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { ResultReveal } from '@/components/ResultReveal'
 import { loadCredentials } from '@/data/playerStorage'
 import type { GameState, PlayerCredentials } from '@/data/types'
-import { deriveStage, hasAnswered, ordinal, revealOutcome, type RevealOutcome } from '@/game/engine'
+import { deriveStage, hasAnswered, ordinal, revealOutcome, type RevealOutcome, type Stage } from '@/game/engine'
 import { PlayerRound } from '@/game/rounds/PlayerRound'
 import { SubmissionForm } from '@/game/rounds/SubmissionForm'
 import { useLiveGame } from '@/hooks/useLiveGame'
 import { useServerNow } from '@/hooks/useNow'
 import { ConnectionPill, PlayerAccessError } from './LobbyPage'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function PlayPage() {
   const { sessionId = '' } = useParams()
@@ -27,6 +28,7 @@ export default function PlayPage() {
 function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCredentials }) {
   const navigate = useNavigate()
   const { state, error, connected, hostOnline, refetch } = useLiveGame(sessionId, 'player', creds)
+  usePageTitle(state ? `Playing: ${state.session.title}` : 'Playing')
   const now = useServerNow(250)
 
   const status = state?.session.status
@@ -47,6 +49,10 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
 
   return (
     <div className="flex min-h-dvh flex-col">
+      {/* Screen readers hear what changed (the visible screen swaps silently). */}
+      <p role="status" className="sr-only">
+        {announcement(state, stage)}
+      </p>
       {/* Player status bar */}
       <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-border bg-background px-4 py-2.5">
         <PlayerAvatar avatar={me.avatar} size="sm" />
@@ -99,6 +105,31 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
       </main>
     </div>
   )
+}
+
+/** One sentence per screen change, worded apart from the visible text. */
+function announcement(state: GameState, stage: Stage): string {
+  const round = state.round
+  switch (stage) {
+    case 'submissions':
+      return 'Writing time: write two truths and a lie about yourself.'
+    case 'get_ready':
+      return round ? `Round ${round.index} starts in a moment.` : ''
+    case 'answering':
+      if (!round) return ''
+      if (round.kind === 'discussion') return `Round ${round.index} is a discussion round. Nothing to answer.`
+      return hasAnswered(round) ? 'Your answer is in. Waiting for the reveal.' : `Round ${round.index} of ${state.session.round_count} is open.`
+    case 'revealed':
+      if (!round) return ''
+      if (round.kind === 'discussion') return `Round ${round.index} is over.`
+      return `Round ${round.index} result: ${REVEAL_MESSAGE[revealOutcome(round)]} ${round.my_points ?? 0} points.`
+    case 'paused':
+      return 'The host has paused the game.'
+    case 'completed':
+      return 'The game has ended. Loading the final results.'
+    default:
+      return 'Waiting for the next round.'
+  }
 }
 
 function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCredentials; stage: ReturnType<typeof deriveStage> }) {
@@ -196,7 +227,7 @@ function RevealView({ state }: { state: GameState }) {
           <p className="flex justify-center text-4xl font-black tabular-nums">
             {points > 0 ? `+${points}` : round.is_mine ? <VenetianMask className="size-10" aria-label="Your statements" /> : '+0'}
           </p>
-          <p className="font-semibold opacity-90">{REVEAL_MESSAGE[outcome]}</p>
+          <p className="font-semibold">{REVEAL_MESSAGE[outcome]}</p>
           {consolation && <p className="mt-1 text-sm text-muted-foreground">Points for taking part</p>}
         </motion.div>
       )}

@@ -10,10 +10,12 @@ import { BrandLogo, QuizRushMark } from '@/components/BrandLogo'
 import { sendPasswordReset, signInWithPassword, signUpWithPassword } from '@/data/auth'
 import { useAuth } from '@/hooks/useAuth'
 import { cn } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 type Mode = 'signin' | 'signup' | 'reset'
 
 export default function LoginPage() {
+  usePageTitle('Host sign in')
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const { user, loading } = useAuth()
@@ -58,7 +60,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-2">
+    <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
       {/* Brand panel */}
       <div className="relative hidden overflow-hidden bg-lingotran-700 p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <BrandLogo tone="dark" />
@@ -142,7 +144,7 @@ export default function LoginPage() {
                   <Label htmlFor="name">Your name</Label>
                   <div className="relative">
                     <User className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className="h-11 pl-9" placeholder="Priya Sharma" />
+                    <Input id="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className="h-11 pl-9" placeholder="Priya Sharma" />
                   </div>
                 </motion.div>
               )}

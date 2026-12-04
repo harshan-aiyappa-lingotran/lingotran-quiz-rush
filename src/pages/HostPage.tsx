@@ -23,6 +23,7 @@ import { useLiveGame } from '@/hooks/useLiveGame'
 import { useServerNow } from '@/hooks/useNow'
 import { cn } from '@/lib/utils'
 import { ConnectionPill } from './LobbyPage'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function HostPage() {
   const { sessionId = '' } = useParams()
@@ -35,6 +36,7 @@ export default function HostPage() {
 function HostGame({ sessionId }: { sessionId: string }) {
   const navigate = useNavigate()
   const { state, error, connected, online, refetch } = useLiveGame(sessionId, 'host')
+  usePageTitle(state ? `Hosting: ${state.session.title}` : 'Hosting')
   const actions = useHostActions(sessionId)
   const now = useServerNow(250)
   const [showBoard, setShowBoard] = useState(false)
@@ -116,7 +118,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
                   </span>
                   <span className="text-muted-foreground">{percent(round.answered_count, round.eligible_count)}%</span>
                 </div>
-                <Progress value={percent(round.answered_count, round.eligible_count)} className="h-2.5" />
+                <Progress value={percent(round.answered_count, round.eligible_count)} className="h-2.5" aria-label="Players answered" />
               </div>
               {stage === 'answering' && <CountdownTimer endsAt={round.ends_at} totalSeconds={round.duration_seconds} pausedAt={s.paused_at} />}
             </div>

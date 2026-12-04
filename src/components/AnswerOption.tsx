@@ -48,7 +48,7 @@ export function AnswerOption({
       transition={{ type: 'spring', stiffness: 400, damping: 25, delay: index * 0.05 }}
       aria-pressed={state === 'selected'}
       className={cn(
-        'relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border-2 bg-card text-left font-bold text-card-foreground shadow-sm transition-colors disabled:cursor-default',
+        'relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border-2 bg-card text-left font-bold text-card-foreground shadow-sm transition-colors disabled:cursor-default outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         compact ? 'min-h-14 px-4 py-3 text-base' : 'min-h-20 px-5 py-4 text-lg md:text-xl',
         state === 'idle' && 'border-border',
         interactive && state === 'idle' && 'hover:border-primary/60',

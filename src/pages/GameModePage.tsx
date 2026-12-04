@@ -19,6 +19,7 @@ import { createSession } from '@/data/host'
 import type { GameMode, LeaderboardVisibility, SessionSettings } from '@/data/types'
 import { BUILT_IN_MODES, ENGINE_LABEL, modeVisual } from '@/game/modes'
 import { useOpenMenu } from '@/layouts/DashboardLayout'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 type Draft = Pick<
   SessionSettings,
@@ -62,6 +63,7 @@ export default function GameModePage() {
 
   const modesQuery = useQuery({ queryKey: ['game-modes'], queryFn: listGameModes, placeholderData: BUILT_IN_MODES, staleTime: 600_000 })
   const mode = modesQuery.data?.find((m) => m.id === modeId)
+  usePageTitle(mode ? `Set up ${mode.name}` : 'Set up a game')
   const packsQuery = useQuery({ queryKey: ['packs', modeId], queryFn: () => listPacks(modeId), enabled: Boolean(mode) })
 
   // "Host with this pack" links here with ?pack=<id>; otherwise the first pack is preselected.
@@ -126,7 +128,7 @@ export default function GameModePage() {
         animate={{ opacity: 1, scale: 1 }}
         className="bento-card relative overflow-hidden rounded-3xl"
       >
-        <div className="relative grid gap-6 p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:p-8">
+        <div className="relative grid grid-cols-1 gap-6 p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:p-8">
           <motion.span
             className="grid size-20 place-items-center rounded-3xl bg-primary text-primary-foreground"
             animate={{ rotate: [0, -6, 6, 0] }}
@@ -157,7 +159,7 @@ export default function GameModePage() {
         </div>
       </motion.section>
 
-      <div className="grid gap-8 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_380px]">
         {/* Packs */}
         <section className="flex flex-col gap-4" aria-labelledby="packs-heading">
           <div className="flex items-center justify-between">
@@ -171,7 +173,7 @@ export default function GameModePage() {
             </Button>
           </div>
           {packsQuery.isLoading ? (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {[0, 1, 2, 3].map((i) => (
                 <Skeleton key={i} className="h-36 rounded-2xl" />
               ))}
@@ -181,7 +183,7 @@ export default function GameModePage() {
           ) : !packsQuery.data?.length ? (
             <EmptyState icon={Package} title="No packs for this mode yet" description="Create one in Content." />
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {packsQuery.data.map((p, i) => (
                 <GamePackCard key={p.id} pack={p} index={i} selected={p.id === packId} onSelect={() => setPackId(p.id)} />
               ))}
@@ -221,6 +223,7 @@ export default function GameModePage() {
                   max={600}
                   step={30}
                   format={(s) => `${Math.floor(s / 60)}m ${s % 60 ? `${s % 60}s` : ''}`}
+                  spoken={(s) => `${Math.floor(s / 60)} minutes${s % 60 ? ` ${s % 60} seconds` : ''}`}
                   onChange={(v) => set('submission_seconds', v)}
                 />
               )}
@@ -234,6 +237,7 @@ export default function GameModePage() {
               max={maxRounds}
               step={1}
               format={(n) => `${n}`}
+              spoken={(n) => `${n} round${n === 1 ? '' : 's'}`}
               onChange={(v) => set('rounds', v)}
             />
           )}
@@ -244,6 +248,7 @@ export default function GameModePage() {
             max={120}
             step={5}
             format={(s) => `${s}s`}
+            spoken={(s) => `${s} seconds`}
             onChange={(v) => set('duration_seconds', v)}
           />
           <SliderRow
@@ -253,13 +258,14 @@ export default function GameModePage() {
             max={10}
             step={1}
             format={(s) => (s ? `${s}s` : 'Off')}
+            spoken={(s) => (s ? `${s} seconds` : 'Off')}
             onChange={(v) => set('read_seconds', v)}
           />
 
           <div className="flex flex-col gap-2">
-            <Label>Leaderboard</Label>
+            <Label htmlFor="leaderboard">Leaderboard</Label>
             <Select value={draft.leaderboard} onValueChange={(v) => set('leaderboard', v as LeaderboardVisibility)}>
-              <SelectTrigger className="w-full">
+              <SelectTrigger id="leaderboard" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -270,9 +276,9 @@ export default function GameModePage() {
             </Select>
           </div>
           <div className="flex flex-col gap-2">
-            <Label>Teams</Label>
+            <Label htmlFor="teams">Teams</Label>
             <Select value={String(draft.teams)} onValueChange={(v) => set('teams', Number(v))}>
-              <SelectTrigger className="w-full">
+              <SelectTrigger id="teams" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -314,6 +320,7 @@ function SliderRow({
   max,
   step,
   format,
+  spoken,
   onChange,
 }: {
   label: string
@@ -322,6 +329,8 @@ function SliderRow({
   max: number
   step: number
   format: (n: number) => string
+  /** What a screen reader says for the value, e.g. "120 seconds". */
+  spoken: (n: number) => string
   onChange: (n: number) => void
 }) {
   return (
@@ -332,7 +341,7 @@ function SliderRow({
           {format(value)}
         </motion.span>
       </div>
-      <Slider value={[value]} min={min} max={max} step={step} onValueChange={(v) => onChange(v[0] ?? value)} aria-label={label} />
+      <Slider value={[value]} min={min} max={max} step={step} onValueChange={(v) => onChange(v[0] ?? value)} aria-label={label} aria-valuetext={spoken(value)} />
     </div>
   )
 }

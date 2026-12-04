@@ -2,8 +2,10 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { PublicLayout } from '@/layouts/PublicLayout'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function NotFoundPage() {
+  usePageTitle('Page not found')
   return (
     <PublicLayout className="items-center justify-center gap-6 py-20 text-center">
       <motion.p

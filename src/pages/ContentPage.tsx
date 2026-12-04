@@ -17,12 +17,14 @@ import { BUILT_IN_MODES } from '@/game/modes'
 import { useAuth } from '@/hooks/useAuth'
 import { useOpenMenu } from '@/layouts/DashboardLayout'
 import { cn } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 /**
  * Content management: browse ready-made packs, create and edit your own packs
  * and questions for every game mode. URL state: ?mode=<modeId>&pack=<packId>.
  */
 export default function ContentPage() {
+  usePageTitle('Content & packs')
   const openMenu = useOpenMenu()
   const { user } = useAuth()
   const [params, setParams] = useSearchParams()
@@ -94,13 +96,13 @@ export default function ContentPage() {
         <GameModeSelector modes={modes} value={modeFilter} onChange={(id) => update({ mode: id })} className="min-w-0 flex-1" />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         {/* Pack library */}
         <div className={cn('flex flex-col gap-6', selected && 'hidden xl:flex')}>
           {packsQuery.error ? (
             <ErrorPanel message={packsQuery.error.message} onRetry={() => void packsQuery.refetch()} />
           ) : packsQuery.isLoading ? (
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
               {[0, 1, 2, 3].map((i) => (
                 <Skeleton key={i} className="h-36 rounded-2xl" />
               ))}
@@ -212,7 +214,7 @@ function PackSection({
       {packs.length === 0 ? (
         empty
       ) : (
-        <motion.div layout className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+        <motion.div layout className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
           <AnimatePresence initial={false}>
             {packs.map((p, i) => (
               <motion.div key={p.id} layout exit={{ opacity: 0, scale: 0.95 }}>

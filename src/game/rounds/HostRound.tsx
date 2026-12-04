@@ -50,10 +50,12 @@ export function HostRound({ state, promptOnly = false }: { state: GameState; pro
         <QuestionCard eyebrow="Two truths and a lie" roundIndex={round.index} roundCount={s.round_count} prompt="Which one is the lie?" size="lg">
           <ol className="mx-auto flex max-w-3xl flex-col gap-3 text-left">
             {c.statements.map((st, i) => (
-              <AnswerOption key={i} index={i} label={st} />
+              <li key={i}>
+                <AnswerOption index={i} label={st} />
+              </li>
             ))}
           </ol>
-          <p className="mt-4 text-muted-foreground">Written by someone in this room…</p>
+          {s.settings.use_player_submissions && <p className="mt-4 text-muted-foreground">Written by someone in this room…</p>}
         </QuestionCard>
       )
     }

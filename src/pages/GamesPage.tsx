@@ -4,11 +4,13 @@ import { GameCard } from '@/components/GameCard'
 import { listGameModes } from '@/data/catalog'
 import { BUILT_IN_MODES } from '@/game/modes'
 import { useOpenMenu } from '@/layouts/DashboardLayout'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 /** Bento spans for the crowd favourites (index → classes). */
 const FAVOURITE_SPANS = ['sm:col-span-2 lg:col-span-2 lg:row-span-2', 'lg:col-span-2', '', 'sm:col-span-2 lg:col-span-1']
 
 export default function GamesPage() {
+  usePageTitle('Game modes')
   const openMenu = useOpenMenu()
   const { data: modes = BUILT_IN_MODES } = useQuery({
     queryKey: ['game-modes'],

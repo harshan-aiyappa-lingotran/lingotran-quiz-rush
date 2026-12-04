@@ -13,12 +13,14 @@ import type { PinLookup } from '@/data/types'
 import { AVATARS, randomAvatarId } from '@/game/avatars'
 import { isValidPin, validateNickname } from '@/game/validation'
 import { cn } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 type Found = NonNullable<PinLookup['session']>
 
 const FUN_NAMES = ['Quiz Wiz', 'Ice Breaker', 'Brainstorm', 'Captain Clue', 'Turbo Owl', 'Trivia Titan', 'Witty Fox', 'Rush Hour']
 
 export default function JoinPage() {
+  usePageTitle('Join a game')
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const last = useMemo(() => loadLastProfile(), [])
@@ -170,6 +172,7 @@ export default function JoinPage() {
                     maxLength={24}
                     placeholder="Your nickname"
                     aria-label="Nickname"
+                    autoComplete="nickname"
                     aria-invalid={nickname.length > 0 && !nick.ok}
                     className="h-12 text-center text-lg font-bold"
                   />

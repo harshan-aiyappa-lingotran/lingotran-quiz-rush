@@ -16,6 +16,7 @@ import { awardVisual } from '@/game/awards'
 import { ordinal } from '@/game/engine'
 import { useSessionSignals } from '@/hooks/useSessionSignals'
 import { cn } from '@/lib/utils'
+import { usePageTitle } from '@/hooks/usePageTitle'
 
 export default function ResultsPage() {
   const { sessionId = '' } = useParams()
@@ -26,6 +27,7 @@ export default function ResultsPage() {
     queryFn: () => getSessionResults(sessionId),
     refetchInterval: (q) => (q.state.data?.ready ? false : 5_000),
   })
+  usePageTitle(data ? `Results: ${data.session.title}` : 'Results')
   const onSignal = useCallback(() => void queryClient.invalidateQueries({ queryKey: ['results', sessionId] }), [queryClient, sessionId])
   useSessionSignals(sessionId, onSignal, !data?.ready)
 

@@ -68,7 +68,7 @@ export function VotingPanel({
             transition={{ type: 'spring', stiffness: 300, damping: 22 }}
             aria-pressed={isSelected}
             className={cn(
-              'relative isolate flex flex-col items-center justify-center gap-2 overflow-hidden rounded-3xl p-6 text-center text-white shadow-md disabled:cursor-default',
+              'relative isolate flex flex-col items-center justify-center gap-2 overflow-hidden rounded-3xl p-6 text-center text-white shadow-md disabled:cursor-default outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
               size === 'lg' ? 'min-h-44 md:min-h-64' : 'min-h-32',
               SIDE_STYLE[side.key],
               isSelected && 'ring-4 ring-foreground ring-offset-2 ring-offset-background',
