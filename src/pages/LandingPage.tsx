@@ -25,7 +25,7 @@ import { Link, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { GameCard } from '@/components/GameCard'
-import { LingotranBadge, lingotranWordmarkWhite } from '@/components/BrandLogo'
+import { LingotranBadge, QuizRushMark } from '@/components/BrandLogo'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { PublicLayout } from '@/layouts/PublicLayout'
 import { normalizePin } from '@/data/player'
@@ -72,14 +72,19 @@ export default function LandingPage() {
       {/* HERO */}
       <section className="grid items-center gap-12 pt-6 md:pt-14 lg:grid-cols-[1.15fr_1fr]">
         <div className="flex flex-col gap-7">
-          <motion.span
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="glass inline-flex w-fit items-center gap-2 rounded-full py-1 pr-4 pl-1 text-sm font-semibold"
+            className="flex flex-col items-start gap-4"
           >
-            <LingotranBadge className="size-7 p-0.5" />
-            A new social game experience from Lingotran
-          </motion.span>
+            {/* Lingotran | QuizRush product lockup */}
+            <QuizRushMark size="md" className="sm:hidden" />
+            <QuizRushMark size="lg" layout="inline" className="hidden sm:inline-flex" />
+            <span className="glass inline-flex w-fit items-center gap-2 rounded-full py-1 pr-4 pl-1 text-sm font-semibold">
+              <LingotranBadge className="size-7 p-0.5" />
+              A new social game experience from Lingotran
+            </span>
+          </motion.div>
           <h1 className="text-5xl leading-[0.95] font-black md:text-7xl">
             {['Break the Ice.', 'Spark Connections.', 'Have Fun.'].map((line, i) => (
               <motion.span
@@ -136,9 +141,9 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 60, rotate: 6 }}
             animate={{ opacity: 1, y: 0, rotate: -3 }}
             transition={{ delay: 0.3, type: 'spring', stiffness: 90, damping: 16 }}
-            className="relative rounded-[2.5rem] border border-white/15 bg-navy-900 p-4 shadow-2xl shadow-violet/30"
+            className="relative rounded-[2.5rem] border border-overlay/15 bg-navy-900 p-4 shadow-2xl shadow-violet/30"
           >
-            <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-white/20" />
+            <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-overlay/20" />
             <p className="text-center text-xs font-bold tracking-[0.25em] text-muted-foreground uppercase">Would you rather…</p>
             <div className="mt-4 grid gap-3">
               {[
@@ -261,7 +266,7 @@ export default function LandingPage() {
             { icon: Users, t: 'Up to 200 players', d: 'Real-time sync for the whole room.' },
             { icon: Sparkles, t: 'Not a test', d: 'Built for fun and connection, not grades.' },
           ].map(({ icon: Icon, t, d }) => (
-            <div key={t} className="flex items-start gap-3 rounded-2xl bg-white/[0.03] p-4">
+            <div key={t} className="flex items-start gap-3 rounded-2xl bg-overlay/[0.03] p-4">
               <Icon className="mt-0.5 size-5 text-electric" />
               <div>
                 <p className="font-bold">{t}</p>
@@ -300,7 +305,7 @@ export default function LandingPage() {
             <Link to="/join">I have a PIN</Link>
           </Button>
         </div>
-        <img src={lingotranWordmarkWhite} alt="Lingotran" className="mx-auto mt-10 h-8 w-auto opacity-90" />
+        <QuizRushMark size="md" tone="dark" className="mx-auto mt-10" />
       </motion.section>
     </PublicLayout>
   )

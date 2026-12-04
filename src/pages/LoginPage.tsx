@@ -61,7 +61,7 @@ export default function LoginPage() {
     <div className="grid min-h-dvh lg:grid-cols-2">
       {/* Brand panel */}
       <div className="bg-brand-gradient relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <BrandLogo className="[&_.text-gradient]:text-white" />
+        <BrandLogo tone="dark" />
         <div className="relative z-10">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -76,7 +76,7 @@ export default function LoginPage() {
             Create sessions, share a PIN and watch the room light up. Players join instantly — no accounts needed.
           </p>
         </div>
-        <PoweredByLingotran />
+        <PoweredByLingotran tone="dark" />
         {[VenetianMask, Zap, Scale, UserSearch, SmilePlus, ArrowLeftRight].map((Icon, i) => (
           <motion.span
             key={i}
@@ -102,7 +102,7 @@ export default function LoginPage() {
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         >
           {mode !== 'reset' && (
-            <div className="mb-6 grid grid-cols-2 rounded-2xl bg-white/5 p-1" role="tablist">
+            <div className="mb-6 grid grid-cols-2 rounded-2xl bg-overlay/5 p-1" role="tablist">
               {(['signin', 'signup'] as const).map((m) => (
                 <button
                   key={m}

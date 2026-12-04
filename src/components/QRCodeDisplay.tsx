@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Check, Link2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
-import { lingotranWordmarkPurple } from './BrandLogo'
+import { QuizRushMark } from './BrandLogo'
 
 /**
  * White, printable join card: QR code + short link, Lingotran branded.
@@ -20,7 +20,7 @@ export function QRCodeDisplay({ url, size = 220, className }: { url: string; siz
       width: size * 2,
       margin: 1,
       errorCorrectionLevel: 'M',
-      color: { dark: '#1b1145', light: '#ffffff' },
+      color: { dark: '#410099', light: '#ffffff' }, // Lingotran brand purple — ~12:1 contrast, scans reliably
     })
       .then((d) => !cancelled && setDataUrl(d))
       .catch(() => !cancelled && setDataUrl(null))
@@ -63,7 +63,7 @@ export function QRCodeDisplay({ url, size = 220, className }: { url: string; siz
         {copied ? <Check className="size-3.5" /> : <Link2 className="size-3.5" />}
         <span className="truncate">{url.replace(/^https?:\/\//, '')}</span>
       </button>
-      <img src={lingotranWordmarkPurple} alt="Lingotran" className="h-5 w-auto opacity-90" />
+      <QuizRushMark size="sm" tone="light" />
     </motion.div>
   )
 }
