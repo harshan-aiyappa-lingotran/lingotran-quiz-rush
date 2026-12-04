@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router'
 import { PageLoader } from '@/components/Feedback'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { isSupabaseConfigured } from '@/data/supabase'
+import { useNewVersionCheck } from '@/lib/newVersion'
 import { isStaleBuildError, reloadOntoNewBuild } from '@/lib/staleBuild'
 import LandingPage from '@/pages/LandingPage'
 import NotFoundPage from '@/pages/NotFoundPage'
@@ -32,6 +33,7 @@ const LeaderboardPage = page(() => import('@/pages/LeaderboardPage'))
 const ResultsPage = page(() => import('@/pages/ResultsPage'))
 
 export default function App() {
+  useNewVersionCheck()
   return (
     <>
       {!isSupabaseConfigured && (

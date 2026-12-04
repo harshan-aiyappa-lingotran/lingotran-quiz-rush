@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Loader2, Package, Pencil, Rocket, Settings2 } from 'lucide-react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -64,26 +64,33 @@ export default function GameModePage() {
   const mode = modesQuery.data?.find((m) => m.id === modeId)
   const packsQuery = useQuery({ queryKey: ['packs', modeId], queryFn: () => listPacks(modeId), enabled: Boolean(mode) })
 
-  const [packId, setPackId] = useState<string | null>(null)
+  // "Host with this pack" links here with ?pack=<id>; otherwise the first pack is preselected.
+  const requestedPackId = useSearchParams()[0].get('pack')
+  const [chosenPackId, setPackId] = useState<string | null>(null)
+  const packs = packsQuery.data
+  const packId = chosenPackId ?? (packs?.find((p) => p.id === requestedPackId) ?? packs?.[0])?.id ?? null
   const [title, setTitle] = useState('')
   const [draft, setDraft] = useState<Draft | null>(null)
 
   useEffect(() => {
     if (mode && !draft) setDraft(defaultsFor(mode))
   }, [mode, draft])
-  useEffect(() => {
-    if (!packId && packsQuery.data?.length) setPackId(packsQuery.data[0]!.id)
-  }, [packsQuery.data, packId])
 
-  const selectedPack = useMemo(() => packsQuery.data?.find((p) => p.id === packId), [packsQuery.data, packId])
+  const selectedPack = useMemo(() => packs?.find((p) => p.id === packId), [packs, packId])
   const v = modeVisual(modeId)
   const Icon = v.icon
   const isLie = mode?.engine === 'lie'
   const isPoll = mode?.engine === 'poll'
+  const maxRounds = isLie ? 30 : Math.max(1, Math.min(30, selectedPack?.question_count ?? 30))
 
   const create = useMutation({
     mutationFn: () =>
-      createSession({ modeId, packId: packId!, title: title.trim() || undefined, settings: draft ?? {} }),
+      createSession({
+        modeId,
+        packId: packId!,
+        title: title.trim() || undefined,
+        settings: draft ? { ...draft, rounds: Math.min(draft.rounds, maxRounds) } : {},
+      }),
     onSuccess: ({ session_id, pin }) => {
       void queryClient.invalidateQueries({ queryKey: ['host-dashboard'] })
       toast.success(`Game created — PIN ${pin}`)
@@ -98,7 +105,6 @@ export default function GameModePage() {
   if (!mode || !draft) return <Skeleton className="h-64 rounded-3xl" />
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((d) => (d ? { ...d, [key]: value } : d))
-  const maxRounds = isLie ? 30 : Math.max(1, Math.min(30, selectedPack?.question_count ?? 30))
 
   return (
     <>

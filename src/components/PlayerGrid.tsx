@@ -56,7 +56,9 @@ export function PlayerGrid({
               <button
                 type="button"
                 onClick={() => onRemove(p)}
-                className="rounded-lg p-1 text-muted-foreground opacity-0 transition group-hover:opacity-100 hover:bg-destructive/20 hover:text-destructive focus-visible:opacity-100"
+                // Touch screens can't hover, so the button is always shown there. With a mouse it
+                // stays out of the way (the lobby is on the big screen) until hover or focus.
+                className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-destructive/20 hover:text-destructive [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100"
                 aria-label={`Remove ${p.nickname}`}
               >
                 <UserMinus className="size-4" />

@@ -71,7 +71,7 @@ export default function ResultsPage() {
     s.started_at && s.ended_at ? Math.max(1, Math.round((Date.parse(s.ended_at) - Date.parse(s.started_at)) / 60000)) : null
 
   return (
-    <div className="flex min-h-dvh flex-col gap-10 px-4 py-6 md:px-10">
+    <div className="pb-safe-corner flex min-h-dvh flex-col gap-10 px-4 pt-6 md:px-10">
       {standings.length > 0 && <ConfettiCelebration pieces={120} />}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <QuizRushMark />

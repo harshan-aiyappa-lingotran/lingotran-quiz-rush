@@ -10,7 +10,7 @@ import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { ResultReveal } from '@/components/ResultReveal'
 import { loadCredentials } from '@/data/playerStorage'
 import type { GameState, PlayerCredentials } from '@/data/types'
-import { deriveStage, hasAnswered, ordinal } from '@/game/engine'
+import { deriveStage, hasAnswered, ordinal, revealOutcome, type RevealOutcome } from '@/game/engine'
 import { PlayerRound } from '@/game/rounds/PlayerRound'
 import { SubmissionForm } from '@/game/rounds/SubmissionForm'
 import { useLiveGame } from '@/hooks/useLiveGame'
@@ -48,7 +48,7 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
   return (
     <div className="flex min-h-dvh flex-col">
       {/* Player status bar */}
-      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-overlay/5 bg-background/80 px-4 py-2.5 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-border bg-background px-4 py-2.5">
         <PlayerAvatar avatar={me.avatar} size="sm" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold">{me.nickname}</p>
@@ -59,8 +59,8 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
         </div>
         <motion.span
           key={me.score}
-          initial={{ scale: 1.5, color: 'var(--color-game-amber)' }}
-          animate={{ scale: 1, color: 'var(--color-foreground)' }}
+          initial={{ scale: 1.5, color: 'var(--electric)' }}
+          animate={{ scale: 1, color: 'var(--foreground)' }}
           className="text-xl font-black tabular-nums"
           aria-label={`${me.score} points`}
         >
@@ -75,10 +75,10 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
         </p>
       )}
 
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-5">
+      <main className="pb-safe-corner mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 pt-5">
         {stage === 'answering' && round && round.kind === 'question' && round.ends_at && (
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-muted-foreground">
+            <p className="text-sm font-semibold text-muted-foreground tabular-nums">
               {round.answered_count}/{round.eligible_count} answered
             </p>
             <CountdownTimer endsAt={round.ends_at} totalSeconds={round.duration_seconds} pausedAt={state.session.paused_at} size={64} />
@@ -135,7 +135,7 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
             initial={{ scale: 0, rotate: -20 }}
             animate={{ scale: 1, rotate: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 14 }}
-            className="bg-brand-gradient grid size-20 place-items-center rounded-3xl text-white shadow-xl shadow-primary/30"
+            className="bg-primary grid size-20 place-items-center rounded-3xl text-primary-foreground"
             aria-hidden
           >
             <Flag className="size-10" />
@@ -162,41 +162,42 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
   }
 }
 
+const REVEAL_MESSAGE: Record<RevealOutcome, string> = {
+  right: 'Nice one!',
+  wrong: 'Not this time — keep going!',
+  voted: 'Thanks for voting!',
+  missed: 'You missed this one — no penalty!',
+  author_fooled: 'Your statements kept them guessing!',
+  author_spotted: 'They saw right through you!',
+  author_no_votes: 'Nobody voted on your statements this time.',
+}
+
 function RevealView({ state }: { state: GameState }) {
   const round = state.round!
   const points = round.my_points ?? 0
-  const scored = points > 0
-  const big = scored && round.results?.type !== 'poll' && round.results?.type !== 'discussion'
+  const outcome = revealOutcome(round)
+  const won = outcome === 'right' || outcome === 'author_fooled'
+  // Two Truths gives taking-part points to wrong guessers and to every author.
+  const consolation = !won && round.results?.type === 'lie' && points > 0
   return (
     <>
-      {big && <ConfettiCelebration pieces={70} />}
+      {won && <ConfettiCelebration pieces={70} />}
       {round.kind === 'question' && (
         <motion.div
           initial={{ scale: 0.4, opacity: 0, rotate: -8 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 14 }}
           className={
-            scored
-              ? 'bg-brand-gradient rounded-3xl p-5 text-center text-white shadow-xl shadow-violet/30'
+            won || outcome === 'voted'
+              ? 'bg-primary rounded-3xl p-5 text-center text-primary-foreground'
               : 'glass rounded-3xl p-5 text-center'
           }
         >
-          <p className="flex justify-center text-4xl font-black">
-            {scored ? `+${points}` : round.is_mine ? <VenetianMask className="size-10" aria-label="Your statements" /> : '+0'}
+          <p className="flex justify-center text-4xl font-black tabular-nums">
+            {points > 0 ? `+${points}` : round.is_mine ? <VenetianMask className="size-10" aria-label="Your statements" /> : '+0'}
           </p>
-          <p className="font-semibold opacity-90">
-            {round.is_mine
-              ? scored
-                ? 'Your statements kept them guessing!'
-                : 'They saw right through you!'
-              : scored
-                ? round.results?.type === 'poll'
-                  ? 'Thanks for voting!'
-                  : 'Nice one!'
-                : round.mine
-                  ? 'Not this time — keep going!'
-                  : 'You missed this one — no penalty!'}
-          </p>
+          <p className="font-semibold opacity-90">{REVEAL_MESSAGE[outcome]}</p>
+          {consolation && <p className="mt-1 text-sm text-muted-foreground">Points for taking part</p>}
         </motion.div>
       )}
       <ResultReveal round={round} size="md" />

@@ -33,7 +33,7 @@ export function DashboardLayout() {
               <AppSidebar onNavigate={() => setOpen(false)} className="w-full border-0" />
             </SheetContent>
           </Sheet>
-          <main className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">
+          <main className="pb-safe-corner min-w-0 flex-1 px-4 pt-6 md:px-8 md:pt-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={location.pathname}

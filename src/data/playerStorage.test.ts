@@ -58,6 +58,35 @@ describe('player credential storage (reconnect support)', () => {
     expect(loadCredentials('session-1')).toBeNull()
   })
 
+  it('keeps each tab on its own seat when two players join from one browser', () => {
+    const tabA = memoryStorage()
+    const tabB = memoryStorage()
+    const tabC = memoryStorage()
+    const inTab = (tab: Storage) => vi.stubGlobal('window', { localStorage: storage, sessionStorage: tab })
+    const ben: PlayerCredentials = { ...creds, playerId: 'player-2', nickname: 'Ben' }
+
+    inTab(tabA)
+    saveCredentials(creds)
+    inTab(tabB)
+    saveCredentials(ben)
+    expect(loadCredentials('session-1')).toEqual(ben)
+    inTab(tabA)
+    expect(loadCredentials('session-1')).toEqual(creds) // not swapped to Ben's seat
+
+    // A new tab resumes the browser's latest seat, then keeps it.
+    inTab(tabC)
+    expect(loadCredentials('session-1')).toEqual(ben)
+    inTab(tabA)
+    saveCredentials(creds)
+    inTab(tabC)
+    expect(loadCredentials('session-1')).toEqual(ben)
+
+    // Leaving clears this tab's seat and the shared one.
+    clearCredentials('session-1')
+    expect(loadCredentials('session-1')).toBeNull()
+    expect(storage.getItem('quizrush:player:session-1')).toBeNull()
+  })
+
   it('is a no-op when storage is unavailable', () => {
     vi.unstubAllGlobals()
     expect(() => saveCredentials(creds)).not.toThrow()

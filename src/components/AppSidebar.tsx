@@ -20,7 +20,7 @@ export function AppSidebar({ onNavigate, className }: { onNavigate?: () => void;
         <BrandLogo to="/dashboard" size="sm" />
       </div>
       <Button
-        className="bg-brand-gradient h-11 text-white shadow-lg shadow-violet/25"
+        className="h-11"
         onClick={() => {
           onNavigate?.()
           navigate('/games')
@@ -74,9 +74,10 @@ export function AppSidebar({ onNavigate, className }: { onNavigate?: () => void;
         <Button
           variant="ghost"
           className="justify-start text-muted-foreground"
-          onClick={async () => {
-            await signOut()
-            navigate('/')
+          onClick={() => {
+            // Leave the signed-in pages first; otherwise their route guard sends the host to /login.
+            navigate('/', { replace: true })
+            void signOut()
           }}
         >
           <LogOut className="size-4" /> Sign out

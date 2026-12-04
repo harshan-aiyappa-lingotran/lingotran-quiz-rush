@@ -16,7 +16,13 @@ export function RoomCodeDisplay({ pin, size = 'lg', className }: { pin: string; 
       toast.error('Could not copy')
     }
   }
-  const text = { md: 'text-3xl', lg: 'text-5xl md:text-6xl', xl: 'text-6xl md:text-8xl' }[size]
+  // Sized so all six tiles fit: small phones, the single-column tablet layout, and the
+  // lobby's left column on wide screens (LobbyPage). Checked in tests/e2e/controls.spec.ts.
+  const text = {
+    md: 'text-3xl',
+    lg: 'text-4xl min-[400px]:text-5xl md:text-6xl',
+    xl: 'text-3xl min-[360px]:text-4xl min-[400px]:text-5xl sm:text-6xl md:text-7xl lg:text-5xl xl:text-6xl 2xl:text-7xl',
+  }[size]
   return (
     <div className={cn('flex flex-col items-center gap-2', className)}>
       <span className="text-xs font-semibold tracking-[0.3em] text-muted-foreground uppercase">Game PIN</span>
@@ -33,7 +39,7 @@ export function RoomCodeDisplay({ pin, size = 'lg', className }: { pin: string; 
             animate={{ rotateX: 0, opacity: 1 }}
             transition={{ delay: i * 0.07, type: 'spring', stiffness: 300, damping: 20 }}
             className={cn(
-              'glass grid place-items-center rounded-xl px-2.5 py-1 font-mono font-black tabular-nums md:px-3',
+              'glass grid place-items-center rounded-xl px-2 py-1 font-mono font-black tabular-nums min-[400px]:px-2.5 md:px-3',
               text,
               i === 2 && 'mr-2 md:mr-3',
             )}

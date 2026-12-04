@@ -36,7 +36,7 @@ export default function LeaderboardPage() {
 
   const s = data.session
   return (
-    <div className="flex min-h-dvh flex-col gap-8 px-4 py-6 md:px-10">
+    <div className="pb-safe-corner flex min-h-dvh flex-col gap-8 px-4 pt-6 md:px-10">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <QuizRushMark />
         <div className="text-center">
@@ -71,7 +71,7 @@ export default function LeaderboardPage() {
 
       <footer className="mt-auto flex flex-col items-center gap-3">
         {s.status === 'completed' && (
-          <Button asChild className="bg-brand-gradient text-white">
+          <Button asChild>
             <Link to={`/results/${sessionId}`}>See final results & awards</Link>
           </Button>
         )}

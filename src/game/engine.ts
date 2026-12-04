@@ -52,6 +52,32 @@ export function hasAnswered(round: RoundState | null | undefined): boolean {
   return round.mine.is_correct === true || (round.mine.attempts ?? 0) >= round.max_attempts
 }
 
+/**
+ * What a revealed round means for this player. It is based on the result, not
+ * on points: taking-part points (a wrong Two Truths guess, every author) and host
+ * bonuses don't make a round a win.
+ */
+export type RevealOutcome =
+  | 'right' // picked the right answer or spotted the lie
+  | 'wrong' // answered, but wrong (or fooled)
+  | 'voted' // poll: no right answer
+  | 'missed' // didn't answer
+  | 'author_fooled' // Two Truths author: at least half of the voters were fooled
+  | 'author_spotted' // Two Truths author: most voters spotted the lie
+  | 'author_no_votes' // Two Truths author: nobody voted
+
+export function revealOutcome(round: RoundState): RevealOutcome {
+  const results = round.results
+  if (round.is_mine) {
+    if (results?.type !== 'lie' || results.total === 0) return 'author_no_votes'
+    return results.fooled * 2 >= results.total ? 'author_fooled' : 'author_spotted'
+  }
+  if (!round.mine) return 'missed'
+  if (results?.type === 'poll') return 'voted'
+  if (results?.type === 'lie') return Number(round.mine.choice) === results.lie_index ? 'right' : 'wrong'
+  return round.mine.is_correct ? 'right' : 'wrong'
+}
+
 export function percent(part: number, total: number): number {
   if (total <= 0) return 0
   return Math.round((100 * part) / total)

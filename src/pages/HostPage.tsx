@@ -81,7 +81,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
         <span className="glass hidden rounded-full px-3 py-1 font-mono text-sm font-black tracking-widest sm:inline" title="Late joiners can use this PIN">
           PIN {formatPin(s.pin)}
         </span>
-        <span className="flex items-center gap-1 text-sm font-semibold" title="Players online">
+        <span className="flex items-center gap-1 text-sm font-semibold tabular-nums" title="Players online">
           <Users className="size-4 text-electric" /> {online.size}/{s.player_count}
         </span>
         <ConnectionPill connected={connected} />
@@ -96,13 +96,21 @@ function HostGame({ sessionId }: { sessionId: string }) {
         </Button>
       </header>
 
-      <div className="mx-auto grid w-full max-w-[1500px] flex-1 gap-6 px-4 pb-28 md:px-6 xl:grid-cols-[1fr_340px]">
+      <div className="mx-auto grid w-full max-w-[1500px] flex-1 gap-6 px-4 pb-44 md:px-6 xl:pb-28 xl:grid-cols-[1fr_340px]">
         <main className="flex min-w-0 flex-col gap-5">
           {/* Progress + timer strip */}
-          {(stage === 'answering' || stage === 'get_ready') && round && (
+          {(stage === 'answering' || stage === 'get_ready') && round?.kind === 'discussion' && (
+            <div className="flex items-center gap-4">
+              <p className="flex-1 text-sm font-semibold" role="status">
+                Discussion round: nothing to answer on phones. Press <strong>Reveal now</strong> when the room is ready.
+              </p>
+              {stage === 'answering' && <CountdownTimer endsAt={round.ends_at} totalSeconds={round.duration_seconds} pausedAt={s.paused_at} />}
+            </div>
+          )}
+          {(stage === 'answering' || stage === 'get_ready') && round && round.kind !== 'discussion' && (
             <div className="flex items-center gap-4">
               <div className="flex-1">
-                <div className="mb-1 flex justify-between text-sm font-semibold">
+                <div className="mb-1 flex justify-between text-sm font-semibold tabular-nums">
                   <span>
                     {round.answered_count} / {round.eligible_count} answered
                   </span>
@@ -180,10 +188,10 @@ function HostGame({ sessionId }: { sessionId: string }) {
             </>
           )}
           <section className="glass rounded-3xl p-4">
-            <h3 className="mb-3 flex items-center justify-between text-sm font-bold tracking-widest text-muted-foreground uppercase">
+            <h3 className="mb-3 flex items-center justify-between gap-3 text-sm font-bold tracking-widest text-muted-foreground uppercase">
               Players
-              <span className="flex items-center gap-1 text-xs normal-case">
-                tap <Gift className="size-3.5 text-game-pink" aria-label="the gift icon" /> to award a creativity bonus
+              <span className="flex items-center gap-1 text-xs font-medium tracking-normal normal-case">
+                tap <Gift className="size-3.5 text-electric" aria-label="the gift icon" /> to award a creativity bonus
               </span>
             </h3>
             <ul className="flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1">
@@ -195,7 +203,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
                   <button
                     type="button"
                     onClick={() => setBonusFor(p)}
-                    className="rounded-lg p-1 text-muted-foreground hover:bg-overlay/10 hover:text-game-amber"
+                    className="rounded-lg p-1 text-muted-foreground hover:bg-overlay/10 hover:text-electric"
                     aria-label={`Award bonus to ${p.nickname}`}
                   >
                     <Gift className="size-4" />
@@ -208,7 +216,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
       </div>
 
       {/* Controls */}
-      <div className="fixed inset-x-0 bottom-3 z-30 flex justify-center px-3">
+      <div className="bottom-safe-corner fixed inset-x-0 z-30 flex justify-center px-3 xl:bottom-3">
         <HostGameControls
           stage={stage}
           isLastRound={isLastRound}
@@ -245,7 +253,7 @@ function SubmissionsStage({ state, online }: { state: GameState; online: Set<str
       <motion.div
         animate={{ rotate: [0, -8, 8, 0] }}
         transition={{ repeat: Infinity, duration: 3 }}
-        className="bg-brand-gradient grid size-24 place-items-center rounded-3xl text-white shadow-xl shadow-primary/30"
+        className="bg-primary grid size-24 place-items-center rounded-3xl text-primary-foreground"
         aria-hidden
       >
         <VenetianMask className="size-12" />
@@ -283,7 +291,7 @@ function BonusDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Gift className="size-5 text-game-amber" /> Creativity bonus
+            <Gift className="size-5 text-electric" /> Creativity bonus
           </DialogTitle>
           <DialogDescription>
             Reward {player?.nickname} for a great answer, story or idea. Once per player per round.
@@ -291,7 +299,7 @@ function BonusDialog({
         </DialogHeader>
         <div className="grid grid-cols-3 gap-3">
           {options.map((pts) => (
-            <Button key={pts} size="lg" className={cn('h-16 text-xl font-black', pts === max && 'bg-brand-gradient text-white')} onClick={() => onAward(pts)}>
+            <Button key={pts} size="lg" className={cn('h-16 text-xl font-black tabular-nums', pts !== max && 'bg-primary/12 text-electric hover:bg-primary/20 dark:bg-primary/25 dark:hover:bg-primary/35')} onClick={() => onAward(pts)}>
               +{pts}
             </Button>
           ))}

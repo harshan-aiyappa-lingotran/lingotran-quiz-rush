@@ -10,6 +10,7 @@ import {
   ordinal,
   percent,
   podiumOrder,
+  revealOutcome,
   roundProgress,
   sessionStatusLabel,
 } from './engine'
@@ -152,6 +153,34 @@ describe('hasAnswered', () => {
     expect(hasAnswered(round({ mine: { answer: { guess: 'x' }, attempts: 1, is_correct: false } }))).toBe(false)
     expect(hasAnswered(round({ mine: { answer: { guess: 'x' }, attempts: 1, is_correct: true } }))).toBe(true)
     expect(hasAnswered(round({ max_attempts: 3, mine: { answer: { guess: 'x' }, attempts: 3, is_correct: false } }))).toBe(true)
+  })
+})
+
+describe('revealOutcome', () => {
+  const lie = (fooled: number, total: number) =>
+    ({ type: 'lie', counts: { '0': 0, '1': 0, '2': 0 }, total, lie_index: 2, fooled, correct_count: total - fooled, author: null }) as const
+  const revealed = (overrides: Partial<RoundState>) => round({ status: 'revealed', ...overrides })
+
+  it('Two Truths voter: spotting the lie is right; being fooled is wrong despite taking-part points', () => {
+    expect(revealOutcome(revealed({ mine: { choice: '2' }, results: lie(0, 1), my_points: 100 }))).toBe('right')
+    expect(revealOutcome(revealed({ mine: { choice: '0' }, results: lie(1, 1), my_points: 20 }))).toBe('wrong')
+    expect(revealOutcome(revealed({ mine: null, results: lie(1, 1) }))).toBe('missed')
+  })
+
+  it('Two Truths author: fooled at least half, spotted, or no votes', () => {
+    expect(revealOutcome(revealed({ is_mine: true, results: lie(1, 2), my_points: 70 }))).toBe('author_fooled')
+    expect(revealOutcome(revealed({ is_mine: true, results: lie(0, 1), my_points: 20 }))).toBe('author_spotted')
+    expect(revealOutcome(revealed({ is_mine: true, results: lie(1, 3), my_points: 20 }))).toBe('author_spotted')
+    expect(revealOutcome(revealed({ is_mine: true, results: lie(0, 0), my_points: 20 }))).toBe('author_no_votes')
+  })
+
+  it('polls have no right answer; quiz and guessing games follow is_correct, not points', () => {
+    const poll = { type: 'poll', counts: { a: 1, b: 0 }, total: 1, percent: { a: 100, b: 0 }, majority: 'a' } as const
+    expect(revealOutcome(revealed({ mine: { choice: 'a' }, results: poll, my_points: 20 }))).toBe('voted')
+    expect(revealOutcome(revealed({ mine: null, results: poll }))).toBe('missed')
+    const quiz = { type: 'quiz', counts: {}, total: 1, correct: 1, correct_count: 0 } as const
+    expect(revealOutcome(revealed({ mine: { answer: { choice: 0 }, is_correct: false }, results: quiz, my_points: 30 }))).toBe('wrong')
+    expect(revealOutcome(revealed({ mine: { answer: { choice: 1 }, is_correct: true }, results: quiz, my_points: 130 }))).toBe('right')
   })
 })
 

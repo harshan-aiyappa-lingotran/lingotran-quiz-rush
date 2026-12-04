@@ -42,6 +42,8 @@ function HostLobby({ sessionId }: { sessionId: string }) {
   const { state, error, connected, online, refetch } = useLiveGame(sessionId, 'host')
   const actions = useHostActions(sessionId)
   const opened = useRef(false)
+  // Set while the host cancels from the lobby: they go to the dashboard, not the results page.
+  const cancelling = useRef(false)
 
   useEffect(() => {
     if (state?.session.status === 'created' && !opened.current) {
@@ -49,7 +51,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
       actions.open.mutate([])
     }
     if (state && (state.session.status === 'in_progress' || state.session.status === 'paused')) navigate(`/host/${sessionId}`, { replace: true })
-    if (state?.session.status === 'completed') navigate(`/results/${sessionId}`, { replace: true })
+    if (state?.session.status === 'completed' && !cancelling.current) navigate(`/results/${sessionId}`, { replace: true })
   }, [state, sessionId, navigate, actions.open])
 
   if (error) {
@@ -80,7 +82,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
           <SessionStatusBadge session={s} />
         </div>
       </header>
-      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-8 px-4 pb-8 md:px-8 lg:grid-cols-[minmax(0,420px)_1fr]">
+      <main className="pb-safe-corner mx-auto grid w-full max-w-7xl flex-1 gap-8 px-4 md:px-8 lg:grid-cols-[minmax(0,420px)_1fr] xl:grid-cols-[minmax(0,540px)_1fr]">
         <motion.section
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
@@ -99,7 +101,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
           <QRCodeDisplay url={url} size={200} />
           <div className="flex flex-wrap justify-center gap-2 text-xs">
             {[
-              s.mode.engine === 'lie' && s.settings.use_player_submissions ? `${Math.round(s.settings.submission_seconds / 60)} min to write` : `${s.settings.rounds} rounds`,
+              s.mode.engine === 'lie' && s.settings.use_player_submissions ? `${Math.round(s.settings.submission_seconds / 60)} min to write` : `${s.settings.rounds} round${s.settings.rounds === 1 ? '' : 's'}`,
               `${s.settings.duration_seconds}s per round`,
               s.settings.teams ? `${s.settings.teams} teams` : 'Solo play',
               { always: 'Live scores', after_reveal: 'Scores after reveals', end: 'Scores at the end' }[s.settings.leaderboard],
@@ -122,7 +124,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="glass sticky bottom-4 flex flex-col items-center gap-3 rounded-3xl p-4 sm:flex-row"
+            className="glass bottom-safe-corner sticky flex flex-col items-center gap-3 rounded-3xl p-4 sm:flex-row"
           >
             <p className="flex-1 text-sm text-muted-foreground tabular-nums">
               {state.players.length === 0
@@ -131,9 +133,14 @@ function HostLobby({ sessionId }: { sessionId: string }) {
             </p>
             <Button
               variant="ghost"
-              onClick={async () => {
-                await actions.end.mutateAsync([])
-                navigate('/dashboard')
+              onClick={() => {
+                cancelling.current = true
+                actions.end.mutate([], {
+                  onSuccess: () => navigate('/dashboard', { replace: true }),
+                  onError: () => {
+                    cancelling.current = false
+                  },
+                })
               }}
               disabled={actions.busy}
             >
@@ -177,7 +184,7 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
   const others = state.players.filter((p) => p.id !== me.id)
 
   return (
-    <div className="flex min-h-dvh flex-col items-center gap-6 px-4 py-6">
+    <div className="pb-safe-corner flex min-h-dvh flex-col items-center gap-6 px-4 pt-6">
       <div className="flex w-full max-w-md items-center justify-between">
         <QuizRushMark size="sm" />
         <ConnectionPill connected={connected} />
