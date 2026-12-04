@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import { MessageCircle } from 'lucide-react'
 import { AnswerOption } from '@/components/AnswerOption'
 import { QuestionCard } from '@/components/QuestionCard'
@@ -114,7 +115,7 @@ export function HostRound({ state, promptOnly = false }: { state: GameState; pro
             <motion.span
               className="inline-block text-7xl tracking-[0.15em] md:text-9xl"
               animate={{ scale: [1, 1.06, 1] }}
-              transition={{ repeat: Infinity, duration: 2.5 }}
+              transition={settle(2.5)}
             >
               {c.emojis}
             </motion.span>

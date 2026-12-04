@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import { AlertTriangle, Loader2, RefreshCw, Sparkles, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { isStaleBuildError, reloadOntoNewBuild } from '@/lib/staleBuild'
@@ -41,7 +42,7 @@ export function EmptyState({
       <motion.span
         className="grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/30"
         animate={{ rotate: [0, -8, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 3, repeatDelay: 1 }}
+        transition={settle(3, { repeatDelay: 1 })}
         aria-hidden
       >
         <Icon className="size-8" />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { SCREEN_IN, settle } from '@/lib/motion'
 import { Eye, EyeOff, Gift, Maximize, Pause, Users, VenetianMask } from 'lucide-react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -7,7 +8,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Progress } from '@/components/ui/progress'
 import { QuizRushMark } from '@/components/BrandLogo'
 import { CountdownTimer, GetReadyCountdown } from '@/components/CountdownTimer'
-import { ErrorPanel, PageLoader } from '@/components/Feedback'
+import { ErrorPanel } from '@/components/Feedback'
+import { HostGameSkeleton } from '@/components/Skeletons'
 import { HostGameControls } from '@/components/HostGameControls'
 import { LiveLeaderboard, TeamLeaderboard } from '@/components/LiveLeaderboard'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
@@ -28,7 +30,7 @@ import { usePageTitle } from '@/hooks/usePageTitle'
 export default function HostPage() {
   const { sessionId = '' } = useParams()
   const { user, loading } = useAuth()
-  if (loading) return <PageLoader />
+  if (loading) return <HostGameSkeleton />
   if (!user) return <Navigate to={`/login?next=/host/${sessionId}`} replace />
   return <HostGame sessionId={sessionId} />
 }
@@ -58,7 +60,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
       </div>
     )
   }
-  if (!state) return <PageLoader label="Loading the game…" />
+  if (!state) return <HostGameSkeleton />
 
   const s = state.session
   const round = state.round
@@ -124,15 +126,8 @@ function HostGame({ sessionId }: { sessionId: string }) {
             </div>
           )}
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${stage}-${round?.id ?? s.phase}`}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.3 }}
-              className="flex flex-col gap-5"
-            >
+          {/* Enter-only stage change: results show the moment they arrive, with no exit to wait for. */}
+          <motion.div key={`${stage}-${round?.id ?? s.phase}`} {...SCREEN_IN} className="flex flex-col gap-5">
               {stage === 'submissions' && <SubmissionsStage state={state} online={online} />}
               {stage === 'get_ready' && round && (
                 <>
@@ -154,7 +149,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
                 <div className="glass flex flex-col items-center gap-3 rounded-3xl py-16 text-center">
                   <motion.span
                     animate={{ scale: [1, 1.15, 1] }}
-                    transition={{ repeat: Infinity, duration: 1.6 }}
+                    transition={settle(1.6)}
                     className="grid size-20 place-items-center rounded-3xl bg-primary/15 text-primary ring-1 ring-primary/30"
                     aria-hidden
                   >
@@ -167,8 +162,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
               {stage === 'between_rounds' && (
                 <div className="glass rounded-3xl py-16 text-center text-xl font-bold">Ready for the next question?</div>
               )}
-            </motion.div>
-          </AnimatePresence>
+          </motion.div>
 
           {/* Private answer peek (host device only) */}
           {answer && stage !== 'revealed' && (
@@ -223,6 +217,19 @@ function HostGame({ sessionId }: { sessionId: string }) {
           stage={stage}
           isLastRound={isLastRound}
           busy={actions.busy}
+          pending={
+            actions.reveal.isPending
+              ? 'reveal'
+              : actions.next.isPending
+                ? 'next'
+                : actions.pause.isPending
+                  ? 'pause'
+                  : actions.resume.isPending
+                    ? 'resume'
+                    : actions.close.isPending
+                      ? 'close'
+                      : null
+          }
           showLeaderboard={showBoard}
           onReveal={() => actions.reveal.mutate([])}
           onNext={() => actions.next.mutate([round?.id ?? null])}
@@ -254,7 +261,7 @@ function SubmissionsStage({ state, online }: { state: GameState; online: Set<str
     <div className="flex flex-col items-center gap-6 text-center">
       <motion.div
         animate={{ rotate: [0, -8, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 3 }}
+        transition={settle(3)}
         className="bg-primary grid size-24 place-items-center rounded-3xl text-primary-foreground"
         aria-hidden
       >

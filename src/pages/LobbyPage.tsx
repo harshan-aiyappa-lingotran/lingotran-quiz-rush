@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { motion } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import { Hand, KeyRound, LogOut, PartyPopper, Play, Users, Wifi, WifiOff, X } from 'lucide-react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { QuizRushMark } from '@/components/BrandLogo'
-import { ErrorPanel, PageLoader } from '@/components/Feedback'
+import { ErrorPanel } from '@/components/Feedback'
+import { HostLobbySkeleton, PhoneLobbySkeleton } from '@/components/Skeletons'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { QRCodeDisplay } from '@/components/QRCodeDisplay'
 import { RoomCodeDisplay } from '@/components/RoomCodeDisplay'
@@ -33,7 +35,7 @@ export default function LobbyPage() {
   const { user, loading } = useAuth()
   const creds = useMemo(() => loadCredentials(sessionId), [sessionId])
   if (creds) return <PlayerLobby sessionId={sessionId} creds={creds} />
-  if (loading) return <PageLoader />
+  if (loading) return <HostLobbySkeleton />
   if (user) return <HostLobby sessionId={sessionId} />
   return <Navigate to="/join" replace />
 }
@@ -68,7 +70,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
       </div>
     )
   }
-  if (!state) return <PageLoader label="Opening the lobby…" />
+  if (!state) return <HostLobbySkeleton />
 
   const s = state.session
   const url = joinUrl(s.pin)
@@ -148,7 +150,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
             >
               <X className="size-4" /> Cancel game
             </Button>
-            <motion.div animate={state.players.length > 0 ? { scale: [1, 1.04, 1] } : undefined} transition={{ repeat: Infinity, duration: 1.8 }}>
+            <motion.div animate={state.players.length > 0 ? { scale: [1, 1.04, 1] } : undefined} transition={settle(1.8)}>
               <Button
                 size="lg"
                 disabled={state.players.length === 0 || actions.busy}
@@ -181,7 +183,7 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
   }, [state, sessionId, navigate])
 
   if (error) return <PlayerAccessError error={error} sessionId={sessionId} onRetry={refetch} />
-  if (!state?.me) return <PageLoader label="Joining the room…" />
+  if (!state?.me) return <PhoneLobbySkeleton />
 
   const me = state.me
   const others = state.players.filter((p) => p.id !== me.id)
@@ -198,7 +200,7 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
         transition={{ type: 'spring', stiffness: 200, damping: 16 }}
         className="glass flex w-full max-w-md flex-col items-center gap-3 rounded-[2rem] p-8 text-center"
       >
-        <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 2.4, ease: 'easeInOut' }}>
+        <motion.div animate={{ y: [0, -10, 0] }} transition={settle(2.4, { ease: 'easeInOut' })}>
           <PlayerAvatar avatar={me.avatar} size="xl" />
         </motion.div>
         <h1 className="text-3xl font-black">{me.nickname}</h1>
@@ -209,7 +211,7 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
         <p className="text-muted-foreground">{state.session.title}</p>
         <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
           <span className="relative flex size-2.5">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-electric opacity-75" />
+            <span className="absolute inline-flex size-full animate-ping-few rounded-full bg-electric opacity-75" />
             <span className="relative inline-flex size-2.5 rounded-full bg-electric" />
           </span>
           {hostOnline ? 'Waiting for the host to start…' : 'Waiting for the host…'}

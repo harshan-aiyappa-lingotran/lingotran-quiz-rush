@@ -5,7 +5,8 @@ import { Link, useParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { QuizRushMark } from '@/components/BrandLogo'
-import { ErrorPanel, PageLoader } from '@/components/Feedback'
+import { ErrorPanel } from '@/components/Feedback'
+import { ResultsSkeleton } from '@/components/Skeletons'
 import { LiveLeaderboard, TeamLeaderboard } from '@/components/LiveLeaderboard'
 import { SessionStatusBadge } from '@/components/SessionStatusBadge'
 import { WinnerPodium } from '@/components/WinnerPodium'
@@ -27,7 +28,7 @@ export default function LeaderboardPage() {
   const onSignal = useCallback(() => void queryClient.invalidateQueries({ queryKey: ['leaderboard', sessionId] }), [queryClient, sessionId])
   useSessionSignals(sessionId, onSignal, data?.session.status !== 'completed')
 
-  if (isLoading) return <PageLoader label="Loading leaderboard…" />
+  if (isLoading) return <ResultsSkeleton label="Loading the leaderboard…" />
   if (error || !data) {
     return (
       <div className="grid min-h-dvh place-items-center p-6">
@@ -62,7 +63,7 @@ export default function LeaderboardPage() {
       ) : (
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr]">
           <div className="flex flex-col justify-end">
-            <WinnerPodium entries={data.leaderboard} />
+            <WinnerPodium entries={data.leaderboard} intro={s.status === 'completed'} />
           </div>
           <div className="flex flex-col gap-4">
             <LiveLeaderboard entries={data.leaderboard} limit={12} size="lg" />

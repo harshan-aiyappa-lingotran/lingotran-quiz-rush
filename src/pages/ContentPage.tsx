@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { PackGridSkeleton } from '@/components/Skeletons'
 import { DashboardHeader } from '@/components/DashboardHeader'
 import { EmptyState, ErrorPanel } from '@/components/Feedback'
 import { GameModeSelector } from '@/components/GameModeSelector'
@@ -102,11 +103,7 @@ export default function ContentPage() {
           {packsQuery.error ? (
             <ErrorPanel message={packsQuery.error.message} onRetry={() => void packsQuery.refetch()} />
           ) : packsQuery.isLoading ? (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
-              {[0, 1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-36 rounded-2xl" />
-              ))}
-            </div>
+            <PackGridSkeleton className="grid-cols-1 sm:grid-cols-2 xl:grid-cols-1" />
           ) : (
             <>
               <PackSection

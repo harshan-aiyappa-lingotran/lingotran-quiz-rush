@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import { Hand, Users } from 'lucide-react'
 import type { PlayerSummary } from '@/data/types'
 import { PlayerGrid } from './PlayerGrid'
@@ -39,7 +40,7 @@ export function WaitingRoom({
         <div className="glass flex flex-col items-center gap-3 rounded-3xl py-14 text-center">
           <motion.div
             animate={{ y: [0, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
+            transition={settle(2.2, { ease: 'easeInOut' })}
             className="grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/30"
             aria-hidden
           >

@@ -26,11 +26,11 @@ export function GameCard({
   const Icon = v.icon
   const body = (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0.4, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 20, delay: (index % 3) * 0.06 }}
+      transition={{ duration: 0.25, ease: 'easeOut', delay: (index % 3) * 0.04 }}
       className={cn(
         'group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl p-6 transition-colors',
         featured

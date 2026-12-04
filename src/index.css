@@ -98,6 +98,8 @@
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 2s ease-out infinite;
+  /* A "live" ping that settles after four beats (WCAG 2.2.2: no endless movement). */
+  --animate-ping-few: ping-few 1s cubic-bezier(0, 0, 0.2, 1) 4 forwards;
 }
 
 /* ---------------------------------------------------------------- Light */
@@ -117,6 +119,8 @@
   --secondary-foreground: oklch(0.3 0.15 289);
   --muted: oklch(0.955 0.016 289);
   --muted-foreground: oklch(0.47 0.045 289);
+  --skeleton: oklch(0.93 0.022 289);
+  --skeleton-shine: oklch(1 0 0 / 0.7);
   --accent: oklch(0.935 0.04 289);
   --accent-foreground: oklch(0.3 0.17 289);
   --destructive: oklch(0.5 0.19 25);
@@ -173,6 +177,8 @@
   --secondary-foreground: oklch(0.97 0.012 289);
   --muted: oklch(0.245 0.05 287);
   --muted-foreground: oklch(0.74 0.035 289);
+  --skeleton: oklch(0.29 0.055 287);
+  --skeleton-shine: oklch(1 0 0 / 0.07);
   --accent: oklch(0.3 0.09 289);
   --accent-foreground: oklch(0.97 0.012 289);
   --destructive: oklch(0.72 0.19 22);
@@ -267,10 +273,29 @@
 @utility bottom-safe-corner {
   bottom: calc(env(safe-area-inset-bottom, 0px) + 4.75rem);
 }
+/* Skeleton loaders: a soft highlight sweeps across the block (still for reduced motion). */
+@utility skeleton-shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
+    animation: skeleton-shine 1.6s ease-in-out infinite;
+  }
+}
 
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-12px) rotate(2deg); }
+}
+@keyframes skeleton-shine {
+  to { transform: translateX(100%); }
+}
+@keyframes ping-few {
+  75%, 100% { transform: scale(2); opacity: 0; }
 }
 @keyframes pulse-ring {
   0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ring) 50%, transparent); }

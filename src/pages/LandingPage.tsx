@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import {
   ArrowRight,
   Briefcase,
@@ -184,7 +185,7 @@ export default function LandingPage() {
           <motion.div
             className="glass absolute -top-4 -left-6 rounded-2xl px-3 py-2 text-sm font-bold"
             animate={{ y: [0, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 4 }}
+            transition={settle(4)}
           >
             <span className="flex items-center gap-1.5">
               <Flame className="size-4 text-electric" aria-hidden /> <span className="tabular-nums">+150 pts</span>
@@ -193,7 +194,7 @@ export default function LandingPage() {
           <motion.div
             className="glass absolute -right-4 bottom-10 rounded-2xl px-3 py-2 text-sm font-bold"
             animate={{ y: [0, 12, 0] }}
-            transition={{ repeat: Infinity, duration: 5 }}
+            transition={settle(5)}
           >
             <span className="flex items-center gap-1.5">
               <VenetianMask className="size-4 text-electric" aria-hidden /> Lie spotted!
@@ -237,10 +238,10 @@ export default function LandingPage() {
           {STEPS.map(({ icon: Icon, title, text }, i) => (
             <motion.li
               key={title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0.4, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.12, type: 'spring', stiffness: 200, damping: 20 }}
+              transition={{ delay: i * 0.05, duration: 0.25, ease: 'easeOut' }}
               className="bento-card relative flex flex-col gap-3 rounded-3xl p-6"
             >
               <span className="absolute top-4 right-6 text-6xl font-black text-overlay/10 tabular-nums" aria-hidden>
@@ -268,11 +269,11 @@ export default function LandingPage() {
               {AUDIENCES.map((a, i) => (
                 <motion.span
                   key={a.label}
-                  initial={{ opacity: 0, scale: 0.8 }}
+                  initial={{ opacity: 0.4, scale: 0.92 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   whileHover={{ scale: 1.05 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ delay: i * 0.03, duration: 0.25 }}
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold md:text-base"
                 >
                   <a.icon className="size-5 text-electric" aria-hidden />
@@ -313,15 +314,16 @@ export default function LandingPage() {
 
       {/* CTA + Lingotran */}
       <motion.section
-        initial={{ opacity: 0, scale: 0.96 }}
+        initial={{ opacity: 0.4, scale: 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.25 }}
         className="relative overflow-hidden rounded-[2rem] bg-lingotran-700 p-8 text-center text-white md:p-14"
       >
         <motion.div
           className="absolute -top-10 -left-10 opacity-15"
           animate={{ rotate: [0, 15, 0] }}
-          transition={{ repeat: Infinity, duration: 8 }}
+          transition={settle(5)}
           aria-hidden
         >
           <Snowflake className="size-40" strokeWidth={1.5} />

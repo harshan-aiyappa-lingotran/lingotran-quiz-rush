@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import { ArrowLeft, Loader2, Package, Pencil, Rocket, Settings2 } from 'lucide-react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -11,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { Skeleton } from '@/components/ui/skeleton'
+import { PackGridSkeleton } from '@/components/Skeletons'
 import { DashboardHeader } from '@/components/DashboardHeader'
 import { EmptyState, ErrorPanel } from '@/components/Feedback'
 import { GamePackCard } from '@/components/GamePackCard'
@@ -132,7 +134,7 @@ export default function GameModePage() {
           <motion.span
             className="grid size-20 place-items-center rounded-3xl bg-primary text-primary-foreground"
             animate={{ rotate: [0, -6, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 6 }}
+            transition={settle(4)}
           >
             <Icon className="size-10" />
           </motion.span>
@@ -151,7 +153,7 @@ export default function GameModePage() {
           <motion.span
             className="hidden size-28 shrink-0 place-items-center rounded-[2rem] bg-primary/12 text-electric ring-1 ring-primary/25 md:grid dark:bg-primary/20"
             animate={{ rotate: [0, -6, 6, 0], y: [0, -6, 0] }}
-            transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
+            transition={settle(4, { ease: 'easeInOut' })}
             aria-hidden
           >
             <v.icon className="size-14" />
@@ -173,11 +175,7 @@ export default function GameModePage() {
             </Button>
           </div>
           {packsQuery.isLoading ? (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {[0, 1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-36 rounded-2xl" />
-              ))}
-            </div>
+            <PackGridSkeleton className="grid-cols-1 sm:grid-cols-2" />
           ) : packsQuery.error ? (
             <ErrorPanel message={packsQuery.error.message} onRetry={() => void packsQuery.refetch()} />
           ) : !packsQuery.data?.length ? (
@@ -192,7 +190,7 @@ export default function GameModePage() {
         </section>
 
         {/* Settings */}
-        <section className="glass flex h-fit flex-col gap-5 rounded-3xl p-5 xl:sticky xl:top-6" aria-labelledby="settings-heading">
+        <section className="glass flex h-fit flex-col gap-5 rounded-3xl p-5" aria-labelledby="settings-heading">
           <h2 id="settings-heading" className="flex items-center gap-2 text-lg font-bold">
             <Settings2 className="size-5 text-electric" /> 2 · Configure
           </h2>
@@ -298,15 +296,22 @@ export default function GameModePage() {
           {!isLie && <ToggleRow label="Shuffle questions" checked={draft.shuffle} onChange={(v) => set('shuffle', v)} />}
           <ToggleRow label="Allow late joiners" checked={draft.allow_late_join} onChange={(v) => set('allow_late_join', v)} />
 
-          <Button
-            size="lg"
-            disabled={!packId || create.isPending}
-            onClick={() => create.mutate()}
-            className="h-13 text-base"
-          >
-            {create.isPending ? <Loader2 className="size-5 animate-spin" /> : <Rocket className="size-5" />}
-            Create game & open lobby
-          </Button>
+          {/*
+            On wide screens the button bar sticks to the bottom of the screen while the panel is in
+            view, so "Create" is never below the fold. Its padding keeps the button above the
+            Netlify badge in the corner.
+          */}
+          <div className="-mx-5 -mb-5 rounded-b-3xl bg-[var(--panel-bg)] px-5 pt-1 pb-5 xl:sticky xl:bottom-0 xl:z-10 xl:border-t xl:border-border xl:pt-4 xl:pb-[calc(env(safe-area-inset-bottom,0px)+5rem)]">
+            <Button
+              size="lg"
+              disabled={!packId || create.isPending}
+              onClick={() => create.mutate()}
+              className="h-13 w-full text-base"
+            >
+              {create.isPending ? <Loader2 className="size-5 animate-spin" /> : <Rocket className="size-5" />}
+              Create game & open lobby
+            </Button>
+          </div>
         </section>
       </div>
     </>

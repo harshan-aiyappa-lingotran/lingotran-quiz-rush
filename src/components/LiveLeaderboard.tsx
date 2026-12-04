@@ -1,12 +1,37 @@
+import { useMemo } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { Medal, Trophy } from 'lucide-react'
 import type { LeaderboardEntry, TeamStanding } from '@/data/types'
 import { TEAMS, teamName } from '@/game/avatars'
 import { cn } from '@/lib/utils'
+import { CountUp } from './CountUp'
 import { PlayerAvatar } from './PlayerAvatar'
 
-/** Medals for the top three: brand accent for 1st, muted for 2nd/3rd (the rank is also in the label). */
-const MEDAL = ['text-electric', 'text-muted-foreground', 'text-muted-foreground']
+/** Medals for the top three: brand accent, silver, bronze (the rank is also in the label). */
+const MEDAL = ['text-electric', 'text-muted-foreground', 'text-warning']
+
+/**
+ * Each player's rank as last shown on any board in this tab. Boards come and go
+ * (scores can be hidden between reveals), so this outlives them: the board that
+ * appears after a reveal can still show who climbed.
+ */
+const lastRanks = new Map<string, number>()
+
+/** Places moved since the last board, per player (positive = up). Stable until a rank changes. */
+function useRankMoves(entries: LeaderboardEntry[]): Map<string, number> {
+  const signature = entries.map((e) => `${e.player_id}:${e.rank}`).join('|')
+  return useMemo(() => {
+    const moves = new Map<string, number>()
+    for (const e of entries) {
+      const before = lastRanks.get(e.player_id)
+      if (before !== undefined && before !== e.rank) moves.set(e.player_id, before - e.rank)
+      lastRanks.set(e.player_id, e.rank)
+    }
+    return moves
+    // Only a rank change matters; the entries array is new on every poll.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature])
+}
 
 /** Animated ranking list — rows glide into their new positions as scores change. */
 export function LiveLeaderboard({
@@ -25,6 +50,7 @@ export function LiveLeaderboard({
   className?: string
 }) {
   const shown = entries.slice(0, limit)
+  const moves = useRankMoves(entries)
   return (
     <section className={cn('glass rounded-3xl p-4 md:p-5', className)} aria-label={title}>
       <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-widest text-muted-foreground uppercase">
@@ -43,7 +69,8 @@ export function LiveLeaderboard({
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ type: 'spring', stiffness: 350, damping: 30, delay: i * 0.03 }}
+                  // The stagger is for the entrance only; moving to a new rank starts at once.
+                  transition={{ type: 'spring', stiffness: 350, damping: 30, delay: i * 0.03, layout: { type: 'spring', stiffness: 350, damping: 30 } }}
                   className={cn(
                     'flex items-center gap-3 rounded-2xl bg-overlay/[0.04] px-3',
                     size === 'lg' ? 'py-3' : 'py-2',
@@ -62,14 +89,10 @@ export function LiveLeaderboard({
                     <p className={cn('truncate font-bold', size === 'lg' && 'text-lg')}>{e.nickname}</p>
                     {e.team ? <p className="truncate text-xs text-muted-foreground">{teamName(e.team)}</p> : null}
                   </div>
-                  <motion.span
-                    key={e.score}
-                    initial={{ scale: 1.4, color: 'var(--electric)' }}
-                    animate={{ scale: 1, color: 'var(--foreground)' }}
-                    className={cn('font-black tabular-nums', size === 'lg' ? 'text-2xl' : 'text-lg')}
-                  >
-                    {e.score.toLocaleString()}
-                  </motion.span>
+                  <RankMove by={moves.get(e.player_id)} rank={e.rank} />
+                  <span className={cn('font-black tabular-nums', size === 'lg' ? 'text-2xl' : 'text-lg')}>
+                    <CountUp value={e.score} />
+                  </span>
                 </motion.li>
               ))}
             </AnimatePresence>
@@ -77,6 +100,24 @@ export function LiveLeaderboard({
         </LayoutGroup>
       )}
     </section>
+  )
+}
+
+/** "▲2" / "▼1" beside a player who changed places; it fades after a couple of seconds. */
+function RankMove({ by, rank }: { by: number | undefined; rank: number }) {
+  if (!by) return null
+  return (
+    <motion.span
+      key={`${rank}:${by}`}
+      initial={{ opacity: 0, y: by > 0 ? 6 : -6 }}
+      animate={{ opacity: [0, 1, 1, 0], y: 0 }}
+      transition={{ duration: 2.6, times: [0, 0.1, 0.8, 1], y: { duration: 0.3 } }}
+      className={cn('text-xs font-black tabular-nums', by > 0 ? 'text-success' : 'text-destructive')}
+      aria-hidden
+    >
+      {by > 0 ? '▲' : '▼'}
+      {Math.abs(by)}
+    </motion.span>
   )
 }
 

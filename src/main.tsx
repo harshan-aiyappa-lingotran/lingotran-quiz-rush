@@ -35,7 +35,7 @@ createRoot(document.getElementById('root')!).render(
               <MotionConfig reducedMotion="user">
                 <TooltipProvider>
                   <App />
-                  <Toaster position="top-center" />
+                  <Toaster position="top-right" />
                 </TooltipProvider>
               </MotionConfig>
             </BrowserRouter>

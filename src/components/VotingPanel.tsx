@@ -61,11 +61,12 @@ export function VotingPanel({
             animate={{
               opacity: selected && !isSelected ? 0.6 : 1,
               x: 0,
-              scale: isSelected ? 1.02 : 1,
+              // Lock-in: a quick pop that settles slightly raised.
+              scale: isSelected ? [null, 1.05, 1.02] : 1,
             }}
             whileHover={!disabled && onVote ? { scale: 1.02, y: -4 } : undefined}
             whileTap={!disabled && onVote ? { scale: 0.97 } : undefined}
-            transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 22, scale: { duration: 0.24 } }}
             aria-pressed={isSelected}
             className={cn(
               'relative isolate flex flex-col items-center justify-center gap-2 overflow-hidden rounded-3xl p-6 text-center text-white shadow-md disabled:cursor-default outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
@@ -79,7 +80,7 @@ export function VotingPanel({
                 className="absolute inset-x-0 bottom-0 -z-10 bg-navy-950/30"
                 initial={{ height: 0 }}
                 animate={{ height: `${pct}%` }}
-                transition={{ type: 'spring', stiffness: 70, damping: 16 }}
+                transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
                 aria-hidden
               />
             )}

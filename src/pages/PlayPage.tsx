@@ -1,10 +1,12 @@
-import { useEffect, useMemo } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useMemo, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { SCREEN_IN, settle } from '@/lib/motion'
 import { Eye, Flag, Pause, VenetianMask } from 'lucide-react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { ConfettiCelebration } from '@/components/ConfettiCelebration'
+import { CountUp } from '@/components/CountUp'
 import { CountdownTimer, GetReadyCountdown } from '@/components/CountdownTimer'
-import { PageLoader } from '@/components/Feedback'
+import { PhoneGameSkeleton } from '@/components/Skeletons'
 import { LiveLeaderboard } from '@/components/LiveLeaderboard'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { ResultReveal } from '@/components/ResultReveal'
@@ -41,7 +43,7 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
   }, [status, sessionId, navigate])
 
   if (error) return <PlayerAccessError error={error} sessionId={sessionId} onRetry={refetch} />
-  if (!state?.me) return <PageLoader label="Getting you back in the game…" />
+  if (!state?.me) return <PhoneGameSkeleton />
 
   const stage = deriveStage(state, now)
   const me = state.me
@@ -63,15 +65,7 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
             {me.rank ? ` · ${ordinal(me.rank)} place` : ''}
           </p>
         </div>
-        <motion.span
-          key={me.score}
-          initial={{ scale: 1.5, color: 'var(--electric)' }}
-          animate={{ scale: 1, color: 'var(--foreground)' }}
-          className="text-xl font-black tabular-nums"
-          aria-label={`${me.score} points`}
-        >
-          {me.score.toLocaleString()}
-        </motion.span>
+        <HeaderScore score={me.score} />
         <ConnectionPill connected={connected} />
       </header>
 
@@ -90,20 +84,43 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
             <CountdownTimer endsAt={round.ends_at} totalSeconds={round.duration_seconds} pausedAt={state.session.paused_at} size={64} />
           </div>
         )}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${stage}-${round?.id ?? state.session.phase}-${hasAnswered(round)}`}
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-            className="flex flex-col gap-5"
-          >
-            <StageView state={state} creds={creds} stage={stage} />
-          </motion.div>
-        </AnimatePresence>
+        {/*
+          Enter-only stage change: the new stage fades in and nothing waits on an exit, so the
+          answer buttons work from the first frame. Answering keeps the same card (the key has
+          no "answered" part), so the choice locks in place instead of the card blanking.
+        */}
+        <motion.div key={`${stage}-${round?.id ?? state.session.phase}`} {...SCREEN_IN} className="flex flex-col gap-5">
+          <StageView state={state} creds={creds} stage={stage} />
+        </motion.div>
       </main>
     </div>
+  )
+}
+
+/** The header score: counts up to the new total, and a "+N" floats off it. */
+function HeaderScore({ score }: { score: number }) {
+  const reduce = useReducedMotion()
+  // The last score shown, to know what was just gained (state derived during render).
+  const [seen, setSeen] = useState({ score, gain: 0, n: 0 })
+  if (seen.score !== score) setSeen({ score, gain: score - seen.score, n: seen.n + 1 })
+  return (
+    <span className="relative text-xl font-black tabular-nums" aria-label={`${score} points`}>
+      <CountUp value={score} />
+      {/* A floating +N: motion only (the reveal card shows the points), gone once it has floated. */}
+      {seen.gain > 0 && !reduce && (
+        <motion.span
+          key={seen.n}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: [0, 1, 1, 0], y: -22 }}
+          transition={{ duration: 1.3, times: [0, 0.15, 0.7, 1], ease: 'easeOut' }}
+          onAnimationComplete={() => setSeen((s) => (s.n === seen.n ? { ...s, gain: 0 } : s))}
+          className="pointer-events-none absolute -top-2 right-0 text-sm font-black text-electric"
+          aria-hidden
+        >
+          +{seen.gain}
+        </motion.span>
+      )}
+    </span>
   )
 }
 
@@ -148,7 +165,7 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
         <div className="glass flex flex-col items-center gap-3 rounded-3xl py-14 text-center">
           <motion.span
             animate={{ scale: [1, 1.15, 1] }}
-            transition={{ repeat: Infinity, duration: 1.6 }}
+            transition={settle(1.6)}
             className="grid size-20 place-items-center rounded-3xl bg-primary/15 text-primary ring-1 ring-primary/30"
             aria-hidden
           >
@@ -180,7 +197,7 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
         <div className="flex flex-col items-center gap-3 py-14 text-center">
           <motion.span
             animate={{ y: [0, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
+            transition={settle(2)}
             className="grid size-20 place-items-center rounded-3xl bg-primary/15 text-primary ring-1 ring-primary/30"
             aria-hidden
           >

@@ -1,12 +1,14 @@
 import { useCallback, useMemo } from 'react'
 import { motion } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import { BarChart3, Clock, Gamepad2, Hourglass, LayoutDashboard, RotateCcw, Target, Trophy, Users } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { QuizRushMark } from '@/components/BrandLogo'
 import { ConfettiCelebration } from '@/components/ConfettiCelebration'
-import { ErrorPanel, PageLoader } from '@/components/Feedback'
+import { ErrorPanel } from '@/components/Feedback'
+import { ResultsSkeleton } from '@/components/Skeletons'
 import { LiveLeaderboard, TeamLeaderboard } from '@/components/LiveLeaderboard'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { WinnerPodium } from '@/components/WinnerPodium'
@@ -31,7 +33,7 @@ export default function ResultsPage() {
   const onSignal = useCallback(() => void queryClient.invalidateQueries({ queryKey: ['results', sessionId] }), [queryClient, sessionId])
   useSessionSignals(sessionId, onSignal, !data?.ready)
 
-  if (isLoading) return <PageLoader label="Tallying the scores…" />
+  if (isLoading) return <ResultsSkeleton label="Tallying the scores…" />
   if (error || !data) {
     return (
       <div className="grid min-h-dvh place-items-center p-6">
@@ -47,7 +49,7 @@ export default function ResultsPage() {
         <div className="glass flex max-w-md flex-col items-center gap-3 rounded-3xl p-8">
           <motion.span
             animate={{ rotate: [0, 180, 180, 360] }}
-            transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
+            transition={settle(3, { ease: 'easeInOut' })}
             className="grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/30"
             aria-hidden
           >

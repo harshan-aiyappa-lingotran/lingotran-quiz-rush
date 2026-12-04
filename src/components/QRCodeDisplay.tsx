@@ -3,6 +3,7 @@ import QRCode from 'qrcode'
 import { motion } from 'framer-motion'
 import { Check, Link2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 
 /**
@@ -50,7 +51,7 @@ export function QRCodeDisplay({ url, size = 220, className }: { url: string; siz
         {dataUrl ? (
           <img src={dataUrl} alt="QR code to join the game" width={size} height={size} />
         ) : (
-          <div className="size-full animate-pulse rounded-xl bg-lingotran-100" />
+          <Skeleton className="size-full rounded-xl" />
         )}
       </div>
       <p className="text-center text-sm font-semibold">Scan to join</p>

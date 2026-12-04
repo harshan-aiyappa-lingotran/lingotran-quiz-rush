@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { Route, Routes } from 'react-router'
-import { PageLoader } from '@/components/Feedback'
+import { RouteSkeleton } from '@/components/Skeletons'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { isSupabaseConfigured } from '@/data/supabase'
 import { useNewVersionCheck } from '@/lib/newVersion'
@@ -41,7 +41,7 @@ export default function App() {
           Setup needed: add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (see ENVIRONMENT_SETUP.md).
         </div>
       )}
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<RouteSkeleton />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />

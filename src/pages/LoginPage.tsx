@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import { ArrowLeftRight, KeyRound, Loader2, Mail, Scale, SmilePlus, User, UserSearch, VenetianMask, Zap } from 'lucide-react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
@@ -84,7 +85,7 @@ export default function LoginPage() {
             className="absolute text-white opacity-25"
             style={{ top: `${15 + ((i * 13) % 60)}%`, right: `${8 + ((i * 17) % 40)}%` }}
             animate={{ y: [0, -18, 0], rotate: [0, i % 2 ? 12 : -12, 0] }}
-            transition={{ repeat: Infinity, duration: 4 + i, ease: 'easeInOut' }}
+            transition={settle(4 + (i % 2), { ease: 'easeInOut' })}
             aria-hidden
           >
             <Icon className="size-12" strokeWidth={1.75} />

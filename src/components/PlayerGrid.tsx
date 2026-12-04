@@ -21,7 +21,9 @@ export function PlayerGrid({
   className?: string
 }) {
   return (
-    <ul className={cn('grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5', className)} aria-label="Players">
+    // As many columns as fit with at least 10rem each, so a nickname is readable on any screen
+    // (fixed column counts squeezed names to one letter in the lobby's side column).
+    <ul className={cn('grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-3', className)} aria-label="Players">
       <AnimatePresence initial={false}>
         {players.map((p) => (
           <motion.li
@@ -56,12 +58,13 @@ export function PlayerGrid({
               <button
                 type="button"
                 onClick={() => onRemove(p)}
-                // Touch screens can't hover, so the button is always shown there. With a mouse it
-                // stays out of the way (the lobby is on the big screen) until hover or focus.
-                className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-destructive/20 hover:text-destructive [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100"
+                // A corner badge, so it never takes room from the name. Touch screens can't hover, so
+                // it is always shown there; with a mouse it stays out of the way (the lobby is on the
+                // big screen) until hover or focus.
+                className="absolute -top-2 -right-2 grid size-7 place-items-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition hover:border-destructive hover:bg-destructive hover:text-white [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100"
                 aria-label={`Remove ${p.nickname}`}
               >
-                <UserMinus className="size-4" />
+                <UserMinus className="size-3.5" />
               </button>
             )}
           </motion.li>

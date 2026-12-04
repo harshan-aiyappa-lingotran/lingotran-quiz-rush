@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { settle } from '@/lib/motion'
 import { ArrowLeft, ArrowRight, Dices, Gamepad2, Loader2, Rocket, RotateCcw } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
@@ -98,7 +99,7 @@ export default function JoinPage() {
             >
               <motion.div
                 animate={{ rotate: [0, -10, 10, 0] }}
-                transition={{ repeat: Infinity, duration: 3, repeatDelay: 2 }}
+                transition={settle(3, { repeatDelay: 2 })}
                 className="bg-primary mx-auto grid size-20 place-items-center rounded-3xl text-primary-foreground"
                 aria-hidden
               >
@@ -114,7 +115,7 @@ export default function JoinPage() {
                   setPin(normalizePin(e.target.value))
                   setError(null)
                 }}
-                placeholder="ABC123"
+                placeholder="PIN"
                 aria-label="Game PIN"
                 autoFocus
                 autoComplete="off"

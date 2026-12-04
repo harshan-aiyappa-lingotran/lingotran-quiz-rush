@@ -30,10 +30,11 @@ export function CountdownTimer({
   const stroke = 7
   const r = (size - stroke) / 2
   const c = 2 * Math.PI * r
-  const urgent = seconds <= 5 && seconds > 0
-  // Brand purple throughout; only the final seconds switch to the urgent (destructive) tone,
-  // always alongside the number itself (never colour alone).
-  const color = urgent ? 'var(--destructive)' : 'var(--electric)'
+  // Brand purple, amber for the last five seconds, red for the last three, always alongside
+  // the number itself (never colour alone).
+  const warn = !pausedAt && seconds <= 5 && seconds > 3
+  const urgent = !pausedAt && seconds <= 3 && seconds > 0
+  const color = urgent ? 'var(--destructive)' : warn ? 'var(--warning)' : 'var(--electric)'
 
   return (
     <div
@@ -57,6 +58,17 @@ export function CountdownTimer({
           style={{ transition: 'stroke-dashoffset 120ms linear, stroke 300ms' }}
         />
       </svg>
+      {urgent && (
+        // A heartbeat ring each second at the very end (a fade only with reduced motion).
+        <motion.span
+          key={`beat-${seconds}`}
+          className="pointer-events-none absolute inset-0 rounded-full ring-4 ring-destructive"
+          initial={{ opacity: 0.7, scale: 1 }}
+          animate={{ opacity: 0, scale: 1.25 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          aria-hidden
+        />
+      )}
       <motion.span
         key={seconds}
         initial={{ scale: urgent ? 1.5 : 1.15, opacity: 0.4 }}

@@ -34,7 +34,7 @@ export function ResultReveal({ round, size = 'lg' }: { round: RoundState; size?:
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.15, duration: 0.2 }}
           className="glass flex items-start gap-2 rounded-2xl p-4 text-left text-sm md:text-base"
         >
           <Lightbulb className="mt-0.5 size-5 shrink-0 text-electric" />
@@ -120,10 +120,9 @@ function LieReveal({ round, results }: { round: RoundState; results: LieResults 
           return (
             <motion.li
               key={i}
-              initial={{ rotateX: 90, opacity: 0 }}
-              animate={{ rotateX: 0, opacity: 1 }}
-              transition={{ delay: 0.25 + i * 0.25, type: 'spring', stiffness: 200, damping: 18 }}
-              style={{ transformPerspective: 800 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: 'easeOut', delay: i * 0.04 }}
               className={cn(
                 'flex items-center gap-3 rounded-2xl p-4 text-left text-lg font-semibold',
                 isLie ? 'bg-primary text-primary-foreground' : 'bg-success/12 text-foreground',

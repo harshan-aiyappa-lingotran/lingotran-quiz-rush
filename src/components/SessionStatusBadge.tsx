@@ -29,7 +29,7 @@ export function SessionStatusBadge({
       )}
     >
       <span className="relative flex size-2">
-        {live && <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />}
+        {live && <span className="absolute inline-flex size-full animate-ping-few rounded-full bg-success opacity-75" />}
         <span className="relative inline-flex size-2 rounded-full bg-current" />
       </span>
       {sessionStatusLabel(session)}
