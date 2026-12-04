@@ -4,7 +4,7 @@ import { EyeOff } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
-import { QuizRushMark, PoweredByLingotran } from '@/components/BrandLogo'
+import { QuizRushMark } from '@/components/BrandLogo'
 import { ErrorPanel, PageLoader } from '@/components/Feedback'
 import { LiveLeaderboard, TeamLeaderboard } from '@/components/LiveLeaderboard'
 import { SessionStatusBadge } from '@/components/SessionStatusBadge'
@@ -75,7 +75,6 @@ export default function LeaderboardPage() {
             <Link to={`/results/${sessionId}`}>See final results & awards</Link>
           </Button>
         )}
-        <PoweredByLingotran />
       </footer>
     </div>
   )

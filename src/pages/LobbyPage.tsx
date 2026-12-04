@@ -4,7 +4,7 @@ import { Hand, KeyRound, LogOut, PartyPopper, Play, Users, Wifi, WifiOff, X } fr
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { QuizRushMark, PoweredByLingotran } from '@/components/BrandLogo'
+import { QuizRushMark } from '@/components/BrandLogo'
 import { ErrorPanel, PageLoader } from '@/components/Feedback'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { QRCodeDisplay } from '@/components/QRCodeDisplay'
@@ -158,9 +158,6 @@ function HostLobby({ sessionId }: { sessionId: string }) {
           </motion.div>
         </section>
       </main>
-      <footer className="flex justify-center pb-6">
-        <PoweredByLingotran />
-      </footer>
     </div>
   )
 }

@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { QuizRushMark, PoweredByLingotran, BrandLogo } from '@/components/BrandLogo'
+import { BrandLogo, QuizRushMark } from '@/components/BrandLogo'
 import { sendPasswordReset, signInWithPassword, signUpWithPassword } from '@/data/auth'
 import { useAuth } from '@/hooks/useAuth'
 import { cn } from '@/lib/utils'
@@ -76,7 +76,6 @@ export default function LoginPage() {
             Create sessions, share a PIN and watch the room light up. Players join instantly — no accounts needed.
           </p>
         </div>
-        <PoweredByLingotran tone="dark" />
         {[VenetianMask, Zap, Scale, UserSearch, SmilePlus, ArrowLeftRight].map((Icon, i) => (
           <motion.span
             key={i}

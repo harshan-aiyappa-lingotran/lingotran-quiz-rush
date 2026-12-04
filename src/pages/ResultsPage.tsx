@@ -4,7 +4,7 @@ import { BarChart3, Clock, Gamepad2, Hourglass, LayoutDashboard, RotateCcw, Targ
 import { Link, useParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
-import { QuizRushMark, PoweredByLingotran } from '@/components/BrandLogo'
+import { QuizRushMark } from '@/components/BrandLogo'
 import { ConfettiCelebration } from '@/components/ConfettiCelebration'
 import { ErrorPanel, PageLoader } from '@/components/Feedback'
 import { LiveLeaderboard, TeamLeaderboard } from '@/components/LiveLeaderboard'
@@ -190,7 +190,6 @@ export default function ResultsPage() {
             </Button>
           )}
         </div>
-        <PoweredByLingotran />
       </footer>
     </div>
   )

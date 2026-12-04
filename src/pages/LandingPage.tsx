@@ -25,7 +25,6 @@ import { Link, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { GameCard } from '@/components/GameCard'
-import { LingotranBadge, QuizRushMark } from '@/components/BrandLogo'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { PublicLayout } from '@/layouts/PublicLayout'
 import { normalizePin } from '@/data/player'
@@ -77,11 +76,8 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-start gap-4"
           >
-            {/* Lingotran | QuizRush product lockup */}
-            <QuizRushMark size="md" className="sm:hidden" />
-            <QuizRushMark size="lg" layout="inline" className="hidden sm:inline-flex" />
-            <span className="glass inline-flex w-fit items-center gap-2 rounded-full py-1 pr-4 pl-1 text-sm font-semibold">
-              <LingotranBadge className="size-7 p-0.5" />
+            {/* The header already carries the Lingotran | QuizRush lockup; don't repeat it here. */}
+            <span className="glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold">
               A new social game experience from Lingotran
             </span>
           </motion.div>
@@ -305,7 +301,6 @@ export default function LandingPage() {
             <Link to="/join">I have a PIN</Link>
           </Button>
         </div>
-        <QuizRushMark size="md" tone="dark" className="mx-auto mt-10" />
       </motion.section>
     </PublicLayout>
   )

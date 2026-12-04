@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { BrandLogo, PoweredByLingotran, QuizRushMark } from '@/components/BrandLogo'
+import { BrandLogo, QuizRushMark } from '@/components/BrandLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/useAuth'
@@ -47,7 +47,6 @@ export function PublicFooter() {
           <p className="text-xs text-muted-foreground">Break the Ice. Spark Connections. Have Fun.</p>
         </div>
         <div className="flex flex-col items-center gap-1.5 sm:items-end">
-          <PoweredByLingotran />
           <p className="text-xs text-muted-foreground">© {YEAR} Lingotran. QuizRush is a Lingotran product.</p>
         </div>
       </div>
