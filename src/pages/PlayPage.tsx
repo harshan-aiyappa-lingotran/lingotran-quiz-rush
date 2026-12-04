@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Eye, Flag, Pause, VenetianMask } from 'lucide-react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { ConfettiCelebration } from '@/components/ConfettiCelebration'
 import { CountdownTimer, GetReadyCountdown } from '@/components/CountdownTimer'
@@ -114,8 +115,13 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
     case 'paused':
       return (
         <div className="glass flex flex-col items-center gap-3 rounded-3xl py-14 text-center">
-          <motion.span animate={{ scale: [1, 1.15, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="text-6xl">
-            ⏸️
+          <motion.span
+            animate={{ scale: [1, 1.15, 1] }}
+            transition={{ repeat: Infinity, duration: 1.6 }}
+            className="grid size-20 place-items-center rounded-3xl bg-primary/15 text-primary ring-1 ring-primary/30"
+            aria-hidden
+          >
+            <Pause className="size-10 fill-current" />
           </motion.span>
           <h2 className="text-2xl font-black">Paused</h2>
           <p className="text-muted-foreground">Hang tight — the host will resume shortly.</p>
@@ -125,7 +131,15 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
       return (
         <div className="flex flex-col items-center gap-3 py-14 text-center">
           <ConfettiCelebration />
-          <span className="text-6xl">🏁</span>
+          <motion.span
+            initial={{ scale: 0, rotate: -20 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 14 }}
+            className="bg-brand-gradient grid size-20 place-items-center rounded-3xl text-white shadow-xl shadow-primary/30"
+            aria-hidden
+          >
+            <Flag className="size-10" />
+          </motion.span>
           <h2 className="text-3xl font-black">That's a wrap!</h2>
           <p className="text-muted-foreground">Loading the final results…</p>
         </div>
@@ -133,8 +147,13 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
     default:
       return (
         <div className="flex flex-col items-center gap-3 py-14 text-center">
-          <motion.span animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 2 }} className="text-6xl">
-            👀
+          <motion.span
+            animate={{ y: [0, -10, 0] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+            className="grid size-20 place-items-center rounded-3xl bg-primary/15 text-primary ring-1 ring-primary/30"
+            aria-hidden
+          >
+            <Eye className="size-10" />
           </motion.span>
           <h2 className="text-2xl font-black">Eyes on the host screen</h2>
           <p className="text-muted-foreground">The next round is coming up…</p>
@@ -162,12 +181,14 @@ function RevealView({ state }: { state: GameState }) {
               : 'glass rounded-3xl p-5 text-center'
           }
         >
-          <p className="text-4xl font-black">{scored ? `+${points}` : round.is_mine ? '🎭' : '+0'}</p>
+          <p className="flex justify-center text-4xl font-black">
+            {scored ? `+${points}` : round.is_mine ? <VenetianMask className="size-10" aria-label="Your statements" /> : '+0'}
+          </p>
           <p className="font-semibold opacity-90">
             {round.is_mine
               ? scored
                 ? 'Your statements kept them guessing!'
-                : 'They saw right through you 😄'
+                : 'They saw right through you!'
               : scored
                 ? round.results?.type === 'poll'
                   ? 'Thanks for voting!'

@@ -51,7 +51,7 @@ export function HostRound({ state }: { state: GameState }) {
               <AnswerOption key={i} index={i} label={st} />
             ))}
           </ol>
-          <p className="mt-4 text-muted-foreground">Written by someone in this room… 👀</p>
+          <p className="mt-4 text-muted-foreground">Written by someone in this room…</p>
         </QuestionCard>
       )
     }

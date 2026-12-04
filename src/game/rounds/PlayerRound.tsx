@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Loader2, MessageCircle, Send, X } from 'lucide-react'
+import { Check, Loader2, MessageCircle, ScanSearch, Send, X } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -108,7 +108,7 @@ export function PlayerRound({ state, creds }: { state: GameState; creds: PlayerC
     return (
       <QuestionCard eyebrow="Discussion" prompt={c.prompt} size="md" visual={<MessageCircle className="mx-auto size-12 text-electric" />}>
         {c.example && <p className="glass rounded-2xl p-4 text-left text-base">{c.example}</p>}
-        <p className="mt-4 text-sm font-semibold text-muted-foreground">Talk it over with the room — no answers needed 💬</p>
+        <p className="mt-4 text-sm font-semibold text-muted-foreground">Talk it over with the room — no answers needed.</p>
       </QuestionCard>
     )
   }
@@ -136,7 +136,7 @@ export function PlayerRound({ state, creds }: { state: GameState; creds: PlayerC
       const c = round.content as unknown as LieContent
       if (round.is_mine) {
         return (
-          <QuestionCard eyebrow="These are yours!" prompt="Watch the room try to spot your lie 😏" size="md">
+          <QuestionCard eyebrow="These are yours!" prompt="Watch the room try to spot your lie" size="md">
             <ol className="flex flex-col gap-2 text-left">
               {c.statements.map((s, i) => (
                 <li key={i} className="glass rounded-2xl p-3 font-semibold">
@@ -149,7 +149,9 @@ export function PlayerRound({ state, creds }: { state: GameState; creds: PlayerC
       }
       return (
         <div className="flex flex-col gap-4">
-          <h2 className="text-center text-2xl font-black">Which one is the lie? 🕵️</h2>
+          <h2 className="flex items-center justify-center gap-2 text-center text-2xl font-black">
+            <ScanSearch className="size-7 text-game-amber" aria-hidden /> Which one is the lie?
+          </h2>
           <div className="flex flex-col gap-3">
             {c.statements.map((s, i) => (
               <AnswerOption
@@ -186,7 +188,7 @@ export function PlayerRound({ state, creds }: { state: GameState; creds: PlayerC
               />
             ))}
           </div>
-          {mine !== undefined && <LockedIn text="Answer locked in! Fingers crossed 🤞" />}
+          {mine !== undefined && <LockedIn text="Answer locked in! Fingers crossed." />}
         </div>
       )
     }

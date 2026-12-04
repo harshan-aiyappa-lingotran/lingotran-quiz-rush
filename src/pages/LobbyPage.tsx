@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { LogOut, Play, Users, Wifi, WifiOff, X } from 'lucide-react'
+import { Hand, KeyRound, LogOut, PartyPopper, Play, Users, Wifi, WifiOff, X } from 'lucide-react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -198,7 +198,9 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
         </motion.div>
         <h1 className="text-3xl font-black">{me.nickname}</h1>
         {me.team ? <p className="font-semibold text-electric">{teamName(me.team)}</p> : null}
-        <p className="text-lg font-bold">You're in! 🎉</p>
+        <p className="flex items-center gap-2 text-lg font-bold">
+          You're in! <PartyPopper className="size-5 text-game-amber" aria-hidden />
+        </p>
         <p className="text-muted-foreground">{state.session.title}</p>
         <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
           <span className="relative flex size-2.5">
@@ -272,7 +274,9 @@ export function PlayerAccessError({ error, sessionId, onRetry }: { error: Error;
     <div className="grid min-h-dvh place-items-center p-6">
       {fatal ? (
         <div className="glass flex max-w-md flex-col items-center gap-3 rounded-3xl p-8 text-center">
-          <span className="text-5xl">{code === 'player_removed' ? '👋' : '🔑'}</span>
+          <span className="grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/30" aria-hidden>
+            {code === 'player_removed' ? <Hand className="size-8" /> : <KeyRound className="size-8" />}
+          </span>
           <h2 className="text-xl font-bold">{error.message}</h2>
           <Button asChild className="bg-brand-gradient text-white">
             <Link to="/join">Join a game</Link>

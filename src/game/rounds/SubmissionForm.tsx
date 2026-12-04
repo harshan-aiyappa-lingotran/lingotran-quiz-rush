@@ -29,7 +29,7 @@ export function SubmissionForm({ state, creds }: { state: GameState; creds: Play
     setBusy(true)
     try {
       await submitStatements(creds, statements.map((s) => s.trim()), lie)
-      toast.success('Locked in! Your lie is safe with us 🤫')
+      toast.success('Locked in! Your lie is safe with us.')
       setEditing(false)
       void queryClient.invalidateQueries({ queryKey: gameQueryKey('player', state.session.id, creds.playerId) })
     } catch (err) {
@@ -89,12 +89,18 @@ export function SubmissionForm({ state, creds }: { state: GameState; creds: Play
               lie === i ? 'bg-game-coral text-navy-950' : 'bg-white/5 hover:bg-white/10',
             )}
           >
-            {lie === i ? '🎭' : '✅'}
+            {lie === i ? <VenetianMask className="size-6" aria-hidden /> : <Check className="size-6 text-success" aria-hidden />}
           </motion.button>
         </div>
       ))}
       <p className="text-center text-xs text-muted-foreground">
-        {lie === null ? 'Tap a ✅ to mark your lie' : `Statement ${lie + 1} is your lie — nobody else can see this`}
+        {lie === null ? (
+          <span className="inline-flex items-center gap-1">
+            Tap the <Check className="size-3.5 text-success" aria-label="check" /> next to a statement to mark it as your lie
+          </span>
+        ) : (
+          `Statement ${lie + 1} is your lie — nobody else can see this`
+        )}
       </p>
       {statements.every((s) => s.trim()) && error && <p className="text-center text-sm text-destructive">{error}</p>}
       <Button type="submit" size="lg" disabled={busy || Boolean(error) || lie === null} className="bg-brand-gradient h-13 text-base text-white">

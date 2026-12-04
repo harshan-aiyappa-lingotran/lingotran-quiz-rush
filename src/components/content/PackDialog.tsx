@@ -94,11 +94,14 @@ function PackDialogBody({ onOpenChange, modes, ownerId, pack, defaultModeId, onS
                 <SelectValue placeholder="Choose a game mode" />
               </SelectTrigger>
               <SelectContent>
-                {modes.map((m) => (
-                  <SelectItem key={m.id} value={m.id}>
-                    {modeVisual(m.id).emoji} {m.name}
-                  </SelectItem>
-                ))}
+                {modes.map((m) => {
+                  const ModeIcon = modeVisual(m.id).icon
+                  return (
+                    <SelectItem key={m.id} value={m.id}>
+                      <ModeIcon className="size-4" aria-hidden /> {m.name}
+                    </SelectItem>
+                  )
+                })}
               </SelectContent>
             </Select>
             {editing && <p className="text-xs text-muted-foreground">A pack's game mode can't change after creation.</p>}

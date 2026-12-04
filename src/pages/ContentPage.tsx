@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Layers, Plus, Sparkles } from 'lucide-react'
+import { Layers, MousePointerClick, Package, Plus, Sparkles, Wrench } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
@@ -114,7 +114,7 @@ export default function ContentPage() {
                 onSelect={(id) => update({ pack: id })}
                 empty={
                   <EmptyState
-                    emoji="🛠️"
+                    icon={Wrench}
                     title="No packs of your own yet"
                     description="Create a pack, or duplicate a ready-made one and make it yours."
                     action={
@@ -132,7 +132,7 @@ export default function ContentPage() {
                 packs={builtIn}
                 selectedId={selected?.id ?? null}
                 onSelect={(id) => update({ pack: id })}
-                empty={<EmptyState emoji="📦" title="No ready-made packs for this mode" className="py-8" />}
+                empty={<EmptyState icon={Package} title="No ready-made packs for this mode" className="py-8" />}
               />
             </>
           )}
@@ -157,7 +157,7 @@ export default function ContentPage() {
             ) : (
               <motion.div key="none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <EmptyState
-                  emoji="👈"
+                  icon={MousePointerClick}
                   title={selectedId ? 'Pack not found' : 'Pick a pack'}
                   description={
                     selectedId

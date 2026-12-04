@@ -52,7 +52,7 @@ export default function LeaderboardPage() {
       {!data.visible || !data.leaderboard ? (
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass mx-auto flex max-w-lg flex-col items-center gap-3 rounded-3xl p-10 text-center">
           <EyeOff className="size-10 text-muted-foreground" />
-          <h2 className="text-2xl font-black">Scores are under wraps 🤫</h2>
+          <h2 className="text-2xl font-black">Scores are under wraps</h2>
           <p className="text-muted-foreground">
             {s.leaderboard === 'end' ? 'The host will reveal the leaderboard at the end.' : 'The leaderboard appears after each reveal.'}
           </p>

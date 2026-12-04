@@ -1,6 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react'
+import { AlertTriangle, Loader2, RefreshCw, Sparkles, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -20,13 +20,13 @@ export function PageLoader({ label = 'Loading…', className }: { label?: string
 }
 
 export function EmptyState({
-  emoji = '✨',
+  icon: Icon = Sparkles,
   title,
   description,
   action,
   className,
 }: {
-  emoji?: string
+  icon?: LucideIcon
   title: string
   description?: string
   action?: ReactNode
@@ -39,12 +39,12 @@ export function EmptyState({
       className={cn('glass flex flex-col items-center gap-3 rounded-3xl px-6 py-12 text-center', className)}
     >
       <motion.span
-        className="text-5xl"
+        className="grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/30"
         animate={{ rotate: [0, -8, 8, 0] }}
         transition={{ repeat: Infinity, duration: 3, repeatDelay: 1 }}
         aria-hidden
       >
-        {emoji}
+        <Icon className="size-8" />
       </motion.span>
       <h3 className="text-lg font-bold">{title}</h3>
       {description && <p className="max-w-md text-sm text-muted-foreground">{description}</p>}

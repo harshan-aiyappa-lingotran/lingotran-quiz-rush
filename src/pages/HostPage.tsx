@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Eye, EyeOff, Gift, Maximize, Users } from 'lucide-react'
+import { Eye, EyeOff, Gift, Maximize, Pause, Users, VenetianMask } from 'lucide-react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -142,8 +142,13 @@ function HostGame({ sessionId }: { sessionId: string }) {
               )}
               {stage === 'paused' && (
                 <div className="glass flex flex-col items-center gap-3 rounded-3xl py-16 text-center">
-                  <motion.span animate={{ scale: [1, 1.15, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="text-6xl">
-                    ⏸️
+                  <motion.span
+                    animate={{ scale: [1, 1.15, 1] }}
+                    transition={{ repeat: Infinity, duration: 1.6 }}
+                    className="grid size-20 place-items-center rounded-3xl bg-primary/15 text-primary ring-1 ring-primary/30"
+                    aria-hidden
+                  >
+                    <Pause className="size-10 fill-current" />
                   </motion.span>
                   <h2 className="text-3xl font-black">Game paused</h2>
                   <p className="text-muted-foreground">Timers are frozen. Resume when you're ready.</p>
@@ -177,7 +182,9 @@ function HostGame({ sessionId }: { sessionId: string }) {
           <section className="glass rounded-3xl p-4">
             <h3 className="mb-3 flex items-center justify-between text-sm font-bold tracking-widest text-muted-foreground uppercase">
               Players
-              <span className="text-xs normal-case">tap 🎁 to award a creativity bonus</span>
+              <span className="flex items-center gap-1 text-xs normal-case">
+                tap <Gift className="size-3.5 text-game-pink" aria-label="the gift icon" /> to award a creativity bonus
+              </span>
             </h3>
             <ul className="flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1">
               {state.players.map((p) => (
@@ -235,8 +242,13 @@ function SubmissionsStage({ state, online }: { state: GameState; online: Set<str
   const submitted = s.submission_count ?? 0
   return (
     <div className="flex flex-col items-center gap-6 text-center">
-      <motion.div animate={{ rotate: [0, -8, 8, 0] }} transition={{ repeat: Infinity, duration: 3 }} className="text-7xl">
-        🎭
+      <motion.div
+        animate={{ rotate: [0, -8, 8, 0] }}
+        transition={{ repeat: Infinity, duration: 3 }}
+        className="bg-brand-gradient grid size-24 place-items-center rounded-3xl text-white shadow-xl shadow-primary/30"
+        aria-hidden
+      >
+        <VenetianMask className="size-12" />
       </motion.div>
       <h2 className="text-3xl font-black md:text-5xl">Write two truths and a lie!</h2>
       <p className="max-w-xl text-lg text-muted-foreground">

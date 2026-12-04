@@ -3,11 +3,11 @@ import { getAvatar } from '@/game/avatars'
 import { cn } from '@/lib/utils'
 
 const SIZES = {
-  xs: 'size-7 text-base',
-  sm: 'size-9 text-lg',
-  md: 'size-12 text-2xl',
-  lg: 'size-16 text-3xl',
-  xl: 'size-24 text-5xl',
+  xs: { tile: 'size-7', icon: 'size-3.5' },
+  sm: { tile: 'size-9', icon: 'size-4.5' },
+  md: { tile: 'size-12', icon: 'size-6' },
+  lg: { tile: 'size-16', icon: 'size-8' },
+  xl: { tile: 'size-24', icon: 'size-12' },
 } as const
 
 export function PlayerAvatar({
@@ -24,9 +24,10 @@ export function PlayerAvatar({
   animate?: boolean
 }) {
   const a = getAvatar(avatar)
+  const Icon = a.icon
   return (
     <motion.span
-      className={cn('relative inline-grid shrink-0 place-items-center rounded-full shadow-md ring-2 ring-white/15', SIZES[size], className)}
+      className={cn('relative inline-grid shrink-0 place-items-center rounded-full shadow-md ring-2 ring-white/15', SIZES[size].tile, className)}
       style={{ backgroundImage: `linear-gradient(135deg, ${a.from}, ${a.to})` }}
       initial={animate ? { scale: 0, rotate: -30 } : false}
       animate={animate ? { scale: 1, rotate: 0 } : undefined}
@@ -34,9 +35,7 @@ export function PlayerAvatar({
       role="img"
       aria-label={a.label}
     >
-      <span className="drop-shadow-sm" aria-hidden>
-        {a.emoji}
-      </span>
+      <Icon className={cn('text-white drop-shadow-sm', SIZES[size].icon)} strokeWidth={2.25} aria-hidden />
       {online !== undefined && (
         <span
           className={cn(

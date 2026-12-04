@@ -47,7 +47,7 @@ export function useHostActions(sessionId: string) {
   const bonus = useAction(
     sessionId,
     (playerId: string, points: number, note?: string) => awardBonus(sessionId, playerId, points, note),
-    'Bonus awarded ✨',
+    'Bonus awarded',
   )
   const busy = [start, close, reveal, next, pause, resume, end].some((m) => m.isPending)
   return { open, start, close, reveal, next, pause, resume, end, remove, bonus, busy }

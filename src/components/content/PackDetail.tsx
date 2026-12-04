@@ -1,6 +1,21 @@
 import { useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowUp, Copy, Loader2, MessageCircle, Pencil, Play, Plus, Trash2 } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowUp,
+  Check,
+  Copy,
+  FilePlus2,
+  Lightbulb,
+  Loader2,
+  MessageCircle,
+  Pencil,
+  Play,
+  Plus,
+  Trash2,
+  VenetianMask,
+} from 'lucide-react'
 import { Link } from 'react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -236,7 +251,7 @@ export function PackDetail({
         </div>
       ) : questions.length === 0 ? (
         <EmptyState
-          emoji={engine === 'lie' ? '🎭' : '📝'}
+          icon={engine === 'lie' ? VenetianMask : FilePlus2}
           title="No questions yet"
           description={
             engine === 'lie'
@@ -359,11 +374,15 @@ function QuestionRow({
         )}
         {p.answer && (
           <p className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-success">
-            <span aria-hidden>✓</span>
+            <Check className="size-3.5 shrink-0" strokeWidth={3} aria-hidden />
             <span className="truncate">{p.answer}</span>
           </p>
         )}
-        {question.explanation && <p className="mt-2 text-xs text-muted-foreground italic">💡 {question.explanation}</p>}
+        {question.explanation && (
+          <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground italic">
+            <Lightbulb className="mt-px size-3.5 shrink-0 text-game-amber" aria-hidden /> {question.explanation}
+          </p>
+        )}
       </div>
       {editable && (
         <div className="flex shrink-0 flex-col gap-1 sm:flex-row sm:items-start">

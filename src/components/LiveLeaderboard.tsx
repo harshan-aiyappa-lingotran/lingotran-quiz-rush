@@ -1,11 +1,12 @@
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
-import { Trophy } from 'lucide-react'
+import { Medal, Trophy } from 'lucide-react'
 import type { LeaderboardEntry, TeamStanding } from '@/data/types'
 import { TEAMS, teamName } from '@/game/avatars'
 import { cn } from '@/lib/utils'
 import { PlayerAvatar } from './PlayerAvatar'
 
-const MEDAL = ['🥇', '🥈', '🥉']
+/** Medal colours for the top three (gold / silver / bronze). */
+const MEDAL = ['text-game-amber', 'text-muted-foreground', 'text-game-coral']
 
 /** Animated ranking list — rows glide into their new positions as scores change. */
 export function LiveLeaderboard({
@@ -49,7 +50,13 @@ export function LiveLeaderboard({
                     e.player_id === highlightId && 'bg-electric/20 ring-1 ring-electric',
                   )}
                 >
-                  <span className="w-8 text-center text-lg font-black tabular-nums">{MEDAL[e.rank - 1] ?? e.rank}</span>
+                  <span className="grid w-8 place-items-center text-lg font-black tabular-nums">
+                    {MEDAL[e.rank - 1] ? (
+                      <Medal className={cn('size-6', MEDAL[e.rank - 1])} aria-label={`Rank ${e.rank}`} />
+                    ) : (
+                      e.rank
+                    )}
+                  </span>
                   <PlayerAvatar avatar={e.avatar} size={size === 'lg' ? 'md' : 'sm'} />
                   <div className="min-w-0 flex-1">
                     <p className={cn('truncate font-bold', size === 'lg' && 'text-lg')}>{e.nickname}</p>
@@ -81,11 +88,13 @@ export function TeamLeaderboard({ teams, className }: { teams: TeamStanding[]; c
       <ol className="flex flex-col gap-3">
         {teams.map((t) => {
           const def = TEAMS.find((x) => x.id === t.team)
+          const TeamIcon = def?.icon
           return (
             <li key={t.team}>
               <div className="mb-1 flex items-center justify-between text-sm font-semibold">
-                <span>
-                  {def?.emoji} {def?.name ?? `Team ${t.team}`} <span className="text-muted-foreground">· {t.players}</span>
+                <span className="flex items-center gap-1.5">
+                  {TeamIcon && <TeamIcon className="size-4" style={{ color: def?.color }} aria-hidden />}
+                  {def?.name ?? `Team ${t.team}`} <span className="text-muted-foreground">· {t.players}</span>
                 </span>
                 <span className="font-black tabular-nums">{t.score.toLocaleString()}</span>
               </div>

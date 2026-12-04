@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Dices, Loader2, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Dices, Gamepad2, Loader2, Rocket, RotateCcw } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -94,8 +94,13 @@ export default function JoinPage() {
               exit={{ opacity: 0, x: -30 }}
               className="flex flex-col gap-5 text-center"
             >
-              <motion.div animate={{ rotate: [0, -10, 10, 0] }} transition={{ repeat: Infinity, duration: 3, repeatDelay: 2 }} className="text-6xl">
-                🎮
+              <motion.div
+                animate={{ rotate: [0, -10, 10, 0] }}
+                transition={{ repeat: Infinity, duration: 3, repeatDelay: 2 }}
+                className="bg-brand-gradient mx-auto grid size-20 place-items-center rounded-3xl text-white shadow-xl shadow-primary/30"
+                aria-hidden
+              >
+                <Gamepad2 className="size-10" />
               </motion.div>
               <div>
                 <h1 className="text-3xl font-black">Join a game</h1>
@@ -209,7 +214,7 @@ export default function JoinPage() {
                 </p>
               )}
               <Button type="submit" size="lg" disabled={busy || !nick.ok} className="bg-brand-gradient h-14 text-lg text-white">
-                {busy ? <Loader2 className="size-5 animate-spin" /> : '🚀'} Let's play!
+                {busy ? <Loader2 className="size-5 animate-spin" /> : <Rocket className="size-5" />} Let's play!
               </Button>
             </motion.form>
           )}

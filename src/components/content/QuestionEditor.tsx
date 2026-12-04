@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Loader2, MessageCircle, Plus, X } from 'lucide-react'
+import { Check, Loader2, MessageCircle, Plus, VenetianMask, X } from 'lucide-react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -257,7 +257,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                                         form.correct === i ? 'ring-4 ring-success' : 'opacity-60 hover:opacity-100',
                                       )}
                                     >
-                                      {form.correct === i ? '✓' : color.label}
+                                      {form.correct === i ? <Check className="size-4" strokeWidth={3} aria-label="Correct" /> : color.label}
                                     </button>
                                     <Input
                                       value={opt}
@@ -318,7 +318,13 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                                   form.lieIndex === i ? 'bg-game-coral text-navy-950' : 'bg-white/5 text-muted-foreground hover:bg-white/10',
                                 )}
                               >
-                                {form.lieIndex === i ? '🎭 LIE' : 'TRUE'}
+                                {form.lieIndex === i ? (
+                                  <span className="inline-flex items-center gap-1">
+                                    <VenetianMask className="size-3.5" aria-hidden /> LIE
+                                  </span>
+                                ) : (
+                                  'TRUE'
+                                )}
                               </button>
                               <Input
                                 value={s}

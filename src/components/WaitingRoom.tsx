@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import { Users } from 'lucide-react'
+import { Hand, Users } from 'lucide-react'
 import type { PlayerSummary } from '@/data/types'
 import { PlayerGrid } from './PlayerGrid'
 
@@ -40,10 +40,10 @@ export function WaitingRoom({
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
-            className="text-5xl"
+            className="grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/30"
             aria-hidden
           >
-            👋
+            <Hand className="size-8" />
           </motion.div>
           <p className="font-semibold">Waiting for players…</p>
           <p className="text-sm text-muted-foreground">{emptyHint}</p>

@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { BarChart3, Clock, Gamepad2, LayoutDashboard, RotateCcw, Target, Users } from 'lucide-react'
+import { BarChart3, Clock, Gamepad2, Hourglass, LayoutDashboard, RotateCcw, Target, Trophy, Users } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
@@ -12,8 +12,10 @@ import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { WinnerPodium } from '@/components/WinnerPodium'
 import { getSessionResults } from '@/data/player'
 import { loadCredentials } from '@/data/playerStorage'
+import { awardVisual } from '@/game/awards'
 import { ordinal } from '@/game/engine'
 import { useSessionSignals } from '@/hooks/useSessionSignals'
+import { cn } from '@/lib/utils'
 
 export default function ResultsPage() {
   const { sessionId = '' } = useParams()
@@ -41,7 +43,14 @@ export default function ResultsPage() {
     return (
       <div className="grid min-h-dvh place-items-center p-6 text-center">
         <div className="glass flex max-w-md flex-col items-center gap-3 rounded-3xl p-8">
-          <span className="text-5xl">⏳</span>
+          <motion.span
+            animate={{ rotate: [0, 180, 180, 360] }}
+            transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
+            className="grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/30"
+            aria-hidden
+          >
+            <Hourglass className="size-8" />
+          </motion.span>
           <h1 className="text-2xl font-black">The game is still on!</h1>
           <p className="text-muted-foreground">Final results appear here the moment {s.title} ends.</p>
           {creds && (
@@ -84,7 +93,8 @@ export default function ResultsPage() {
         >
           {winner && winner.score > 0 ? (
             <>
-              🏆 <span className="text-gradient">{winner.nickname}</span> wins!
+              <Trophy className="mr-3 inline size-10 -translate-y-1 text-game-amber md:size-14" aria-hidden />
+              <span className="text-gradient">{winner.nickname}</span> wins!
             </>
           ) : (
             s.title
@@ -111,7 +121,9 @@ export default function ResultsPage() {
                 Fun awards
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
-                {data.awards.map((a, i) => (
+                {data.awards.map((a, i) => {
+                  const { icon: AwardIcon, tone } = awardVisual(a.key)
+                  return (
                   <motion.div
                     key={a.key}
                     initial={{ opacity: 0, rotateY: 90 }}
@@ -120,8 +132,8 @@ export default function ResultsPage() {
                     style={{ transformPerspective: 800 }}
                     className="glass flex items-center gap-3 rounded-2xl p-4"
                   >
-                    <span className="text-4xl" aria-hidden>
-                      {a.emoji}
+                    <span className={cn('grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br text-white shadow-lg', tone)} aria-hidden>
+                      <AwardIcon className="size-6" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="font-black">{a.title}</p>
@@ -131,7 +143,8 @@ export default function ResultsPage() {
                       <p className="text-xs text-muted-foreground">{a.value}</p>
                     </div>
                   </motion.div>
-                ))}
+                  )
+                })}
               </div>
             </section>
           )}

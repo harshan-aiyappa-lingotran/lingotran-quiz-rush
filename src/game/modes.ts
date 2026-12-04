@@ -19,7 +19,6 @@ export interface ModeVisual {
   id: string
   engine: Engine
   icon: LucideIcon
-  emoji: string
   /** Tailwind gradient classes for cards / heroes */
   gradient: string
   /** CSS colour for accents */
@@ -33,7 +32,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'would-you-rather',
     engine: 'poll',
     icon: Scale,
-    emoji: '🤔',
     gradient: 'from-violet via-game-pink to-game-coral',
     accent: 'var(--color-violet)',
     howToPlay: [
@@ -47,7 +45,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'this-or-that',
     engine: 'poll',
     icon: ArrowLeftRight,
-    emoji: '⚡',
     gradient: 'from-game-sky via-electric to-violet',
     accent: 'var(--color-game-sky)',
     howToPlay: ['Quick A/B choices against a short timer.', 'Go with your gut!', 'See what your group has in common.'],
@@ -57,7 +54,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'two-truths-and-a-lie',
     engine: 'lie',
     icon: VenetianMask,
-    emoji: '🎭',
     gradient: 'from-game-amber via-game-coral to-game-pink',
     accent: 'var(--color-game-amber)',
     howToPlay: [
@@ -71,7 +67,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'rapid-fire',
     engine: 'quiz',
     icon: Zap,
-    emoji: '🔥',
     gradient: 'from-electric via-violet to-game-pink',
     accent: 'var(--color-electric)',
     howToPlay: [
@@ -85,7 +80,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'who-am-i',
     engine: 'clues',
     icon: UserSearch,
-    emoji: '🕵️',
     gradient: 'from-game-mint via-game-sky to-electric',
     accent: 'var(--color-game-mint)',
     howToPlay: [
@@ -99,7 +93,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'guess-the-emoji',
     engine: 'guess',
     icon: SmilePlus,
-    emoji: '😜',
     gradient: 'from-game-lime via-game-amber to-game-coral',
     accent: 'var(--color-game-amber)',
     howToPlay: [

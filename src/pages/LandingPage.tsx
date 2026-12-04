@@ -1,6 +1,26 @@
 import { useState, type FormEvent } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, GraduationCap, PartyPopper, Presentation, QrCode, Smartphone, Sparkles, Users, Zap } from 'lucide-react'
+import {
+  ArrowRight,
+  Briefcase,
+  CalendarDays,
+  Earth,
+  Flame,
+  GraduationCap,
+  Handshake,
+  Mic,
+  PartyPopper,
+  Presentation,
+  QrCode,
+  School,
+  Smartphone,
+  Snowflake,
+  Sparkles,
+  Users,
+  VenetianMask,
+  Wrench,
+  Zap,
+} from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -18,12 +38,12 @@ const STEPS = [
 ]
 
 const AUDIENCES = [
-  { emoji: '💼', label: 'Corporate teams' },
-  { emoji: '🎓', label: 'Classrooms' },
-  { emoji: '🧑‍🏫', label: 'Teachers & trainers' },
-  { emoji: '🛠️', label: 'Workshops' },
-  { emoji: '🎤', label: 'Conferences & events' },
-  { emoji: '🤝', label: 'Communities' },
+  { icon: Briefcase, label: 'Corporate teams' },
+  { icon: School, label: 'Classrooms' },
+  { icon: GraduationCap, label: 'Teachers & trainers' },
+  { icon: Wrench, label: 'Workshops' },
+  { icon: Mic, label: 'Conferences & events' },
+  { icon: Handshake, label: 'Communities' },
 ]
 
 export default function LandingPage() {
@@ -122,8 +142,8 @@ export default function LandingPage() {
             <p className="text-center text-xs font-bold tracking-[0.25em] text-muted-foreground uppercase">Would you rather…</p>
             <div className="mt-4 grid gap-3">
               {[
-                { label: 'Work from anywhere', emoji: '🌍', pct: 64, c: 'from-game-coral to-game-pink' },
-                { label: 'Four-day week', emoji: '📅', pct: 36, c: 'from-game-sky to-electric' },
+                { label: 'Work from anywhere', icon: Earth, pct: 64, c: 'from-game-coral to-game-pink' },
+                { label: 'Four-day week', icon: CalendarDays, pct: 36, c: 'from-game-sky to-electric' },
               ].map((o, i) => (
                 <div key={o.label} className={`relative overflow-hidden rounded-2xl bg-linear-to-br ${o.c} p-4 text-white`}>
                   <motion.div
@@ -134,7 +154,7 @@ export default function LandingPage() {
                   />
                   <div className="relative flex items-center justify-between">
                     <span className="flex items-center gap-2 font-bold">
-                      <span className="text-2xl">{o.emoji}</span> {o.label}
+                      <o.icon className="size-6" aria-hidden /> {o.label}
                     </span>
                     <span className="text-xl font-black">{o.pct}%</span>
                   </div>
@@ -156,14 +176,18 @@ export default function LandingPage() {
             animate={{ y: [0, -10, 0] }}
             transition={{ repeat: Infinity, duration: 4 }}
           >
-            🔥 +150 pts
+            <span className="flex items-center gap-1.5">
+              <Flame className="size-4 text-game-coral" aria-hidden /> +150 pts
+            </span>
           </motion.div>
           <motion.div
             className="glass absolute -right-4 bottom-10 rounded-2xl px-3 py-2 text-sm font-bold"
             animate={{ y: [0, 12, 0] }}
             transition={{ repeat: Infinity, duration: 5 }}
           >
-            🎭 Lie spotted!
+            <span className="flex items-center gap-1.5">
+              <VenetianMask className="size-4 text-game-amber" aria-hidden /> Lie spotted!
+            </span>
           </motion.div>
         </motion.div>
       </section>
@@ -224,9 +248,9 @@ export default function LandingPage() {
               whileHover={{ scale: 1.08, rotate: -2 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className="glass rounded-full px-5 py-2.5 text-base font-semibold"
+              className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-base font-semibold"
             >
-              <span className="mr-2">{a.emoji}</span>
+              <a.icon className="size-5 text-primary" aria-hidden />
               {a.label}
             </motion.span>
           ))}
@@ -256,12 +280,12 @@ export default function LandingPage() {
         className="bg-brand-gradient relative overflow-hidden rounded-[2rem] p-8 text-center text-white md:p-14"
       >
         <motion.div
-          className="absolute -top-10 -left-10 text-[10rem] opacity-15"
+          className="absolute -top-10 -left-10 opacity-15"
           animate={{ rotate: [0, 15, 0] }}
           transition={{ repeat: Infinity, duration: 8 }}
           aria-hidden
         >
-          🧊
+          <Snowflake className="size-40" strokeWidth={1.5} />
         </motion.div>
         <GraduationCap className="mx-auto mb-4 size-10" />
         <h2 className="text-3xl font-black md:text-5xl">Ready to break the ice?</h2>

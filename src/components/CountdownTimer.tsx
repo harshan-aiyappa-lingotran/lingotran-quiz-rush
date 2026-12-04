@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Pause } from 'lucide-react'
 import { useServerNow } from '@/hooks/useNow'
 import { msUntil } from '@/game/engine'
 import { cn } from '@/lib/utils'
@@ -61,7 +62,7 @@ export function CountdownTimer({
         transition={{ type: 'spring', stiffness: 500, damping: 20 }}
         className={cn('absolute font-black tabular-nums', size >= 80 ? 'text-3xl' : 'text-xl', urgent && 'text-game-coral')}
       >
-        {pausedAt ? '❚❚' : seconds}
+        {pausedAt ? <Pause className={cn('fill-current', size >= 80 ? 'size-8' : 'size-5')} aria-label="Paused" /> : seconds}
       </motion.span>
     </div>
   )

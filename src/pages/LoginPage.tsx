@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { KeyRound, Loader2, Mail, User } from 'lucide-react'
+import { ArrowLeftRight, KeyRound, Loader2, Mail, Scale, SmilePlus, User, UserSearch, VenetianMask, Zap } from 'lucide-react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -77,16 +77,16 @@ export default function LoginPage() {
           </p>
         </div>
         <PoweredByLingotran />
-        {['🎭', '⚡', '🤔', '🕵️', '😜', '🔥'].map((e, i) => (
+        {[VenetianMask, Zap, Scale, UserSearch, SmilePlus, ArrowLeftRight].map((Icon, i) => (
           <motion.span
-            key={e}
-            className="absolute text-5xl opacity-30"
+            key={i}
+            className="absolute text-white opacity-25"
             style={{ top: `${15 + ((i * 13) % 60)}%`, right: `${8 + ((i * 17) % 40)}%` }}
             animate={{ y: [0, -18, 0], rotate: [0, i % 2 ? 12 : -12, 0] }}
             transition={{ repeat: Infinity, duration: 4 + i, ease: 'easeInOut' }}
             aria-hidden
           >
-            {e}
+            <Icon className="size-12" strokeWidth={1.75} />
           </motion.span>
         ))}
       </div>

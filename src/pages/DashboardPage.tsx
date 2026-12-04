@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, BarChart3, Gamepad2, Library, Radio, Trophy, Users } from 'lucide-react'
+import { ArrowRight, BarChart3, Gamepad2, Library, PartyPopper, Radio, Trophy, Users } from 'lucide-react'
 import { Link } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
@@ -118,7 +118,7 @@ export default function DashboardPage() {
           </div>
         ) : history.length === 0 ? (
           <EmptyState
-            emoji="🎉"
+            icon={PartyPopper}
             title="No finished games yet"
             description="Host your first game — results, winners and stats will appear here."
             action={

@@ -27,9 +27,10 @@ export function GameCard({ mode, to, index = 0, className }: { mode: GameMode; t
           >
             <Icon className="size-7 text-white" />
           </motion.span>
-          <span className="text-4xl transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" aria-hidden>
-            {v.emoji}
-          </span>
+          <Icon
+            className="size-10 text-white/15 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 group-hover:text-white/30"
+            aria-hidden
+          />
         </div>
         <div className="flex-1">
           <h3 className="text-xl font-extrabold">{mode.name}</h3>

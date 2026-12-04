@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Loader2, Pencil, Rocket, Settings2 } from 'lucide-react'
+import { ArrowLeft, Loader2, Package, Pencil, Rocket, Settings2 } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -141,9 +141,14 @@ export default function GameModePage() {
               ))}
             </ol>
           </div>
-          <span className="hidden text-7xl md:block" aria-hidden>
-            {v.emoji}
-          </span>
+          <motion.span
+            className="hidden size-28 shrink-0 place-items-center rounded-[2rem] bg-white/15 text-white shadow-2xl ring-1 ring-white/25 md:grid"
+            animate={{ rotate: [0, -6, 6, 0], y: [0, -6, 0] }}
+            transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
+            aria-hidden
+          >
+            <v.icon className="size-14" />
+          </motion.span>
         </div>
       </motion.section>
 
@@ -169,7 +174,7 @@ export default function GameModePage() {
           ) : packsQuery.error ? (
             <ErrorPanel message={packsQuery.error.message} onRetry={() => void packsQuery.refetch()} />
           ) : !packsQuery.data?.length ? (
-            <EmptyState emoji="📦" title="No packs for this mode yet" description="Create one in Content." />
+            <EmptyState icon={Package} title="No packs for this mode yet" description="Create one in Content." />
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
               {packsQuery.data.map((p, i) => (
