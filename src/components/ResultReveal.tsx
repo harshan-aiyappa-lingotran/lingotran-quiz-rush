@@ -61,7 +61,7 @@ function PollReveal({ round, results, size }: { round: RoundState; results: Poll
       />
       <p className="text-center text-base text-muted-foreground md:text-lg">
         {results.total === 0
-          ? 'No votes this round.'
+          ? 'No votes on this question.'
           : winner
             ? `The room leans “${winner}” — but ${minorityPct}% stood their ground. Who wants to explain?`
             : "It's a perfect split! Time for a debate."}
@@ -177,7 +177,7 @@ function DiscussionReveal({ results }: { results: DiscussionResults }) {
           {results.reveal}
         </motion.p>
       ) : (
-        <p className="text-lg text-muted-foreground">Great conversation! Ready for the next round?</p>
+        <p className="text-lg text-muted-foreground">Great conversation! Ready for the next question?</p>
       )}
     </div>
   )

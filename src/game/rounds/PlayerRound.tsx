@@ -90,7 +90,7 @@ export function PlayerRound({ state, creds }: { state: GameState; creds: PlayerC
         is_correct: res.correct ?? null,
       })
       if (res.correct) {
-        toast.success('Correct! Points land when the round is revealed.')
+        toast.success('Correct! Points land when the answer is revealed.')
         if (navigator.vibrate) navigator.vibrate([30, 40, 60])
       } else {
         toast.error(res.attempts_left ? `Not quite — ${res.attempts_left} ${res.attempts_left === 1 ? 'try' : 'tries'} left` : 'Out of guesses!')

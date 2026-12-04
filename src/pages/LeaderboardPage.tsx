@@ -45,7 +45,7 @@ export default function LeaderboardPage() {
           <h1 className="text-2xl font-black md:text-4xl">{s.title}</h1>
           <p className="text-sm text-muted-foreground">
             {s.mode.name}
-            {s.round_index ? ` · Round ${s.round_index} of ${s.round_count}` : ''} · {s.player_count} players
+            {s.round_index ? ` · Question ${s.round_index} of ${s.round_count}` : ''} · {s.player_count} players
           </p>
         </div>
         <SessionStatusBadge session={{ status: s.status, phase: s.phase, end_reason: null }} />

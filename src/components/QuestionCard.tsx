@@ -36,7 +36,7 @@ export function QuestionCard({
         <p className="mb-3 text-xs font-bold tracking-[0.25em] text-muted-foreground uppercase">
           {eyebrow}
           {eyebrow && roundIndex ? ' · ' : ''}
-          {roundIndex ? `Round ${roundIndex}${roundCount ? ` of ${roundCount}` : ''}` : ''}
+          {roundIndex ? `Question ${roundIndex}${roundCount ? ` of ${roundCount}` : ''}` : ''}
         </p>
       )}
       {visual && (

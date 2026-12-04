@@ -58,7 +58,7 @@ export function HostGameControls({
       {(stage === 'revealed' || stage === 'between_rounds') && (
         <Button size="lg" onClick={onNext} disabled={busy}>
           {isLastRound ? <Trophy className="size-4" /> : <SkipForward className="size-4" />}
-          {isLastRound ? 'Final results' : 'Next round'}
+          {isLastRound ? 'Final results' : 'Next question'}
         </Button>
       )}
       {stage === 'paused' ? (
@@ -87,7 +87,7 @@ export function HostGameControls({
             <AlertDialogHeader>
               <AlertDialogTitle>End this game now?</AlertDialogTitle>
               <AlertDialogDescription>
-                The current round will be scored and everyone will see the final results. This cannot be undone.
+                The current question will be scored and everyone will see the final results. This cannot be undone.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

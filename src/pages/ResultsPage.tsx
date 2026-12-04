@@ -122,7 +122,7 @@ export default function ResultsPage() {
             <section className="grid grid-cols-2 gap-4 sm:grid-cols-4" aria-label="Game statistics">
               {[
                 { icon: Users, label: 'Players', value: stats.players },
-                { icon: Gamepad2, label: 'Rounds', value: stats.rounds_played },
+                { icon: Gamepad2, label: 'Questions', value: stats.rounds_played },
                 { icon: Target, label: 'Participation', value: `${stats.participation_rate}%` },
                 duration ? { icon: Clock, label: 'Minutes', value: duration } : { icon: BarChart3, label: 'Answers', value: stats.answers },
               ].map(({ icon: Icon, label, value }, i) =>

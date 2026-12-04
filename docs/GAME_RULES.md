@@ -3,6 +3,9 @@
 These are the rules the database enforces. If this page and `supabase/migrations/20261204000300_engine.sql`
 ever disagree, the SQL wins. Please fix this page when that happens.
 
+The code and these docs say **round** (the `rounds` table, `round_count`). Screens say **question** for the
+same thing, because hosts found "round" confusing: "Number of questions", "Question 2 of 10", "Next question".
+
 ## Joining
 
 - The host creates a game and gets a **6-character room code**. Codes use `A–Z` and `2–9` without the

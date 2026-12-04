@@ -101,7 +101,7 @@ test.describe('game setup options', () => {
     let right = await rightOption(h)
     await choices(ava.page).nth(right).click()
     await choices(ben.page).nth((right + 1) % 4).click()
-    await expect(h.getByText('Round 1 results')).toBeVisible()
+    await expect(h.getByText('Question 1 results')).toBeVisible()
     await expect(ava.page.getByText('+100', { exact: true })).toBeVisible()
     expect(await revealMessage(ava.page)).toBe('Nice one!')
     expect(await revealMessage(ben.page)).toBe('Not this time — keep going!')
@@ -109,15 +109,15 @@ test.describe('game setup options', () => {
 
     // Late joiners are allowed (the default): Cal joins between rounds and plays round 2.
     const cal = await joinMidGame(browser, pin, 'Cal Late')
-    await h.getByRole('button', { name: 'Next round' }).click()
-    await expect(h.getByText('Round 2 of 2').first()).toBeVisible()
+    await h.getByRole('button', { name: 'Next question' }).click()
+    await expect(h.getByText('Question 2 of 2').first()).toBeVisible()
     right = await rightOption(h)
     await choices(cal.page).nth(right).click()
     await expect(cal.page.getByText('Answer locked in! Fingers crossed.')).toBeVisible()
     await choices(ava.page).nth(right).click()
     await expect(ava.page.getByText('Answer locked in! Fingers crossed.')).toBeVisible()
     await h.getByRole('button', { name: 'Reveal now' }).click() // Ben sits this one out
-    await expect(h.getByText('Round 2 results')).toBeVisible()
+    await expect(h.getByText('Question 2 results')).toBeVisible()
     expect(await revealMessage(cal.page)).toBe('Nice one!')
     await expect(cal.page.getByText('+100', { exact: true })).toBeVisible()
     expect(await revealMessage(ben.page)).toBe('You missed this one — no penalty!')
@@ -162,7 +162,7 @@ test.describe('game setup options', () => {
     await expect(late.getByRole('alert')).toContainText('not accepting new players')
 
     // Ben never votes: the round ends on the clock and reveals itself.
-    await expect(h.getByText('Round 1 results')).toBeVisible({ timeout: 25_000 })
+    await expect(h.getByText('Question 1 results')).toBeVisible({ timeout: 25_000 })
     expect(await revealMessage(ava.page)).toBe('Thanks for voting!')
     expect(await revealMessage(ben.page)).toBe('You missed this one — no penalty!')
 
@@ -203,7 +203,7 @@ test.describe('game setup options', () => {
     await expect(h.getByText('0 votes', { exact: true })).toBeVisible()
     await choices(ben.page).nth(1).click()
 
-    await expect(h.getByText('Round 1 results')).toBeVisible()
+    await expect(h.getByText('Question 1 results')).toBeVisible()
     await expect(ava.page.getByText('Top players')).toBeVisible()
     await expect(board.getByRole('region', { name: 'Leaderboard' })).toBeVisible({ timeout: 30_000 })
     await finish(h)
@@ -249,7 +249,7 @@ test.describe('game setup options', () => {
     await choices(ava.page).nth(lie).click()
     await choices(ben.page).nth((lie + 1) % 3).click()
 
-    await expect(h.getByText('Round 1 results')).toBeVisible()
+    await expect(h.getByText('Question 1 results')).toBeVisible()
     await expect(h.getByText('1 spotted the lie · 1 was fooled')).toBeVisible()
     expect(await revealMessage(ava.page)).toBe('Nice one!')
     expect(await revealMessage(ben.page)).toBe('Not this time — keep going!')
@@ -275,12 +275,12 @@ test.describe('game setup options', () => {
     await expect(h.getByText('1 / 2 submitted')).toBeVisible()
 
     // Ben never submits. When the minute is up, voting starts by itself with Ava's statements.
-    await expect(h.getByText('Round 1 of 1').first()).toBeVisible({ timeout: 90_000 })
+    await expect(h.getByText('Question 1 of 1').first()).toBeVisible({ timeout: 90_000 })
     await expect(ava.page.getByText('These are yours!')).toBeVisible()
     await expect(ben.page.getByRole('heading', { name: 'Which one is the lie?' })).toBeVisible()
     await ben.page.getByRole('button', { name: /I have walked on the moon/ }).click()
 
-    await expect(h.getByText('Round 1 results')).toBeVisible()
+    await expect(h.getByText('Question 1 results')).toBeVisible()
     expect(await revealMessage(ben.page)).toBe('Nice one!')
     expect(await revealMessage(ava.page)).toBe('They saw right through you!')
     await finish(h)

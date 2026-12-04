@@ -88,7 +88,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
         <DialogHeader>
           <DialogTitle>{question ? 'Edit question' : 'Add a question'}</DialogTitle>
           <DialogDescription>
-            {discussion ? 'Discussion round — a prompt for the room, no answers or points.' : `${ENGINE_LABEL[engine]} question`}
+            {discussion ? 'Discussion question — a prompt for the room, no answers or points.' : `${ENGINE_LABEL[engine]} question`}
           </DialogDescription>
         </DialogHeader>
 
@@ -96,7 +96,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
           <label className="glass flex cursor-pointer items-center gap-3 rounded-2xl p-3">
             <MessageCircle className="size-5 shrink-0 text-electric" />
             <span className="flex-1">
-              <span className="block text-sm font-semibold">Discussion round</span>
+              <span className="block text-sm font-semibold">Discussion question</span>
               <span className="block text-xs text-muted-foreground">
                 Pause the game for a conversation. Optionally reveal something at the end.
               </span>
@@ -107,7 +107,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                 set('kind', on ? 'discussion' : 'question')
                 setErrors({})
               }}
-              aria-label="Discussion round"
+              aria-label="Discussion question"
             />
           </label>
 
@@ -143,7 +143,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                       aria-invalid={Boolean(errors.discussionExample)}
                     />
                   </Field>
-                  <Field id="q-dreveal" label="Reveal (optional)" error={errors.discussionReveal} hint="Hidden until the host reveals the round.">
+                  <Field id="q-dreveal" label="Reveal (optional)" error={errors.discussionReveal} hint="Hidden until the host reveals it.">
                     <Textarea
                       id="q-dreveal"
                       rows={2}

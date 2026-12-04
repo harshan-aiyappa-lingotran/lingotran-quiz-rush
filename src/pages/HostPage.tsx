@@ -77,7 +77,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
           <p className="truncate text-sm font-bold">{s.title}</p>
           <p className="text-xs text-muted-foreground">
             {s.mode.name}
-            {s.phase === 'rounds' && round ? ` · Round ${round.index} of ${s.round_count}` : ''}
+            {s.phase === 'rounds' && round ? ` · Question ${round.index} of ${s.round_count}` : ''}
           </p>
         </div>
         <span className="glass hidden rounded-full px-3 py-1 font-mono text-sm font-black tracking-widest sm:inline" title="Late joiners can use this PIN">
@@ -104,7 +104,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
           {(stage === 'answering' || stage === 'get_ready') && round?.kind === 'discussion' && (
             <div className="flex items-center gap-4">
               <p className="flex-1 text-sm font-semibold" role="status">
-                Discussion round: nothing to answer on phones. Press <strong>Reveal now</strong> when the room is ready.
+                Discussion question: nothing to answer on phones. Press <strong>Reveal now</strong> when the room is ready.
               </p>
               {stage === 'answering' && <CountdownTimer endsAt={round.ends_at} totalSeconds={round.duration_seconds} pausedAt={s.paused_at} />}
             </div>
@@ -136,7 +136,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
               {stage === 'submissions' && <SubmissionsStage state={state} online={online} />}
               {stage === 'get_ready' && round && (
                 <>
-                  <GetReadyCountdown opensAt={round.opens_at!} title={`Round ${round.index} of ${s.round_count}`} />
+                  <GetReadyCountdown opensAt={round.opens_at!} title={`Question ${round.index} of ${s.round_count}`} />
                   {s.mode.engine === 'quiz' && <HostRound state={state} />}
                 </>
               )}
@@ -144,7 +144,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
               {stage === 'revealed' && round && (
                 <>
                   <h2 className="text-center text-sm font-bold tracking-[0.25em] text-muted-foreground uppercase">
-                    Round {round.index} results
+                    Question {round.index} results
                   </h2>
                   {round.results?.type !== 'discussion' && round.results?.type !== 'poll' && <HostRound state={state} promptOnly />}
                   <ResultReveal round={round} />
@@ -165,7 +165,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
                 </div>
               )}
               {stage === 'between_rounds' && (
-                <div className="glass rounded-3xl py-16 text-center text-xl font-bold">Ready for the next round?</div>
+                <div className="glass rounded-3xl py-16 text-center text-xl font-bold">Ready for the next question?</div>
               )}
             </motion.div>
           </AnimatePresence>
@@ -296,7 +296,7 @@ function BonusDialog({
             <Gift className="size-5 text-electric" /> Creativity bonus
           </DialogTitle>
           <DialogDescription>
-            Reward {player?.nickname} for a great answer, story or idea. Once per player per round.
+            Reward {player?.nickname} for a great answer, story or idea. Once per player per question.
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-3 gap-3">

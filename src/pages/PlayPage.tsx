@@ -59,7 +59,7 @@ function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCred
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold">{me.nickname}</p>
           <p className="text-xs text-muted-foreground">
-            {state.session.phase === 'rounds' && round ? `Round ${round.index}/${state.session.round_count}` : state.session.mode.name}
+            {state.session.phase === 'rounds' && round ? `Question ${round.index}/${state.session.round_count}` : state.session.mode.name}
             {me.rank ? ` · ${ordinal(me.rank)} place` : ''}
           </p>
         </div>
@@ -114,21 +114,21 @@ function announcement(state: GameState, stage: Stage): string {
     case 'submissions':
       return 'Writing time: write two truths and a lie about yourself.'
     case 'get_ready':
-      return round ? `Round ${round.index} starts in a moment.` : ''
+      return round ? `Question ${round.index} starts in a moment.` : ''
     case 'answering':
       if (!round) return ''
-      if (round.kind === 'discussion') return `Round ${round.index} is a discussion round. Nothing to answer.`
-      return hasAnswered(round) ? 'Your answer is in. Waiting for the reveal.' : `Round ${round.index} of ${state.session.round_count} is open.`
+      if (round.kind === 'discussion') return `Question ${round.index} is for discussion. Nothing to answer.`
+      return hasAnswered(round) ? 'Your answer is in. Waiting for the reveal.' : `Question ${round.index} of ${state.session.round_count} is open.`
     case 'revealed':
       if (!round) return ''
-      if (round.kind === 'discussion') return `Round ${round.index} is over.`
-      return `Round ${round.index} result: ${REVEAL_MESSAGE[revealOutcome(round)]} ${round.my_points ?? 0} points.`
+      if (round.kind === 'discussion') return `Question ${round.index} is over.`
+      return `Question ${round.index} result: ${REVEAL_MESSAGE[revealOutcome(round)]} ${round.my_points ?? 0} points.`
     case 'paused':
       return 'The host has paused the game.'
     case 'completed':
       return 'The game has ended. Loading the final results.'
     default:
-      return 'Waiting for the next round.'
+      return 'Waiting for the next question.'
   }
 }
 
@@ -138,7 +138,7 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
     case 'submissions':
       return <SubmissionForm state={state} creds={creds} />
     case 'get_ready':
-      return <GetReadyCountdown opensAt={round!.opens_at!} title={`Round ${round!.index}`} />
+      return <GetReadyCountdown opensAt={round!.opens_at!} title={`Question ${round!.index}`} />
     case 'answering':
       return <PlayerRound state={state} creds={creds} />
     case 'revealed':
@@ -187,7 +187,7 @@ function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCre
             <Eye className="size-10" />
           </motion.span>
           <h2 className="text-2xl font-black">Eyes on the host screen</h2>
-          <p className="text-muted-foreground">The next round is coming up…</p>
+          <p className="text-muted-foreground">The next question is coming up…</p>
         </div>
       )
   }

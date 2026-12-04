@@ -129,7 +129,7 @@ test.describe('full game in the browser', () => {
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
 
     // --- host: the only player has answered, so the round reveals itself early ---
-    await expect(host.getByText(/Round 1 results/)).toBeVisible()
+    await expect(host.getByText(/Question 1 results/)).toBeVisible()
     await host.getByRole('button', { name: 'Final results' }).click()
     await expect(host).toHaveURL(/\/results\//)
     await expect(host.getByText('Final results').first()).toBeVisible()

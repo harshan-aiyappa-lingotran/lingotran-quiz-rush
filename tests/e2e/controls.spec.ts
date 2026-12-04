@@ -134,7 +134,7 @@ test.describe('lobby and host controls', () => {
     await startGame(h, room)
 
     // --- Round 1: pause and resume, then reveal before anyone votes ---
-    await expect(h.getByText('Round 1 of 3').first()).toBeVisible()
+    await expect(h.getByText('Question 1 of 3').first()).toBeVisible()
     await h.getByRole('button', { name: 'Pause' }).click()
     await expect(h.getByRole('heading', { name: 'Game paused' })).toBeVisible()
     await expect(cara.getByRole('heading', { name: 'Paused' })).toBeVisible({ timeout: 30_000 })
@@ -143,7 +143,7 @@ test.describe('lobby and host controls', () => {
     await expect(cara.getByRole('heading', { name: 'Paused' })).toBeHidden({ timeout: 30_000 })
 
     await h.getByRole('button', { name: 'Reveal now' }).click()
-    await expect(h.getByText('Round 1 results')).toBeVisible()
+    await expect(h.getByText('Question 1 results')).toBeVisible()
     expect(await revealMessage(cara)).toBe('You missed this one — no penalty!')
 
     // --- Creativity bonus lands on the player's phone ---
@@ -153,16 +153,16 @@ test.describe('lobby and host controls', () => {
     await expect(cara.getByLabel('10 points', { exact: true })).toBeVisible({ timeout: 30_000 })
 
     // --- Round 2: a phone reloads mid-round and is still in the game ---
-    await h.getByRole('button', { name: 'Next round' }).click()
-    await expect(h.getByText('Round 2 of 3').first()).toBeVisible()
+    await h.getByRole('button', { name: 'Next question' }).click()
+    await expect(h.getByText('Question 2 of 3').first()).toBeVisible()
     await dev.reload()
-    await expect(dev.getByText(/Round 2\/3/)).toBeVisible()
+    await expect(dev.getByText(/Question 2\/3/)).toBeVisible()
     for (const [p, i] of [[cara, 0], [dev, 1]] as const) {
       const option = p.getByRole('button', { pressed: false }).nth(i)
       await expect(option).toBeEnabled({ timeout: 30_000 })
       await option.click()
     }
-    await expect(h.getByText('Round 2 results')).toBeVisible()
+    await expect(h.getByText('Question 2 results')).toBeVisible()
 
     // --- The public big-screen leaderboard shows scores after a reveal ---
     const bc = await browser.newContext()
@@ -173,8 +173,8 @@ test.describe('lobby and host controls', () => {
     await closeAll(bc)
 
     // --- Round 3: a late joiner goes straight into the game, then the host ends early ---
-    await h.getByRole('button', { name: 'Next round' }).click()
-    await expect(h.getByText('Round 3 of 3').first()).toBeVisible()
+    await h.getByRole('button', { name: 'Next question' }).click()
+    await expect(h.getByText('Question 3 of 3').first()).toBeVisible()
     const hal = await (async () => {
       const ctx = await newPhone(browser)
       const page = await ctx.newPage()
@@ -182,7 +182,7 @@ test.describe('lobby and host controls', () => {
       await page.getByLabel('Nickname', { exact: true }).fill('Hal Late')
       await page.getByRole('button', { name: "Let's play!" }).click()
       await expect(page).toHaveURL(/\/play\//, { timeout: 30_000 })
-      await expect(page.getByText(/Round 3\/3/)).toBeVisible()
+      await expect(page.getByText(/Question 3\/3/)).toBeVisible()
       return { context: ctx, page, nickname: 'Hal Late' } satisfies Player
     })()
     room.push(hal)
@@ -271,7 +271,7 @@ test.describe('lobby and host controls', () => {
     await lc.close()
 
     await p.getByRole('button', { pressed: false }).first().click()
-    await expect(h.getByText('Round 1 results')).toBeVisible()
+    await expect(h.getByText('Question 1 results')).toBeVisible()
     await h.getByRole('button', { name: 'Final results' }).click()
     await expect(h).toHaveURL(/\/results\//)
     await expectClearOfBadge(h, h.getByRole('link', { name: 'Host again' }))

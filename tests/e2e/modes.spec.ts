@@ -60,7 +60,7 @@ async function playTwoTruths(browser: Browser, host: TestHost) {
   // --- One round per submitter: the author watches, the other player votes ---
   const seen = { spottedAuthor: '', fooledVoter: '' }
   for (let round = 1; round <= 2; round++) {
-    await expect(h.getByText(`Round ${round} of 2`).first()).toBeVisible()
+    await expect(h.getByText(`Question ${round} of 2`).first()).toBeVisible()
     const yours = ava.page.getByText('These are yours!')
     await expect(yours.or(ava.page.getByRole('heading', { name: 'Which one is the lie?' }))).toBeVisible()
     const authorIsAva = await yours.isVisible()
@@ -72,7 +72,7 @@ async function playTwoTruths(browser: Browser, host: TestHost) {
     // The only eligible voter's vote reveals the round at once (no "locked in" pause).
     await voter.page.getByRole('button', { name: new RegExp(escapeRegExp(pick)) }).click()
 
-    await expect(h.getByText(`Round ${round} results`)).toBeVisible()
+    await expect(h.getByText(`Question ${round} results`)).toBeVisible()
     await expect(h.getByText('Written by', { exact: true })).toBeVisible()
     if (voter === ben) {
       await expect(h.getByText('1 spotted the lie · 0 were fooled')).toBeVisible()
@@ -83,7 +83,7 @@ async function playTwoTruths(browser: Browser, host: TestHost) {
       expect(await revealMessage(ben.page)).toBe('Your statements kept them guessing!')
       seen.fooledVoter = await revealMessage(ava.page)
     }
-    if (round === 1) await h.getByRole('button', { name: 'Next round' }).click()
+    if (round === 1) await h.getByRole('button', { name: 'Next question' }).click()
   }
 
   await finish(h)
@@ -122,7 +122,7 @@ test.describe('every game mode: 1 host + 2 players', () => {
     }
 
     // Everyone voted → the round reveals itself without the host.
-    await expect(h.getByText('Round 1 results')).toBeVisible()
+    await expect(h.getByText('Question 1 results')).toBeVisible()
     for (const p of [ava, ben]) {
       await expect(p.page.getByText('+20', { exact: true })).toBeVisible()
       expect(await revealMessage(p.page)).toBe('Thanks for voting!')
@@ -168,7 +168,7 @@ test.describe('every game mode: 1 host + 2 players', () => {
 
     await h.getByRole('button', { name: 'Add another' }).click()
     const editor2 = h.getByRole('dialog', { name: 'Add a question' })
-    await editor2.getByRole('switch', { name: 'Discussion round' }).click()
+    await editor2.getByRole('switch', { name: 'Discussion question' }).click()
     await editor2.getByLabel('Prompt', { exact: true }).fill('Which language would you learn next, and why?')
     await editor2.getByLabel('Reveal (optional)').fill('Spanish is the most-studied language after English.')
     await editor2.getByRole('button', { name: 'Add question' }).click()
@@ -186,20 +186,20 @@ test.describe('every game mode: 1 host + 2 players', () => {
     await expect(ava.page.getByText('Answer locked in! Fingers crossed.')).toBeVisible()
     await ben.page.getByRole('button', { name: /Bonjour/ }).click()
 
-    await expect(h.getByText('Round 1 results')).toBeVisible()
+    await expect(h.getByText('Question 1 results')).toBeVisible()
     await expect(h.getByText('1 of 2 got it right (50%)')).toBeVisible()
     expect(await revealMessage(ava.page)).toBe('Nice one!')
     expect(await revealMessage(ben.page)).toBe('Not this time — keep going!')
     await expect(ben.page.getByText('+0', { exact: true })).toBeVisible()
 
     // Round 2 — discussion: nothing to answer, the host reveals when the talk is done.
-    await h.getByRole('button', { name: 'Next round' }).click()
+    await h.getByRole('button', { name: 'Next question' }).click()
     for (const p of [ava, ben]) await expect(p.page.getByText('Talk it over with the room — no answers needed.')).toBeVisible()
     // The host is told there is nothing to wait for, instead of "0 / 2 answered".
-    await expect(h.getByText(/Discussion round: nothing to answer on phones/)).toBeVisible()
+    await expect(h.getByText(/Discussion question: nothing to answer on phones/)).toBeVisible()
     await expect(h.getByText(/\d+ \/ \d+ answered/)).toBeHidden()
     await h.getByRole('button', { name: 'Reveal now' }).click()
-    await expect(h.getByText('Round 2 results')).toBeVisible()
+    await expect(h.getByText('Question 2 results')).toBeVisible()
     await expect(h.getByText('Spanish is the most-studied language after English.')).toBeVisible()
     await expect(ava.page.getByText('Spanish is the most-studied language after English.')).toBeVisible()
 
@@ -247,7 +247,7 @@ test.describe('every game mode: 1 host + 2 players', () => {
       await expect(ben.page.getByText('Out of guesses!')).toBeVisible()
 
       // Everyone is either right or out of guesses → early reveal.
-      await expect(h.getByText('Round 1 results')).toBeVisible()
+      await expect(h.getByText('Question 1 results')).toBeVisible()
       await expect(h.getByText('1 of 2 cracked it')).toBeVisible()
       expect(await revealMessage(ava.page)).toBe('Nice one!')
       expect(await revealMessage(ben.page)).toBe('Not this time — keep going!')

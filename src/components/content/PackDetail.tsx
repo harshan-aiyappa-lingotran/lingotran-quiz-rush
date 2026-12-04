@@ -352,7 +352,7 @@ function QuestionRow({
       </span>
       <div className="min-w-0 flex-1">
         {discussion && (
-          <p className="mb-1 text-[0.65rem] font-bold tracking-[0.2em] text-electric uppercase">Discussion round</p>
+          <p className="mb-1 text-[0.65rem] font-bold tracking-[0.2em] text-electric uppercase">Discussion question</p>
         )}
         <div className="flex items-start gap-3">
           {p.visual && (
