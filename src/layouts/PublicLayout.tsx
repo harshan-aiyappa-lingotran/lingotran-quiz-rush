@@ -22,7 +22,7 @@ export function PublicHeader({ minimal = false }: { minimal?: boolean }) {
               <Link to="/join">Join a game</Link>
             </Button>
             {user ? (
-              <Button asChild className="bg-brand-gradient text-white">
+              <Button asChild>
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
             ) : (

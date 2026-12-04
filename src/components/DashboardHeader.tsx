@@ -41,7 +41,7 @@ export function DashboardHeader({
         {actions}
         <ThemeToggle />
         <div className="hidden items-center gap-2 rounded-full bg-overlay/5 py-1 pr-3 pl-1 sm:flex" title={user?.email ?? undefined}>
-          <span className="bg-brand-gradient grid size-8 place-items-center rounded-full text-sm font-black text-white uppercase">
+          <span className="bg-primary grid size-8 place-items-center rounded-full text-sm font-black text-primary-foreground uppercase">
             {name.slice(0, 1)}
           </span>
           <span className="max-w-32 truncate text-sm font-semibold">{name}</span>

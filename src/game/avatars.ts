@@ -26,37 +26,39 @@ import {
 } from 'lucide-react'
 
 // Player avatars. The ids must match private.valid_avatar() in the database;
-// only the rendering (icon + label + gradient) lives here.
+// only the rendering (icon + label + brand tint) lives here.
 export interface AvatarDef {
   id: string
   icon: LucideIcon
   label: string
-  /** two gradient stops (CSS colours) */
-  from: string
-  to: string
+  /** Solid Lingotran tint behind the white icon (each passes 4.5:1 with white). */
+  tint: string
 }
 
+/** Four steps of the brand scale; avatars cycle through them so a crowd stays easy to scan. */
+const TINTS = ['bg-lingotran-500', 'bg-lingotran-600', 'bg-lingotran-700', 'bg-lingotran-800'] as const
+
 export const AVATARS: readonly AvatarDef[] = [
-  { id: 'fox', icon: Squirrel, label: 'Squirrel', from: '#ff8a4c', to: '#ff4d6d' },
-  { id: 'owl', icon: Bird, label: 'Bird', from: '#a78bfa', to: '#6d28d9' },
-  { id: 'panda', icon: Panda, label: 'Panda', from: '#94a3b8', to: '#334155' },
-  { id: 'tiger', icon: PawPrint, label: 'Paws', from: '#fbbf24', to: '#ea580c' },
-  { id: 'octopus', icon: Shell, label: 'Shell', from: '#f472b6', to: '#be185d' },
-  { id: 'unicorn', icon: Sparkles, label: 'Sparkle', from: '#e879f9', to: '#7c3aed' },
-  { id: 'frog', icon: Turtle, label: 'Turtle', from: '#86efac', to: '#15803d' },
-  { id: 'koala', icon: Cloud, label: 'Cloud', from: '#cbd5e1', to: '#64748b' },
-  { id: 'penguin', icon: Snowflake, label: 'Snowflake', from: '#7dd3fc', to: '#1d4ed8' },
-  { id: 'lion', icon: Crown, label: 'Crown', from: '#fcd34d', to: '#b45309' },
-  { id: 'monkey', icon: Banana, label: 'Banana', from: '#d6a77a', to: '#7c4a1e' },
-  { id: 'dragon', icon: Flame, label: 'Flame', from: '#4ade80', to: '#0f766e' },
-  { id: 'robot', icon: Bot, label: 'Robot', from: '#67e8f9', to: '#0e7490' },
-  { id: 'alien', icon: Rocket, label: 'Rocket', from: '#bef264', to: '#4d7c0f' },
-  { id: 'cat', icon: Cat, label: 'Cat', from: '#fda4af', to: '#e11d48' },
-  { id: 'dog', icon: Dog, label: 'Dog', from: '#fdba74', to: '#9a3412' },
-  { id: 'bear', icon: Cookie, label: 'Cookie', from: '#c08457', to: '#5b3415' },
-  { id: 'rabbit', icon: Rabbit, label: 'Rabbit', from: '#f9a8d4', to: '#a21caf' },
-  { id: 'whale', icon: Fish, label: 'Fish', from: '#60a5fa', to: '#1e3a8a' },
-  { id: 'dino', icon: Snail, label: 'Snail', from: '#a3e635', to: '#166534' },
+  { id: 'fox', icon: Squirrel, label: 'Squirrel', tint: TINTS[0] },
+  { id: 'owl', icon: Bird, label: 'Bird', tint: TINTS[1] },
+  { id: 'panda', icon: Panda, label: 'Panda', tint: TINTS[2] },
+  { id: 'tiger', icon: PawPrint, label: 'Paws', tint: TINTS[3] },
+  { id: 'octopus', icon: Shell, label: 'Shell', tint: TINTS[0] },
+  { id: 'unicorn', icon: Sparkles, label: 'Sparkle', tint: TINTS[1] },
+  { id: 'frog', icon: Turtle, label: 'Turtle', tint: TINTS[2] },
+  { id: 'koala', icon: Cloud, label: 'Cloud', tint: TINTS[3] },
+  { id: 'penguin', icon: Snowflake, label: 'Snowflake', tint: TINTS[0] },
+  { id: 'lion', icon: Crown, label: 'Crown', tint: TINTS[1] },
+  { id: 'monkey', icon: Banana, label: 'Banana', tint: TINTS[2] },
+  { id: 'dragon', icon: Flame, label: 'Flame', tint: TINTS[3] },
+  { id: 'robot', icon: Bot, label: 'Robot', tint: TINTS[0] },
+  { id: 'alien', icon: Rocket, label: 'Rocket', tint: TINTS[1] },
+  { id: 'cat', icon: Cat, label: 'Cat', tint: TINTS[2] },
+  { id: 'dog', icon: Dog, label: 'Dog', tint: TINTS[3] },
+  { id: 'bear', icon: Cookie, label: 'Cookie', tint: TINTS[0] },
+  { id: 'rabbit', icon: Rabbit, label: 'Rabbit', tint: TINTS[1] },
+  { id: 'whale', icon: Fish, label: 'Fish', tint: TINTS[2] },
+  { id: 'dino', icon: Snail, label: 'Snail', tint: TINTS[3] },
 ] as const
 
 const BY_ID = new Map(AVATARS.map((a) => [a.id, a]))
@@ -73,11 +75,13 @@ export function randomAvatarId(): string {
   return AVATARS[Math.floor(Math.random() * AVATARS.length)]!.id
 }
 
+// Team markers use four steps of the brand scale (see --team-* in index.css);
+// teams are always labelled by name and icon as well, never colour alone.
 export const TEAMS: readonly { id: number; name: string; color: string; icon: LucideIcon }[] = [
-  { id: 1, name: 'Blue Comets', color: 'var(--color-game-sky)', icon: Orbit },
-  { id: 2, name: 'Violet Volts', color: 'var(--color-violet)', icon: Zap },
-  { id: 3, name: 'Coral Crushers', color: 'var(--color-game-coral)', icon: Flame },
-  { id: 4, name: 'Mint Mavericks', color: 'var(--color-game-mint)', icon: Leaf },
+  { id: 1, name: 'Blue Comets', color: 'var(--team-1)', icon: Orbit },
+  { id: 2, name: 'Violet Volts', color: 'var(--team-2)', icon: Zap },
+  { id: 3, name: 'Coral Crushers', color: 'var(--team-3)', icon: Flame },
+  { id: 4, name: 'Mint Mavericks', color: 'var(--team-4)', icon: Leaf },
 ]
 
 export function teamName(team: number | null | undefined): string | null {

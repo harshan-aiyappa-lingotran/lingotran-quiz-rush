@@ -27,15 +27,14 @@ export function PlayerAvatar({
   const Icon = a.icon
   return (
     <motion.span
-      className={cn('relative inline-grid shrink-0 place-items-center rounded-full shadow-md ring-2 ring-overlay/15', SIZES[size].tile, className)}
-      style={{ backgroundImage: `linear-gradient(135deg, ${a.from}, ${a.to})` }}
+      className={cn('relative inline-grid shrink-0 place-items-center rounded-full ring-2 ring-overlay/15', a.tint, SIZES[size].tile, className)}
       initial={animate ? { scale: 0, rotate: -30 } : false}
       animate={animate ? { scale: 1, rotate: 0 } : undefined}
       transition={{ type: 'spring', stiffness: 500, damping: 18 }}
       role="img"
       aria-label={a.label}
     >
-      <Icon className={cn('text-white drop-shadow-sm', SIZES[size].icon)} strokeWidth={2.25} aria-hidden />
+      <Icon className={cn('text-white', SIZES[size].icon)} strokeWidth={2.25} aria-hidden />
       {online !== undefined && (
         <span
           className={cn(

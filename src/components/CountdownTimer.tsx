@@ -31,7 +31,9 @@ export function CountdownTimer({
   const r = (size - stroke) / 2
   const c = 2 * Math.PI * r
   const urgent = seconds <= 5 && seconds > 0
-  const color = urgent ? 'var(--color-game-coral)' : seconds <= 10 ? 'var(--color-game-amber)' : 'var(--color-electric)'
+  // Brand purple throughout; only the final seconds switch to the urgent (destructive) tone,
+  // always alongside the number itself (never colour alone).
+  const color = urgent ? 'var(--destructive)' : 'var(--electric)'
 
   return (
     <div
@@ -60,7 +62,7 @@ export function CountdownTimer({
         initial={{ scale: urgent ? 1.5 : 1.15, opacity: 0.4 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-        className={cn('absolute font-black tabular-nums', size >= 80 ? 'text-3xl' : 'text-xl', urgent && 'text-game-coral')}
+        className={cn('absolute font-black tabular-nums', size >= 80 ? 'text-3xl' : 'text-xl', urgent && 'text-destructive')}
       >
         {pausedAt ? <Pause className={cn('fill-current', size >= 80 ? 'size-8' : 'size-5')} aria-label="Paused" /> : seconds}
       </motion.span>
@@ -81,7 +83,7 @@ export function GetReadyCountdown({ opensAt, title }: { opensAt: string; title?:
         animate={{ scale: 1, opacity: 1, rotate: 0 }}
         exit={{ scale: 0.5, opacity: 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 14 }}
-        className="text-gradient text-8xl font-black tabular-nums md:text-9xl"
+        className="text-8xl font-black text-electric tabular-nums md:text-9xl"
       >
         {seconds > 0 ? seconds : 'Go!'}
       </motion.div>

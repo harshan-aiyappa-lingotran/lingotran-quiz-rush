@@ -54,7 +54,7 @@ export default function ResultsPage() {
           <h1 className="text-2xl font-black">The game is still on!</h1>
           <p className="text-muted-foreground">Final results appear here the moment {s.title} ends.</p>
           {creds && (
-            <Button asChild className="bg-brand-gradient text-white">
+            <Button asChild>
               <Link to={`/play/${sessionId}`}>Back to the game</Link>
             </Button>
           )}
@@ -93,8 +93,8 @@ export default function ResultsPage() {
         >
           {winner && winner.score > 0 ? (
             <>
-              <Trophy className="mr-3 inline size-10 -translate-y-1 text-game-amber md:size-14" aria-hidden />
-              <span className="text-gradient">{winner.nickname}</span> wins!
+              <Trophy className="mr-3 inline size-10 -translate-y-1 text-electric md:size-14" aria-hidden />
+              <span className="text-electric">{winner.nickname}</span> wins!
             </>
           ) : (
             s.title
@@ -113,16 +113,51 @@ export default function ResultsPage() {
         <p className="text-center text-muted-foreground">No players took part in this game.</p>
       )}
 
-      <div className="mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-2">
-        <div className="flex flex-col gap-6">
+      <div className="mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-3">
+        <div className="flex flex-col gap-6 lg:col-span-2">
+          {stats && (
+            // Bento: the head-count large in brand purple, the other numbers around it
+            <section className="grid grid-cols-2 gap-4 sm:grid-cols-4" aria-label="Game statistics">
+              {[
+                { icon: Users, label: 'Players', value: stats.players },
+                { icon: Gamepad2, label: 'Rounds', value: stats.rounds_played },
+                { icon: Target, label: 'Participation', value: `${stats.participation_rate}%` },
+                duration ? { icon: Clock, label: 'Minutes', value: duration } : { icon: BarChart3, label: 'Answers', value: stats.answers },
+              ].map(({ icon: Icon, label, value }, i) =>
+                i === 0 ? (
+                  <div
+                    key={label}
+                    className="col-span-2 flex flex-col justify-between gap-4 rounded-3xl bg-lingotran-700 p-5 text-white sm:row-span-2 md:p-6"
+                  >
+                    <span className="grid size-11 place-items-center rounded-2xl bg-white/15">
+                      <Icon className="size-6" aria-hidden />
+                    </span>
+                    <div>
+                      <span className="block text-5xl font-black tabular-nums md:text-6xl">{value}</span>
+                      <span className="text-sm font-semibold text-white/85 md:text-base">{label}</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    key={label}
+                    className={cn('bento-card flex flex-col gap-2 rounded-3xl p-4', i === 3 && 'col-span-2')}
+                  >
+                    <Icon className="size-5 text-electric" aria-hidden />
+                    <span className="text-2xl font-black tabular-nums md:text-3xl">{value}</span>
+                    <span className="text-xs text-muted-foreground">{label}</span>
+                  </div>
+                ),
+              )}
+            </section>
+          )}
           {data.awards && data.awards.length > 0 && (
             <section aria-labelledby="awards-heading">
               <h2 id="awards-heading" className="mb-3 text-sm font-bold tracking-widest text-muted-foreground uppercase">
                 Fun awards
               </h2>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 {data.awards.map((a, i) => {
-                  const { icon: AwardIcon, tone } = awardVisual(a.key)
+                  const { icon: AwardIcon } = awardVisual(a.key)
                   return (
                   <motion.div
                     key={a.key}
@@ -130,9 +165,9 @@ export default function ResultsPage() {
                     animate={{ opacity: 1, rotateY: 0 }}
                     transition={{ delay: 1.8 + i * 0.15, type: 'spring', stiffness: 200, damping: 18 }}
                     style={{ transformPerspective: 800 }}
-                    className="glass flex items-center gap-3 rounded-2xl p-4"
+                    className="bento-card flex items-center gap-3 rounded-3xl p-4"
                   >
-                    <span className={cn('grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br text-white shadow-lg', tone)} aria-hidden>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground" aria-hidden>
                       <AwardIcon className="size-6" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -148,22 +183,6 @@ export default function ResultsPage() {
               </div>
             </section>
           )}
-          {stats && (
-            <section className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Game statistics">
-              {[
-                { icon: Users, label: 'Players', value: stats.players },
-                { icon: Gamepad2, label: 'Rounds', value: stats.rounds_played },
-                { icon: Target, label: 'Participation', value: `${stats.participation_rate}%` },
-                duration ? { icon: Clock, label: 'Minutes', value: duration } : { icon: BarChart3, label: 'Answers', value: stats.answers },
-              ].map(({ icon: Icon, label, value }) => (
-                <div key={label} className="glass flex flex-col items-center gap-1 rounded-2xl p-4 text-center">
-                  <Icon className="size-5 text-electric" />
-                  <span className="text-2xl font-black tabular-nums">{value}</span>
-                  <span className="text-xs text-muted-foreground">{label}</span>
-                </div>
-              ))}
-            </section>
-          )}
           {data.team_standings && data.team_standings.length > 0 && <TeamLeaderboard teams={data.team_standings} />}
         </div>
         <LiveLeaderboard entries={standings} highlightId={creds?.playerId} limit={50} title="Final standings" />
@@ -173,7 +192,7 @@ export default function ResultsPage() {
         <div className="flex flex-wrap justify-center gap-3">
           {data.is_host ? (
             <>
-              <Button asChild className="bg-brand-gradient text-white">
+              <Button asChild>
                 <Link to={`/games/${s.mode.id}`}>
                   <RotateCcw className="size-4" /> Host again
                 </Link>
@@ -185,7 +204,7 @@ export default function ResultsPage() {
               </Button>
             </>
           ) : (
-            <Button asChild className="bg-brand-gradient text-white">
+            <Button asChild>
               <Link to="/join">Join another game</Link>
             </Button>
           )}

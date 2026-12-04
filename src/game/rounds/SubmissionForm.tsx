@@ -48,8 +48,8 @@ export function SubmissionForm({ state, creds }: { state: GameState; creds: Play
         <h2 className="text-xl font-black">Statements submitted!</h2>
         <ol className="flex flex-col gap-2 text-left">
           {existing.statements.map((s, i) => (
-            <li key={i} className={cn('rounded-2xl p-3 font-semibold', i === existing.lie_index ? 'bg-game-coral/20' : 'bg-overlay/5')}>
-              {s} {i === existing.lie_index && <span className="ml-1 text-xs font-black text-game-coral">(your lie — only you see this)</span>}
+            <li key={i} className={cn('rounded-2xl p-3 font-semibold', i === existing.lie_index ? 'bg-primary/12 ring-1 ring-primary/40 dark:bg-primary/25' : 'bg-overlay/5')}>
+              {s} {i === existing.lie_index && <span className="ml-1 text-xs font-black text-electric">(your lie — only you see this)</span>}
             </li>
           ))}
         </ol>
@@ -63,7 +63,7 @@ export function SubmissionForm({ state, creds }: { state: GameState; creds: Play
   return (
     <form onSubmit={submit} className="glass flex flex-col gap-4 rounded-3xl p-5">
       <div className="text-center">
-        <VenetianMask className="mx-auto size-10 text-game-amber" />
+        <VenetianMask className="mx-auto size-10 text-electric" />
         <h2 className="mt-2 text-xl font-black">Two truths and a lie</h2>
         <p className="text-sm text-muted-foreground">Write three things about you. Tap the mask on the one that's a lie.</p>
       </div>
@@ -86,7 +86,7 @@ export function SubmissionForm({ state, creds }: { state: GameState; creds: Play
             aria-label={`Mark statement ${i + 1} as the lie`}
             className={cn(
               'grid size-14 shrink-0 place-items-center rounded-2xl text-2xl transition-colors',
-              lie === i ? 'bg-game-coral text-navy-950' : 'bg-overlay/5 hover:bg-overlay/10',
+              lie === i ? 'bg-primary text-primary-foreground' : 'bg-overlay/5 hover:bg-overlay/10',
             )}
           >
             {lie === i ? <VenetianMask className="size-6" aria-hidden /> : <Check className="size-6 text-success" aria-hidden />}
@@ -103,7 +103,7 @@ export function SubmissionForm({ state, creds }: { state: GameState; creds: Play
         )}
       </p>
       {statements.every((s) => s.trim()) && error && <p className="text-center text-sm text-destructive">{error}</p>}
-      <Button type="submit" size="lg" disabled={busy || Boolean(error) || lie === null} className="bg-brand-gradient h-13 text-base text-white">
+      <Button type="submit" size="lg" disabled={busy || Boolean(error) || lie === null} className="h-13 text-base">
         {busy ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />} Submit statements
       </Button>
     </form>

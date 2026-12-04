@@ -17,7 +17,6 @@ import { clearCredentials, loadCredentials } from '@/data/playerStorage'
 import type { PlayerCredentials } from '@/data/types'
 import { teamName } from '@/game/avatars'
 import { joinUrl } from '@/game/engine'
-import { modeVisual } from '@/game/modes'
 import { useAuth } from '@/hooks/useAuth'
 import { useHostActions } from '@/hooks/useHostActions'
 import { useLiveGame } from '@/hooks/useLiveGame'
@@ -68,7 +67,6 @@ function HostLobby({ sessionId }: { sessionId: string }) {
   if (!state) return <PageLoader label="Opening the lobby…" />
 
   const s = state.session
-  const v = modeVisual(s.mode.id)
   const url = joinUrl(s.pin)
 
   return (
@@ -89,7 +87,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
           className="flex flex-col items-center gap-6 text-center lg:sticky lg:top-6 lg:h-fit"
         >
           <div>
-            <p className={cn('bg-linear-to-r bg-clip-text text-sm font-black tracking-[0.25em] text-transparent uppercase', v.gradient)}>
+            <p className="text-sm font-black tracking-[0.25em] text-electric uppercase">
               {s.mode.name}
             </p>
             <h1 className="mt-1 text-3xl font-black md:text-4xl">{s.title}</h1>
@@ -126,7 +124,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
             animate={{ opacity: 1, y: 0 }}
             className="glass sticky bottom-4 flex flex-col items-center gap-3 rounded-3xl p-4 sm:flex-row"
           >
-            <p className="flex-1 text-sm text-muted-foreground">
+            <p className="flex-1 text-sm text-muted-foreground tabular-nums">
               {state.players.length === 0
                 ? 'Waiting for the first player to join…'
                 : `${state.players.length} ready to play. Start when everyone's in!`}
@@ -150,7 +148,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
                     onSuccess: () => navigate(`/host/${sessionId}`),
                   })
                 }
-                className="bg-brand-gradient h-13 px-8 text-base text-white shadow-lg shadow-violet/30"
+                className="h-13 px-8 text-base"
               >
                 <Play className="size-5 fill-current" /> Start game
               </Button>
@@ -196,7 +194,7 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
         <h1 className="text-3xl font-black">{me.nickname}</h1>
         {me.team ? <p className="font-semibold text-electric">{teamName(me.team)}</p> : null}
         <p className="flex items-center gap-2 text-lg font-bold">
-          You're in! <PartyPopper className="size-5 text-game-amber" aria-hidden />
+          You're in! <PartyPopper className="size-5 text-electric" aria-hidden />
         </p>
         <p className="text-muted-foreground">{state.session.title}</p>
         <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -208,7 +206,7 @@ function PlayerLobby({ sessionId, creds }: { sessionId: string; creds: PlayerCre
         </div>
       </motion.div>
       <section className="w-full max-w-md">
-        <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-muted-foreground">
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-muted-foreground tabular-nums">
           <Users className="size-4" /> {state.session.player_count} in the room
         </h2>
         <div className="flex flex-wrap gap-2">
@@ -276,7 +274,7 @@ export function PlayerAccessError({ error, sessionId, onRetry }: { error: Error;
             {code === 'player_removed' ? <Hand className="size-8" /> : <KeyRound className="size-8" />}
           </span>
           <h2 className="text-xl font-bold">{error.message}</h2>
-          <Button asChild className="bg-brand-gradient text-white">
+          <Button asChild>
             <Link to="/join">Join a game</Link>
           </Button>
         </div>

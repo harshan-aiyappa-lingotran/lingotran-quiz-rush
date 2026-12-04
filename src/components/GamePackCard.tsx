@@ -31,7 +31,7 @@ export function GamePackCard({
       className={cn(
         'glass relative flex h-full w-full flex-col gap-3 rounded-2xl p-4 text-left transition-colors',
         onSelect && 'cursor-pointer hover:bg-overlay/[0.07]',
-        selected && 'bg-electric/10 ring-2 ring-electric',
+        selected && 'bg-primary/10 ring-2 ring-primary',
       )}
     >
       <div className="flex items-start gap-3">
@@ -50,7 +50,7 @@ export function GamePackCard({
           <motion.span
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="grid size-6 shrink-0 place-items-center rounded-full bg-electric text-navy-950"
+            className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"
           >
             <Check className="size-4" strokeWidth={3} />
           </motion.span>
@@ -64,7 +64,7 @@ export function GamePackCard({
         <span
           className={cn(
             'flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold',
-            builtIn ? 'bg-violet/15 text-violet' : 'bg-game-mint/15 text-game-mint',
+            builtIn ? 'bg-primary/12 text-electric dark:bg-primary/25' : 'bg-overlay/10 text-foreground',
           )}
         >
           {builtIn && <Sparkles className="size-3" />}

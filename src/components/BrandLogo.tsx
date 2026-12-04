@@ -45,7 +45,7 @@ const STACKED: Record<MarkSize, { word: string; text: string; bolt: string }> = 
   xl: { word: 'h-10', text: 'text-6xl', bolt: 'size-11' },
 }
 
-/** "QuizRush" product name: bolt + Quiz + gradient Rush, tuned per surface tone. */
+/** "QuizRush" product name: bolt + Quiz + brand-purple Rush, tuned per surface tone. */
 function ProductName({ tone, text, bolt }: { tone: BrandTone; text: string; bolt: string }) {
   return (
     <span className={cn('inline-flex items-center gap-1 leading-none font-black tracking-tight', text)}>
@@ -65,7 +65,7 @@ function ProductName({ tone, text, bolt }: { tone: BrandTone; text: string; bolt
       </motion.span>
       <span className={tone === 'dark' ? 'text-white' : tone === 'light' ? 'text-lingotran' : undefined}>
         Quiz
-        <span className={tone === 'dark' ? 'text-lingotran-200' : tone === 'light' ? 'text-lingotran-500' : 'text-gradient'}>
+        <span className={tone === 'dark' ? 'text-lingotran-200' : tone === 'light' ? 'text-lingotran-500' : 'text-electric'}>
           Rush
         </span>
       </span>

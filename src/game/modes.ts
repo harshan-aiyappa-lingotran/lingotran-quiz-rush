@@ -1,7 +1,11 @@
 import {
   ArrowLeftRight,
+  Circle,
+  Diamond,
   Scale,
   SmilePlus,
+  Square,
+  Triangle,
   UserSearch,
   VenetianMask,
   Zap,
@@ -19,10 +23,6 @@ export interface ModeVisual {
   id: string
   engine: Engine
   icon: LucideIcon
-  /** Tailwind gradient classes for cards / heroes */
-  gradient: string
-  /** CSS colour for accents */
-  accent: string
   howToPlay: string[]
   bestFor: string[]
 }
@@ -32,8 +32,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'would-you-rather',
     engine: 'poll',
     icon: Scale,
-    gradient: 'from-violet via-game-pink to-game-coral',
-    accent: 'var(--color-violet)',
     howToPlay: [
       'Two dilemmas appear on screen.',
       'Everyone votes A or B on their phone.',
@@ -45,8 +43,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'this-or-that',
     engine: 'poll',
     icon: ArrowLeftRight,
-    gradient: 'from-game-sky via-electric to-violet',
-    accent: 'var(--color-game-sky)',
     howToPlay: ['Quick A/B choices against a short timer.', 'Go with your gut!', 'See what your group has in common.'],
     bestFor: ['Energisers', 'Getting to know you', 'Big groups'],
   },
@@ -54,8 +50,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'two-truths-and-a-lie',
     engine: 'lie',
     icon: VenetianMask,
-    gradient: 'from-game-amber via-game-coral to-game-pink',
-    accent: 'var(--color-game-amber)',
     howToPlay: [
       'Everyone writes two truths and one lie about themselves.',
       'Statements are shown anonymously — vote for the lie.',
@@ -67,8 +61,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'rapid-fire',
     engine: 'quiz',
     icon: Zap,
-    gradient: 'from-electric via-violet to-game-pink',
-    accent: 'var(--color-electric)',
     howToPlay: [
       'A question with up to four options appears.',
       'Tap your answer before the timer runs out.',
@@ -80,8 +72,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'who-am-i',
     engine: 'clues',
     icon: UserSearch,
-    gradient: 'from-game-mint via-game-sky to-electric',
-    accent: 'var(--color-game-mint)',
     howToPlay: [
       'Clues unlock one by one.',
       'Type your guess — you have a few tries.',
@@ -93,8 +83,6 @@ export const MODE_VISUALS: Record<string, ModeVisual> = {
     id: 'guess-the-emoji',
     engine: 'guess',
     icon: SmilePlus,
-    gradient: 'from-game-lime via-game-amber to-game-coral',
-    accent: 'var(--color-game-amber)',
     howToPlay: [
       'A string of emoji hides a movie, idiom or phrase.',
       'Type what you think it is.',
@@ -118,13 +106,16 @@ export const ENGINE_LABEL: Record<Engine, string> = {
   guess: 'Text guess',
 }
 
-/** Answer tile palette (A–D). */
-export const ANSWER_COLORS = [
-  { bg: 'bg-game-coral', ring: 'ring-game-coral', text: 'text-game-coral', label: 'A' },
-  { bg: 'bg-game-sky', ring: 'ring-game-sky', text: 'text-game-sky', label: 'B' },
-  { bg: 'bg-game-amber', ring: 'ring-game-amber', text: 'text-game-amber', label: 'C' },
-  { bg: 'bg-game-mint', ring: 'ring-game-mint', text: 'text-game-mint', label: 'D' },
-] as const
+/**
+ * Answer markers (A–D). Options are told apart by letter and shape, never by
+ * colour alone (WCAG 1.4.1) — every tile uses the same Lingotran purple.
+ */
+export const ANSWER_SHAPES: readonly { label: string; icon: LucideIcon; name: string }[] = [
+  { label: 'A', icon: Triangle, name: 'triangle' },
+  { label: 'B', icon: Diamond, name: 'diamond' },
+  { label: 'C', icon: Circle, name: 'circle' },
+  { label: 'D', icon: Square, name: 'square' },
+]
 
 /**
  * Static copy of the built-in catalogue (mirrors the seed migration) used as

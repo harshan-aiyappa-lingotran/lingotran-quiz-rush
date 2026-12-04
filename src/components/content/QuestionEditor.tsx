@@ -20,7 +20,7 @@ import {
   type FormErrors,
   type QuestionForm,
 } from '@/game/content'
-import { ANSWER_COLORS, ENGINE_LABEL } from '@/game/modes'
+import { ANSWER_SHAPES, ENGINE_LABEL } from '@/game/modes'
 import { cn } from '@/lib/utils'
 import { FieldError } from './FieldError'
 
@@ -168,18 +168,15 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                         />
                       </Field>
                       <div className="grid gap-4 sm:grid-cols-2">
-                        {(['A', 'B'] as const).map((side, i) => {
+                        {(['A', 'B'] as const).map((side) => {
                           const optKey = side === 'A' ? 'optionA' : 'optionB'
                           const emoKey = side === 'A' ? 'emojiA' : 'emojiB'
                           return (
                             <div
                               key={side}
-                              className={cn(
-                                'flex flex-col gap-3 rounded-2xl bg-linear-to-br p-[1.5px]',
-                                i === 0 ? 'from-game-coral to-game-pink' : 'from-game-sky to-electric',
-                              )}
+                              className="flex flex-col gap-3 rounded-2xl border border-border bg-navy-900"
                             >
-                              <div className="flex flex-col gap-3 rounded-[calc(1rem-1.5px)] bg-navy-900 p-3">
+                              <div className="flex flex-col gap-3 rounded-2xl p-3">
                                 <Field id={`q-opt-${side}`} label={`Option ${side}`} error={errors[optKey]}>
                                   <Input
                                     id={`q-opt-${side}`}
@@ -234,7 +231,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                         <div role="radiogroup" aria-label="Correct answer" className="flex flex-col gap-2">
                           <AnimatePresence initial={false}>
                             {form.options.map((opt, i) => {
-                              const color = ANSWER_COLORS[i % ANSWER_COLORS.length]!
+                              const color = ANSWER_SHAPES[i % ANSWER_SHAPES.length]!
                               return (
                                 <motion.div
                                   key={i}
@@ -252,9 +249,10 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                                       aria-label={`Mark option ${color.label} as correct`}
                                       onClick={() => set('correct', i)}
                                       className={cn(
-                                        'grid size-10 shrink-0 place-items-center rounded-xl text-sm font-black text-navy-950 transition',
-                                        color.bg,
-                                        form.correct === i ? 'ring-4 ring-success' : 'opacity-60 hover:opacity-100',
+                                        'grid size-10 shrink-0 place-items-center rounded-xl text-sm font-black transition-colors',
+                                        form.correct === i
+                                          ? 'bg-success text-white ring-4 ring-success/30 dark:text-background'
+                                          : 'bg-primary/12 text-electric hover:bg-primary/20 dark:bg-primary/25 dark:hover:bg-primary/35',
                                       )}
                                     >
                                       {form.correct === i ? <Check className="size-4" strokeWidth={3} aria-label="Correct" /> : color.label}
@@ -315,7 +313,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                                 onClick={() => set('lieIndex', i)}
                                 className={cn(
                                   'shrink-0 rounded-xl px-3 py-2 text-xs font-black transition',
-                                  form.lieIndex === i ? 'bg-game-coral text-navy-950' : 'bg-overlay/5 text-muted-foreground hover:bg-overlay/10',
+                                  form.lieIndex === i ? 'bg-primary text-primary-foreground' : 'bg-overlay/5 text-muted-foreground hover:bg-overlay/10',
                                 )}
                               >
                                 {form.lieIndex === i ? (
@@ -493,7 +491,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <Button type="submit" disabled={save.isPending} className="bg-brand-gradient text-white">
+            <Button type="submit" disabled={save.isPending}>
               {save.isPending && <Loader2 className="size-4 animate-spin" />}
               {question ? 'Save question' : 'Add question'}
             </Button>

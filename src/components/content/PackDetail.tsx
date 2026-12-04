@@ -160,9 +160,8 @@ export function PackDetail({
       </Button>
 
       {/* Header */}
-      <div className="relative overflow-hidden rounded-3xl p-[1.5px]">
-        <div className={cn('absolute inset-0 bg-linear-to-br opacity-60', v.gradient)} aria-hidden />
-        <div className="relative flex flex-col gap-4 rounded-[calc(1.5rem-1.5px)] bg-navy-900/95 p-5 md:p-6">
+      <div className="bento-card relative overflow-hidden rounded-3xl">
+        <div className="relative flex flex-col gap-4 p-5 md:p-6">
           <div className="flex items-start gap-4">
             <motion.span
               initial={{ scale: 0.6, rotate: -12 }}
@@ -174,7 +173,7 @@ export function PackDetail({
             </motion.span>
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted-foreground">
-                <span className={cn('inline-flex items-center gap-1 rounded-full bg-linear-to-r px-2 py-0.5 text-white', v.gradient)}>
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-primary-foreground">
                   <Icon className="size-3" /> {mode?.name ?? pack.mode_id}
                 </span>
                 <span>{pack.category}</span>
@@ -188,7 +187,7 @@ export function PackDetail({
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button asChild className="bg-brand-gradient text-white">
+            <Button asChild>
               <Link to={`/games/${pack.mode_id}?pack=${pack.id}`}>
                 <Play className="size-4" /> Host with this pack
               </Link>
@@ -260,7 +259,7 @@ export function PackDetail({
           }
           action={
             own ? (
-              <Button className="bg-brand-gradient text-white" onClick={() => setEditor({ open: true, question: null })}>
+              <Button onClick={() => setEditor({ open: true, question: null })}>
                 <Plus className="size-4" /> Add question
               </Button>
             ) : undefined
@@ -380,7 +379,7 @@ function QuestionRow({
         )}
         {question.explanation && (
           <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground italic">
-            <Lightbulb className="mt-px size-3.5 shrink-0 text-game-amber" aria-hidden /> {question.explanation}
+            <Lightbulb className="mt-px size-3.5 shrink-0 text-electric" aria-hidden /> {question.explanation}
           </p>
         )}
       </div>

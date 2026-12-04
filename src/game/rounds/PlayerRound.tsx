@@ -150,7 +150,7 @@ export function PlayerRound({ state, creds }: { state: GameState; creds: PlayerC
       return (
         <div className="flex flex-col gap-4">
           <h2 className="flex items-center justify-center gap-2 text-center text-2xl font-black">
-            <ScanSearch className="size-7 text-game-amber" aria-hidden /> Which one is the lie?
+            <ScanSearch className="size-7 text-electric" aria-hidden /> Which one is the lie?
           </h2>
           <div className="flex flex-col gap-3">
             {c.statements.map((s, i) => (
@@ -272,7 +272,7 @@ function GuessRound({ state, busy, onGuess }: { state: GameState; busy: boolean;
             className="h-14 text-lg font-semibold"
             autoComplete="off"
           />
-          <Button type="submit" disabled={busy || !text.trim()} className="bg-brand-gradient h-14 px-5 text-white" aria-label="Submit guess">
+          <Button type="submit" disabled={busy || !text.trim()} className="h-14 px-5" aria-label="Submit guess">
             {busy ? <Loader2 className="size-5 animate-spin" /> : <Send className="size-5" />}
           </Button>
         </form>

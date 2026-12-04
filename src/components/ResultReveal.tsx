@@ -37,7 +37,7 @@ export function ResultReveal({ round, size = 'lg' }: { round: RoundState; size?:
           transition={{ delay: 0.6 }}
           className="glass flex items-start gap-2 rounded-2xl p-4 text-left text-sm md:text-base"
         >
-          <Lightbulb className="mt-0.5 size-5 shrink-0 text-game-amber" />
+          <Lightbulb className="mt-0.5 size-5 shrink-0 text-electric" />
           <span>{results.explanation}</span>
         </motion.p>
       )}
@@ -126,7 +126,7 @@ function LieReveal({ round, results }: { round: RoundState; results: LieResults 
               style={{ transformPerspective: 800 }}
               className={cn(
                 'flex items-center gap-3 rounded-2xl p-4 text-left text-lg font-semibold',
-                isLie ? 'bg-game-coral text-navy-950' : 'bg-success/15 text-foreground',
+                isLie ? 'bg-primary text-primary-foreground' : 'bg-success/12 text-foreground',
                 round.mine?.choice === String(i) && 'ring-4 ring-foreground',
               )}
             >
@@ -157,7 +157,7 @@ function AnswerReveal({ results }: { results: GuessResults }) {
         initial={{ scale: 0.4, opacity: 0, rotate: -6 }}
         animate={{ scale: 1, opacity: 1, rotate: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 14 }}
-        className="text-gradient text-4xl font-black md:text-6xl"
+        className="text-4xl font-black text-electric md:text-6xl"
       >
         {results.answer}
       </motion.p>

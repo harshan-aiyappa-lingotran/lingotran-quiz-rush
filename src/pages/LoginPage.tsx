@@ -60,7 +60,7 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
       {/* Brand panel */}
-      <div className="bg-brand-gradient relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col lg:justify-between">
+      <div className="relative hidden overflow-hidden bg-lingotran-700 p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <BrandLogo tone="dark" />
         <div className="relative z-10">
           <motion.h1
@@ -115,7 +115,7 @@ export default function LoginPage() {
                   className={cn('relative rounded-xl py-2 text-sm font-bold', mode === m ? 'text-white' : 'text-muted-foreground')}
                 >
                   {mode === m && (
-                    <motion.span layoutId="auth-tab" className="bg-brand-gradient absolute inset-0 rounded-xl" />
+                    <motion.span layoutId="auth-tab" className="bg-primary absolute inset-0 rounded-xl" />
                   )}
                   <span className="relative">{m === 'signin' ? 'Sign in' : 'Create account'}</span>
                 </button>
@@ -194,7 +194,7 @@ export default function LoginPage() {
                 {error}
               </motion.p>
             )}
-            <Button type="submit" size="lg" disabled={busy} className="bg-brand-gradient h-12 text-base text-white">
+            <Button type="submit" size="lg" disabled={busy} className="h-12 text-base">
               {busy && <Loader2 className="size-4 animate-spin" />}
               {mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create host account' : 'Send reset link'}
             </Button>

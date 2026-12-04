@@ -46,17 +46,17 @@ export function HostGameControls({
   return (
     <div className="glass flex flex-wrap items-center justify-center gap-2 rounded-2xl p-2" role="toolbar" aria-label="Host controls">
       {stage === 'submissions' && (
-        <Button size="lg" onClick={onCloseSubmissions} disabled={busy} className="bg-brand-gradient text-white">
+        <Button size="lg" onClick={onCloseSubmissions} disabled={busy}>
           <Play className="size-4" /> Start voting
         </Button>
       )}
       {answering && (
-        <Button size="lg" onClick={onReveal} disabled={busy} className="bg-brand-gradient text-white">
+        <Button size="lg" onClick={onReveal} disabled={busy}>
           <Eye className="size-4" /> Reveal now
         </Button>
       )}
       {(stage === 'revealed' || stage === 'between_rounds') && (
-        <Button size="lg" onClick={onNext} disabled={busy} className="bg-brand-gradient text-white">
+        <Button size="lg" onClick={onNext} disabled={busy}>
           {isLastRound ? <Trophy className="size-4" /> : <SkipForward className="size-4" />}
           {isLastRound ? 'Final results' : 'Next round'}
         </Button>

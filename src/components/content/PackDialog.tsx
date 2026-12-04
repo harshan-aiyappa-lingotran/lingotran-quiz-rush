@@ -202,7 +202,7 @@ function PackDialogBody({ onOpenChange, modes, ownerId, pack, defaultModeId, onS
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <Button type="submit" disabled={save.isPending} className="bg-brand-gradient text-white">
+            <Button type="submit" disabled={save.isPending}>
               {save.isPending && <Loader2 className="size-4 animate-spin" />}
               {editing ? 'Save changes' : 'Create pack'}
             </Button>

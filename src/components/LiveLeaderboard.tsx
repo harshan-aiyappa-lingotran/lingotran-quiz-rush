@@ -5,8 +5,8 @@ import { TEAMS, teamName } from '@/game/avatars'
 import { cn } from '@/lib/utils'
 import { PlayerAvatar } from './PlayerAvatar'
 
-/** Medal colours for the top three (gold / silver / bronze). */
-const MEDAL = ['text-game-amber', 'text-muted-foreground', 'text-game-coral']
+/** Medals for the top three: brand accent for 1st, muted for 2nd/3rd (the rank is also in the label). */
+const MEDAL = ['text-electric', 'text-muted-foreground', 'text-muted-foreground']
 
 /** Animated ranking list — rows glide into their new positions as scores change. */
 export function LiveLeaderboard({
@@ -28,7 +28,7 @@ export function LiveLeaderboard({
   return (
     <section className={cn('glass rounded-3xl p-4 md:p-5', className)} aria-label={title}>
       <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-widest text-muted-foreground uppercase">
-        <Trophy className="size-4 text-game-amber" /> {title}
+        <Trophy className="size-4 text-electric" /> {title}
       </h3>
       {shown.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted-foreground">No scores yet — let the games begin!</p>
@@ -47,7 +47,7 @@ export function LiveLeaderboard({
                   className={cn(
                     'flex items-center gap-3 rounded-2xl bg-overlay/[0.04] px-3',
                     size === 'lg' ? 'py-3' : 'py-2',
-                    e.player_id === highlightId && 'bg-electric/20 ring-1 ring-electric',
+                    e.player_id === highlightId && 'bg-primary/12 ring-1 ring-primary dark:bg-primary/25',
                   )}
                 >
                   <span className="grid w-8 place-items-center text-lg font-black tabular-nums">
@@ -64,8 +64,8 @@ export function LiveLeaderboard({
                   </div>
                   <motion.span
                     key={e.score}
-                    initial={{ scale: 1.4, color: 'var(--color-game-amber)' }}
-                    animate={{ scale: 1, color: 'var(--color-foreground)' }}
+                    initial={{ scale: 1.4, color: 'var(--electric)' }}
+                    animate={{ scale: 1, color: 'var(--foreground)' }}
                     className={cn('font-black tabular-nums', size === 'lg' ? 'text-2xl' : 'text-lg')}
                   >
                     {e.score.toLocaleString()}

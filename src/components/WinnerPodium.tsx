@@ -6,7 +6,12 @@ import { cn } from '@/lib/utils'
 import { PlayerAvatar } from './PlayerAvatar'
 
 const HEIGHTS = ['h-28 md:h-36', 'h-40 md:h-52', 'h-20 md:h-28']
-const COLORS = ['from-slate-300 to-slate-500', 'from-game-amber to-orange-500', 'from-orange-400 to-amber-800']
+// 2nd, 1st, 3rd — solid brand steps; height and the place number carry the rank.
+const COLORS = [
+  'bg-lingotran-200 text-lingotran-900 dark:bg-lingotran-800 dark:text-lingotran-50',
+  'bg-primary text-primary-foreground',
+  'bg-lingotran-100 text-lingotran-900 dark:bg-lingotran-900 dark:text-lingotran-100',
+]
 const PLACE = [2, 1, 3]
 
 /** Top-three podium that rises in 3rd → 2nd → 1st order. */
@@ -28,7 +33,7 @@ export function WinnerPodium({ entries, highlightId }: { entries: LeaderboardEnt
                 <motion.span
                   animate={{ rotate: [-8, 8, -8], y: [0, -4, 0] }}
                   transition={{ repeat: Infinity, duration: 2.4 }}
-                  className="text-game-amber"
+                  className="text-electric"
                 >
                   <Crown className="size-8 fill-current" />
                 </motion.span>
@@ -52,7 +57,7 @@ export function WinnerPodium({ entries, highlightId }: { entries: LeaderboardEnt
             transition={{ delay: riseDelay[i], type: 'spring', stiffness: 120, damping: 18 }}
             style={{ originY: 1 }}
             className={cn(
-              'grid w-full place-items-start justify-center rounded-t-2xl bg-linear-to-b pt-3 text-3xl font-black text-navy-950/80 shadow-xl md:text-4xl',
+              'grid w-full place-items-start justify-center rounded-t-2xl pt-3 text-3xl font-black tabular-nums md:text-4xl',
               HEIGHTS[i],
               COLORS[i],
               !e && 'opacity-30',

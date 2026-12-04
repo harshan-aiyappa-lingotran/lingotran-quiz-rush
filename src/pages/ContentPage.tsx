@@ -73,7 +73,7 @@ export default function ContentPage() {
         subtitle="Ready-made packs to play instantly — or craft your own questions for any game mode."
         onOpenMenu={openMenu}
         actions={
-          <Button className="bg-brand-gradient text-white" onClick={() => setPackDialog({ open: true, pack: null })} disabled={!user}>
+          <Button onClick={() => setPackDialog({ open: true, pack: null })} disabled={!user}>
             <Plus className="size-4" /> New pack
           </Button>
         }
@@ -118,7 +118,7 @@ export default function ContentPage() {
                     title="No packs of your own yet"
                     description="Create a pack, or duplicate a ready-made one and make it yours."
                     action={
-                      <Button className="bg-brand-gradient text-white" onClick={() => setPackDialog({ open: true, pack: null })} disabled={!user}>
+                      <Button onClick={() => setPackDialog({ open: true, pack: null })} disabled={!user}>
                         <Plus className="size-4" /> Create a pack
                       </Button>
                     }
@@ -128,7 +128,7 @@ export default function ContentPage() {
               />
               <PackSection
                 title="Ready-made"
-                icon={<Sparkles className="size-4 text-violet" />}
+                icon={<Sparkles className="size-4 text-electric" />}
                 packs={builtIn}
                 selectedId={selected?.id ?? null}
                 onSelect={(id) => update({ pack: id })}

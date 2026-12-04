@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
-// Lingotran purple and its derived tints, plus the game accents (all readable on light and dark).
-const COLORS = ['#410099', '#6d28d9', '#a78bfa', '#ff5d8f', '#ffb020', '#2dd4a7', '#5b8cff']
+// Lingotran purple scale (700 → 200) plus white — no other hues.
+const COLORS = ['#410099', '#6124d4', '#7b4cf8', '#987eff', '#b8abff', '#d5d0ff', '#ffffff']
 
 /**
  * Lightweight confetti burst built with Framer Motion (no extra dependency).

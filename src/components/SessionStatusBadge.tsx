@@ -4,10 +4,10 @@ import { cn } from '@/lib/utils'
 
 const STYLES: Record<SessionInfo['status'], string> = {
   created: 'bg-overlay/10 text-muted-foreground',
-  waiting: 'bg-game-sky/15 text-game-sky',
+  waiting: 'bg-primary/12 text-electric dark:bg-primary/25',
   in_progress: 'bg-success/15 text-success',
   paused: 'bg-warning/15 text-warning',
-  completed: 'bg-violet/15 text-violet',
+  completed: 'bg-overlay/10 text-foreground',
 }
 
 export function SessionStatusBadge({

@@ -97,7 +97,7 @@ export default function JoinPage() {
               <motion.div
                 animate={{ rotate: [0, -10, 10, 0] }}
                 transition={{ repeat: Infinity, duration: 3, repeatDelay: 2 }}
-                className="bg-brand-gradient mx-auto grid size-20 place-items-center rounded-3xl text-white shadow-xl shadow-primary/30"
+                className="bg-primary mx-auto grid size-20 place-items-center rounded-3xl text-primary-foreground"
                 aria-hidden
               >
                 <Gamepad2 className="size-10" />
@@ -125,7 +125,7 @@ export default function JoinPage() {
                   {error}
                 </motion.p>
               )}
-              <Button type="submit" size="lg" disabled={busy || pin.length < 6} className="bg-brand-gradient h-14 text-lg text-white">
+              <Button type="submit" size="lg" disabled={busy || pin.length < 6} className="h-14 text-lg">
                 {busy ? <Loader2 className="size-5 animate-spin" /> : <ArrowRight className="size-5" />} Enter
               </Button>
             </motion.form>
@@ -213,7 +213,7 @@ export default function JoinPage() {
                   {error}
                 </p>
               )}
-              <Button type="submit" size="lg" disabled={busy || !nick.ok} className="bg-brand-gradient h-14 text-lg text-white">
+              <Button type="submit" size="lg" disabled={busy || !nick.ok} className="h-14 text-lg">
                 {busy ? <Loader2 className="size-5 animate-spin" /> : <Rocket className="size-5" />} Let's play!
               </Button>
             </motion.form>

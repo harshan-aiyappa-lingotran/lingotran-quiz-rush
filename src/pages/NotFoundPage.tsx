@@ -10,13 +10,13 @@ export default function NotFoundPage() {
         initial={{ scale: 0.5, rotate: -10, opacity: 0 }}
         animate={{ scale: 1, rotate: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 12 }}
-        className="text-gradient text-8xl font-black md:text-9xl"
+        className="text-electric text-8xl font-black md:text-9xl"
       >
         404
       </motion.p>
       <h1 className="text-2xl font-bold">This page took a wrong turn.</h1>
       <div className="flex gap-3">
-        <Button asChild className="bg-brand-gradient text-white">
+        <Button asChild>
           <Link to="/join">Join a game</Link>
         </Button>
         <Button asChild variant="secondary">

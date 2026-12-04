@@ -19,7 +19,6 @@ import { createSession } from '@/data/host'
 import type { GameMode, LeaderboardVisibility, SessionSettings } from '@/data/types'
 import { BUILT_IN_MODES, ENGINE_LABEL, modeVisual } from '@/game/modes'
 import { useOpenMenu } from '@/layouts/DashboardLayout'
-import { cn } from '@/lib/utils'
 
 type Draft = Pick<
   SessionSettings,
@@ -119,15 +118,15 @@ export default function GameModePage() {
       <motion.section
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
-        className={cn('relative overflow-hidden rounded-3xl bg-linear-to-br p-[1.5px]', v.gradient)}
+        className="bento-card relative overflow-hidden rounded-3xl"
       >
-        <div className="relative grid gap-6 rounded-[calc(1.5rem-1.5px)] bg-navy-900/95 p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:p-8">
+        <div className="relative grid gap-6 p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:p-8">
           <motion.span
-            className={cn('grid size-20 place-items-center rounded-3xl bg-linear-to-br shadow-xl', v.gradient)}
+            className="grid size-20 place-items-center rounded-3xl bg-primary text-primary-foreground"
             animate={{ rotate: [0, -6, 6, 0] }}
             transition={{ repeat: Infinity, duration: 6 }}
           >
-            <Icon className="size-10 text-white" />
+            <Icon className="size-10" />
           </motion.span>
           <div>
             <p className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">{ENGINE_LABEL[mode.engine]}</p>
@@ -142,7 +141,7 @@ export default function GameModePage() {
             </ol>
           </div>
           <motion.span
-            className="hidden size-28 shrink-0 place-items-center rounded-[2rem] bg-primary/12 text-primary shadow-2xl ring-1 ring-primary/25 md:grid"
+            className="hidden size-28 shrink-0 place-items-center rounded-[2rem] bg-primary/12 text-electric ring-1 ring-primary/25 md:grid dark:bg-primary/20"
             animate={{ rotate: [0, -6, 6, 0], y: [0, -6, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
             aria-hidden
@@ -291,7 +290,7 @@ export default function GameModePage() {
             size="lg"
             disabled={!packId || create.isPending}
             onClick={() => create.mutate()}
-            className="bg-brand-gradient h-13 text-base text-white shadow-lg shadow-violet/30"
+            className="h-13 text-base"
           >
             {create.isPending ? <Loader2 className="size-5 animate-spin" /> : <Rocket className="size-5" />}
             Create game & open lobby

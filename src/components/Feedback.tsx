@@ -56,7 +56,7 @@ export function EmptyState({
 export function ErrorPanel({ title = 'Something went wrong', message, onRetry }: { title?: string; message?: string; onRetry?: () => void }) {
   return (
     <div className="glass mx-auto flex max-w-md flex-col items-center gap-3 rounded-3xl p-8 text-center" role="alert">
-      <AlertTriangle className="size-10 text-game-amber" />
+      <AlertTriangle className="size-10 text-electric" />
       <h2 className="text-xl font-bold">{title}</h2>
       {message && <p className="text-sm text-muted-foreground">{message}</p>}
       <div className="flex gap-2">

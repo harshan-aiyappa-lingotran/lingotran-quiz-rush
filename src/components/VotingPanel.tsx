@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Crown } from 'lucide-react'
 import { percent } from '@/game/engine'
+import { ANSWER_SHAPES } from '@/game/modes'
 import { cn } from '@/lib/utils'
 
 interface Side {
@@ -8,6 +9,12 @@ interface Side {
   label: string
   emoji?: string
 }
+
+/** Two solid brand tiles: equal weight, told apart by letter + shape (not hue). */
+const SIDE_STYLE = {
+  a: 'bg-lingotran-600 dark:bg-lingotran-500',
+  b: 'bg-lingotran-800 dark:bg-lingotran-700',
+} as const
 
 /**
  * Two big A/B choices (Would You Rather / This or That). When `counts` is
@@ -43,7 +50,7 @@ export function VotingPanel({
         const pct = counts ? percent(counts[side.key], total) : null
         const isSelected = selected === side.key
         const isMajority = majority && majority !== 'tie' && majority === side.key
-        const bg = side.key === 'a' ? 'from-game-coral to-game-pink' : 'from-game-sky to-electric'
+        const Shape = ANSWER_SHAPES[i]!.icon
         return (
           <motion.button
             key={side.key}
@@ -61,27 +68,30 @@ export function VotingPanel({
             transition={{ type: 'spring', stiffness: 300, damping: 22 }}
             aria-pressed={isSelected}
             className={cn(
-              'relative isolate flex flex-col items-center justify-center gap-2 overflow-hidden rounded-3xl bg-linear-to-br p-6 text-center text-white shadow-xl disabled:cursor-default',
+              'relative isolate flex flex-col items-center justify-center gap-2 overflow-hidden rounded-3xl p-6 text-center text-white shadow-md disabled:cursor-default',
               size === 'lg' ? 'min-h-44 md:min-h-64' : 'min-h-32',
-              bg,
-              isSelected && 'ring-4 ring-foreground',
+              SIDE_STYLE[side.key],
+              isSelected && 'ring-4 ring-foreground ring-offset-2 ring-offset-background',
             )}
           >
             {pct !== null && (
               <motion.span
-                className="absolute inset-x-0 bottom-0 -z-10 bg-navy-950/25"
+                className="absolute inset-x-0 bottom-0 -z-10 bg-navy-950/30"
                 initial={{ height: 0 }}
                 animate={{ height: `${pct}%` }}
                 transition={{ type: 'spring', stiffness: 70, damping: 16 }}
                 aria-hidden
               />
             )}
-            <span className="absolute top-3 left-4 text-sm font-black opacity-80">{side.key.toUpperCase()}</span>
+            <span className="absolute top-3 left-4 flex items-center gap-1 text-sm font-black">
+              <Shape className="size-3.5 fill-current" strokeWidth={2.5} aria-hidden />
+              {side.key.toUpperCase()}
+            </span>
             {isMajority && (
               <motion.span
                 initial={{ scale: 0, rotate: -40 }}
                 animate={{ scale: 1, rotate: 0 }}
-                className="absolute top-3 right-4 flex items-center gap-1 rounded-full bg-white/25 px-2 py-0.5 text-xs font-bold"
+                className="absolute top-3 right-4 flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold"
               >
                 <Crown className="size-3.5" /> Majority
               </motion.span>
@@ -98,12 +108,12 @@ export function VotingPanel({
                 className="text-3xl font-black tabular-nums md:text-4xl"
               >
                 {pct}%
-                <span className="ml-2 text-sm font-semibold opacity-80">
+                <span className="ml-2 text-sm font-semibold">
                   {counts![side.key]} vote{counts![side.key] === 1 ? '' : 's'}
                 </span>
               </motion.span>
             )}
-            {isSelected && <span className="text-xs font-bold tracking-widest uppercase opacity-90">Your pick</span>}
+            {isSelected && <span className="text-xs font-bold tracking-widest uppercase">Your pick</span>}
           </motion.button>
         )
       })}

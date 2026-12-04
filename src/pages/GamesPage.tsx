@@ -5,6 +5,9 @@ import { listGameModes } from '@/data/catalog'
 import { BUILT_IN_MODES } from '@/game/modes'
 import { useOpenMenu } from '@/layouts/DashboardLayout'
 
+/** Bento spans for the crowd favourites (index → classes). */
+const FAVOURITE_SPANS = ['sm:col-span-2 lg:col-span-2 lg:row-span-2', 'lg:col-span-2', '', 'sm:col-span-2 lg:col-span-1']
+
 export default function GamesPage() {
   const openMenu = useOpenMenu()
   const { data: modes = BUILT_IN_MODES } = useQuery({
@@ -21,16 +24,24 @@ export default function GamesPage() {
       <DashboardHeader title="Game modes" subtitle="Pick a game to set up a new session." onOpenMenu={openMenu} />
       <section className="flex flex-col gap-4">
         <h2 className="text-sm font-bold tracking-[0.2em] text-muted-foreground uppercase">Crowd favourites</h2>
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {/* Bento: the top pick large, the rest around it */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((m, i) => (
-            <GameCard key={m.id} mode={m} index={i} to={`/games/${m.id}`} />
+            <GameCard
+              key={m.id}
+              mode={m}
+              index={i}
+              to={`/games/${m.id}`}
+              featured={i === 0}
+              className={FAVOURITE_SPANS[i] ?? ''}
+            />
           ))}
         </div>
       </section>
       {more.length > 0 && (
         <section className="flex flex-col gap-4">
           <h2 className="text-sm font-bold tracking-[0.2em] text-muted-foreground uppercase">More ways to play</h2>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {more.map((m, i) => (
               <GameCard key={m.id} mode={m} index={i} to={`/games/${m.id}`} />
             ))}

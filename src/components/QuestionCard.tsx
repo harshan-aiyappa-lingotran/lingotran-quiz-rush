@@ -31,7 +31,7 @@ export function QuestionCard({
       className={cn('glass relative overflow-hidden rounded-3xl p-6 text-center md:p-10', className)}
       style={{ transformPerspective: 900 }}
     >
-      <div className="bg-brand-gradient absolute inset-x-0 top-0 h-1" aria-hidden />
+      <div className="bg-primary absolute inset-x-0 top-0 h-1" aria-hidden />
       {(roundIndex || eyebrow) && (
         <p className="mb-3 text-xs font-bold tracking-[0.25em] text-muted-foreground uppercase">
           {eyebrow}
