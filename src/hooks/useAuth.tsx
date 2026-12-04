@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, startTransition, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
 import { isSupabaseConfigured, supabase } from '@/data/supabase'
 
@@ -13,19 +13,31 @@ const AuthContext = createContext<AuthContextValue>({ user: null, session: null,
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(isSupabaseConfigured)
+  // True once the first session check is on screen.
+  const settled = useRef(false)
+  useEffect(() => {
+    if (!loading) settled.current = true
+  }, [loading])
 
   useEffect(() => {
     if (!isSupabaseConfigured) return
     let mounted = true
+    const apply = (next: Session | null) => {
+      const update = () => {
+        setSession(next)
+        setLoading(false)
+      }
+      if (settled.current) return update()
+      // First check on page load: run it as a transition. If the page's code is still
+      // loading, React keeps "Checking your session…" up rather than swapping in the
+      // Suspense fallback, which it then holds for at least 300 ms
+      // (FALLBACK_THROTTLE_MS). That added ~0.3 s to every host page load.
+      startTransition(update)
+    }
     supabase.auth.getSession().then(({ data }) => {
-      if (!mounted) return
-      setSession(data.session)
-      setLoading(false)
+      if (mounted) apply(data.session)
     })
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => {
-      setSession(next)
-      setLoading(false)
-    })
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => apply(next))
     return () => {
       mounted = false
       data.subscription.unsubscribe()
