@@ -1,8 +1,8 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { AlertTriangle, Loader2, RefreshCw, Sparkles, type LucideIcon } from 'lucide-react'
-import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { isStaleBuildError, reloadOntoNewBuild } from '@/lib/staleBuild'
 import { cn } from '@/lib/utils'
 import { QuizRushMark } from './BrandLogo'
 
@@ -65,8 +65,9 @@ export function ErrorPanel({ title = 'Something went wrong', message, onRetry }:
             <RefreshCw className="size-4" /> Try again
           </Button>
         )}
+        {/* Plain link on purpose: ErrorBoundary renders this outside the router. */}
         <Button asChild variant="ghost">
-          <Link to="/">Home</Link>
+          <a href="/">Home</a>
         </Button>
       </div>
     </div>
@@ -82,6 +83,8 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
+    // A tab left open across a deploy asks for code files that no longer exist.
+    if (isStaleBuildError(error) && reloadOntoNewBuild()) return
     console.error('QuizRush UI error', error, info.componentStack)
   }
 

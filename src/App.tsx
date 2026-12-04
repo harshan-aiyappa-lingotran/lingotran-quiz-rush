@@ -1,23 +1,35 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, type ComponentType } from 'react'
 import { Route, Routes } from 'react-router'
 import { PageLoader } from '@/components/Feedback'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { isSupabaseConfigured } from '@/data/supabase'
+import { isStaleBuildError, reloadOntoNewBuild } from '@/lib/staleBuild'
 import LandingPage from '@/pages/LandingPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 
 // Route-level code splitting keeps the player's first load small on mobile.
-const LoginPage = lazy(() => import('@/pages/LoginPage'))
-const DashboardPage = lazy(() => import('@/pages/DashboardPage'))
-const GamesPage = lazy(() => import('@/pages/GamesPage'))
-const GameModePage = lazy(() => import('@/pages/GameModePage'))
-const ContentPage = lazy(() => import('@/pages/ContentPage'))
-const JoinPage = lazy(() => import('@/pages/JoinPage'))
-const LobbyPage = lazy(() => import('@/pages/LobbyPage'))
-const HostPage = lazy(() => import('@/pages/HostPage'))
-const PlayPage = lazy(() => import('@/pages/PlayPage'))
-const LeaderboardPage = lazy(() => import('@/pages/LeaderboardPage'))
-const ResultsPage = lazy(() => import('@/pages/ResultsPage'))
+// If a deploy replaced the build while this tab was open, reload onto it
+// (the loader stays on screen until the reload happens).
+function page<T extends ComponentType<object>>(load: () => Promise<{ default: T }>) {
+  return lazy(() =>
+    load().catch((err: unknown) => {
+      if (isStaleBuildError(err) && reloadOntoNewBuild()) return new Promise<never>(() => {})
+      throw err
+    }),
+  )
+}
+
+const LoginPage = page(() => import('@/pages/LoginPage'))
+const DashboardPage = page(() => import('@/pages/DashboardPage'))
+const GamesPage = page(() => import('@/pages/GamesPage'))
+const GameModePage = page(() => import('@/pages/GameModePage'))
+const ContentPage = page(() => import('@/pages/ContentPage'))
+const JoinPage = page(() => import('@/pages/JoinPage'))
+const LobbyPage = page(() => import('@/pages/LobbyPage'))
+const HostPage = page(() => import('@/pages/HostPage'))
+const PlayPage = page(() => import('@/pages/PlayPage'))
+const LeaderboardPage = page(() => import('@/pages/LeaderboardPage'))
+const ResultsPage = page(() => import('@/pages/ResultsPage'))
 
 export default function App() {
   return (

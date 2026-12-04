@@ -9,6 +9,14 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Missing build files must 404 instead of falling through to index.html, so a
+# tab left open across a deploy fails fast and reloads itself onto the new build.
+# (Existing files are served normally — Netlify rules don't shadow real files.)
+[[redirects]]
+  from = "/assets/*"
+  to = "/404.html"
+  status = 404
+
 # Single-page app: every route is served by index.html (React Router).
 [[redirects]]
   from = "/*"
