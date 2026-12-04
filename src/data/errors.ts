@@ -17,6 +17,7 @@ const MESSAGES: Record<string, string> = {
   round_not_found: 'That round no longer exists.',
   round_closed: 'Too late — this round is closed.',
   round_not_open: 'Hold on — answers open in a moment.',
+  not_accepting_answers: 'No answers needed for this round — join the conversation instead!',
   time_up: "Time's up!",
   already_answered: "You've already answered this one.",
   invalid_choice: 'That is not a valid choice.',
@@ -60,11 +61,12 @@ export function errorCode(message: string | undefined | null): string {
 }
 
 export function friendlyMessage(codeOrMessage: string): string {
+  // These codes carry a human-readable detail after the colon (e.g. "a pack can
+  // hold at most 200 questions") — show it rather than the generic text.
+  const detail = /^(?:invalid_content|limit_reached):([\s\S]+)$/.exec(codeOrMessage)?.[1]?.trim()
+  if (detail) return detail
   const code = errorCode(codeOrMessage)
   if (MESSAGES[code]) return MESSAGES[code]
-  if (codeOrMessage.startsWith('invalid_content:') || codeOrMessage.startsWith('limit_reached:')) {
-    return codeOrMessage.split(':').slice(1).join(':').trim()
-  }
   if (/fetch|network|Failed to fetch/i.test(codeOrMessage)) return 'Network problem — check your connection.'
   return 'Something went wrong. Please try again.'
 }

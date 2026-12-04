@@ -63,7 +63,7 @@ describe('database ↔ frontend contracts', () => {
     const codes = [...new Set([...raised, ...returned])]
     expect(codes.length).toBeGreaterThan(20)
     // Known gap reported to the team: remove once errors.ts maps it.
-    const KNOWN_GAPS = new Set(['not_accepting_answers'])
+    const KNOWN_GAPS = new Set<string>([])
     const missing = codes.filter((c) => friendlyMessage(c) === GENERIC && !KNOWN_GAPS.has(c))
     expect(missing).toEqual([])
   })

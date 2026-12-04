@@ -31,6 +31,13 @@ describe('friendlyMessage', () => {
     )
   })
 
+  it('passes through the detail of limit errors', () => {
+    expect(friendlyMessage('limit_reached: a pack can hold at most 200 questions')).toBe(
+      'a pack can hold at most 200 questions',
+    )
+    expect(friendlyMessage('limit_reached')).toBe('Limit reached.')
+  })
+
   it('recognises network failures', () => {
     expect(friendlyMessage('Failed to fetch')).toMatch(/network/i)
     expect(friendlyMessage('TypeError: NetworkError when attempting to fetch resource.')).toMatch(/network/i)
