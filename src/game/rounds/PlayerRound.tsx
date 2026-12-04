@@ -230,7 +230,7 @@ function GuessRound({ state, busy, onGuess }: { state: GameState; busy: boolean;
                   initial={{ opacity: 0, x: -30, scale: 0.9 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                  className="rounded-2xl bg-white/[0.06] p-3 text-base font-semibold"
+                  className="rounded-2xl bg-overlay/[0.06] p-3 text-base font-semibold"
                 >
                   <span className="mr-2 text-electric">#{i + 1}</span>
                   {cl}
@@ -258,7 +258,7 @@ function GuessRound({ state, busy, onGuess }: { state: GameState; busy: boolean;
           <Check className="size-6" /> “{round.mine.answer?.guess}” is right!
         </motion.div>
       ) : done ? (
-        <div className="flex items-center justify-center gap-2 rounded-2xl bg-white/5 p-4 font-semibold text-muted-foreground">
+        <div className="flex items-center justify-center gap-2 rounded-2xl bg-overlay/5 p-4 font-semibold text-muted-foreground">
           <X className="size-5" /> Out of guesses — the answer is revealed soon
         </div>
       ) : (

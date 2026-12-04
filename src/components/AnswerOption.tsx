@@ -46,7 +46,7 @@ export function AnswerOption({
         'relative flex w-full items-center gap-3 overflow-hidden rounded-2xl text-left font-bold text-navy-950 shadow-lg transition-shadow disabled:cursor-default',
         compact ? 'min-h-14 px-4 py-3 text-base' : 'min-h-20 px-5 py-4 text-lg md:text-xl',
         color.bg,
-        state === 'selected' && 'ring-4 ring-white',
+        state === 'selected' && 'ring-4 ring-foreground',
         state === 'correct' && 'ring-4 ring-success',
       )}
     >

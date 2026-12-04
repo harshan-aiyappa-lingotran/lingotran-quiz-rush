@@ -86,7 +86,7 @@ export function HostRound({ state }: { state: GameState }) {
                   initial={{ opacity: 0, x: -40, rotateY: -30 }}
                   animate={{ opacity: 1, x: 0, rotateY: 0 }}
                   transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-                  className="rounded-2xl bg-white/[0.06] p-4 text-xl font-semibold md:text-2xl"
+                  className="rounded-2xl bg-overlay/[0.06] p-4 text-xl font-semibold md:text-2xl"
                 >
                   <span className="mr-3 text-electric">#{i + 1}</span>
                   {cl}

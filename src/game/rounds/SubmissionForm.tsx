@@ -48,7 +48,7 @@ export function SubmissionForm({ state, creds }: { state: GameState; creds: Play
         <h2 className="text-xl font-black">Statements submitted!</h2>
         <ol className="flex flex-col gap-2 text-left">
           {existing.statements.map((s, i) => (
-            <li key={i} className={cn('rounded-2xl p-3 font-semibold', i === existing.lie_index ? 'bg-game-coral/20' : 'bg-white/5')}>
+            <li key={i} className={cn('rounded-2xl p-3 font-semibold', i === existing.lie_index ? 'bg-game-coral/20' : 'bg-overlay/5')}>
               {s} {i === existing.lie_index && <span className="ml-1 text-xs font-black text-game-coral">(your lie — only you see this)</span>}
             </li>
           ))}
@@ -86,7 +86,7 @@ export function SubmissionForm({ state, creds }: { state: GameState; creds: Play
             aria-label={`Mark statement ${i + 1} as the lie`}
             className={cn(
               'grid size-14 shrink-0 place-items-center rounded-2xl text-2xl transition-colors',
-              lie === i ? 'bg-game-coral text-navy-950' : 'bg-white/5 hover:bg-white/10',
+              lie === i ? 'bg-game-coral text-navy-950' : 'bg-overlay/5 hover:bg-overlay/10',
             )}
           >
             {lie === i ? <VenetianMask className="size-6" aria-hidden /> : <Check className="size-6 text-success" aria-hidden />}

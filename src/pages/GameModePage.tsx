@@ -135,14 +135,14 @@ export default function GameModePage() {
             <ol className="mt-4 flex flex-col gap-1.5 text-sm">
               {v.howToPlay.map((step, i) => (
                 <li key={step} className="flex gap-2">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-bold">{i + 1}</span>
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-overlay/10 text-xs font-bold">{i + 1}</span>
                   {step}
                 </li>
               ))}
             </ol>
           </div>
           <motion.span
-            className="hidden size-28 shrink-0 place-items-center rounded-[2rem] bg-white/15 text-white shadow-2xl ring-1 ring-white/25 md:grid"
+            className="hidden size-28 shrink-0 place-items-center rounded-[2rem] bg-primary/12 text-primary shadow-2xl ring-1 ring-primary/25 md:grid"
             animate={{ rotate: [0, -6, 6, 0], y: [0, -6, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
             aria-hidden

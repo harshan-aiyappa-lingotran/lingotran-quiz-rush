@@ -86,7 +86,7 @@ export default function ContentPage() {
           aria-pressed={!modeFilter}
           className={cn(
             'flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors',
-            !modeFilter ? 'bg-white text-navy-950' : 'bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground',
+            !modeFilter ? 'bg-foreground text-background' : 'bg-overlay/5 text-muted-foreground hover:bg-overlay/10 hover:text-foreground',
           )}
         >
           <Layers className="size-4" /> All
@@ -207,7 +207,7 @@ function PackSection({
       <h2 className="flex items-center gap-2 text-sm font-bold tracking-[0.2em] text-muted-foreground uppercase">
         {icon}
         {title}
-        <span className="rounded-full bg-white/10 px-2 text-xs tracking-normal tabular-nums">{packs.length}</span>
+        <span className="rounded-full bg-overlay/10 px-2 text-xs tracking-normal tabular-nums">{packs.length}</span>
       </h2>
       {packs.length === 0 ? (
         empty

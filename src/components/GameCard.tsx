@@ -28,7 +28,7 @@ export function GameCard({ mode, to, index = 0, className }: { mode: GameMode; t
             <Icon className="size-7 text-white" />
           </motion.span>
           <Icon
-            className="size-10 text-white/15 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 group-hover:text-white/30"
+            className="size-10 text-overlay/15 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 group-hover:text-overlay/30"
             aria-hidden
           />
         </div>
@@ -38,7 +38,7 @@ export function GameCard({ mode, to, index = 0, className }: { mode: GameMode; t
           <p className="mt-3 text-sm text-muted-foreground">{mode.description}</p>
         </div>
         <div className="flex items-center justify-between text-xs">
-          <span className="rounded-full bg-white/10 px-2.5 py-1 font-semibold">{ENGINE_LABEL[mode.engine]}</span>
+          <span className="rounded-full bg-overlay/10 px-2.5 py-1 font-semibold">{ENGINE_LABEL[mode.engine]}</span>
           {to && (
             <span className="flex items-center gap-1 font-bold text-electric transition-transform group-hover:translate-x-1">
               Play <ArrowRight className="size-4" />

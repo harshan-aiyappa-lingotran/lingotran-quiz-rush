@@ -3,7 +3,7 @@ import { sessionStatusLabel } from '@/game/engine'
 import { cn } from '@/lib/utils'
 
 const STYLES: Record<SessionInfo['status'], string> = {
-  created: 'bg-white/10 text-muted-foreground',
+  created: 'bg-overlay/10 text-muted-foreground',
   waiting: 'bg-game-sky/15 text-game-sky',
   in_progress: 'bg-success/15 text-success',
   paused: 'bg-warning/15 text-warning',
@@ -23,8 +23,8 @@ export function SessionStatusBadge({
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap',
         STYLES[session.status],
-        session.status === 'completed' && session.end_reason === 'cancelled' && 'bg-white/10 text-muted-foreground',
-        session.status === 'completed' && session.end_reason === 'expired' && 'bg-white/10 text-muted-foreground',
+        session.status === 'completed' && session.end_reason === 'cancelled' && 'bg-overlay/10 text-muted-foreground',
+        session.status === 'completed' && session.end_reason === 'expired' && 'bg-overlay/10 text-muted-foreground',
         className,
       )}
     >

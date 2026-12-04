@@ -6,11 +6,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * QuizRush design tokens
- * ----------------------
- * Dark-only product. Deep navy / charcoal foundation, electric blue + violet
- * accents, and a set of vibrant "game" colours used for answer tiles, mode
- * cards and avatars. Every colour in the UI should come from a token below.
+ * Lingotran QuizRush design tokens
+ * --------------------------------
+ * Built on the Lingotran brand purple #410099 (oklch 0.352 0.200 289.1),
+ * extracted from the official logo artwork. Light and dark themes share the
+ * same token names; the `dark` class on <html> switches them (see
+ * src/hooks/useTheme.tsx and the inline script in index.html).
+ * Every colour in the UI should come from a token below.
  */
 @theme inline {
   --font-heading: var(--font-sans);
@@ -48,25 +50,42 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Brand */
-  --color-navy-950: oklch(0.13 0.03 268);
-  --color-navy-900: oklch(0.17 0.04 268);
-  --color-navy-800: oklch(0.22 0.05 268);
-  --color-navy-700: oklch(0.29 0.06 268);
-  --color-electric: oklch(0.68 0.19 252);
-  --color-violet: oklch(0.62 0.24 295);
-  --color-lingotran: oklch(0.38 0.22 292);
+  /* Lingotran brand scale (hue 289). 700 is the exact logo colour. */
+  --color-lingotran: #410099;
+  --color-lingotran-50: oklch(0.97 0.018 289);
+  --color-lingotran-100: oklch(0.94 0.04 289);
+  --color-lingotran-200: oklch(0.88 0.08 289);
+  --color-lingotran-300: oklch(0.79 0.135 289);
+  --color-lingotran-400: oklch(0.68 0.19 289);
+  --color-lingotran-500: oklch(0.57 0.24 289);
+  --color-lingotran-600: oklch(0.47 0.24 289);
+  --color-lingotran-700: #410099;
+  --color-lingotran-800: oklch(0.29 0.16 289);
+  --color-lingotran-900: oklch(0.23 0.11 289);
+  --color-lingotran-950: oklch(0.17 0.07 289);
 
-  /* Game palette (answer tiles, modes, avatars) */
-  --color-game-coral: oklch(0.69 0.2 15);
-  --color-game-sky: oklch(0.7 0.16 235);
-  --color-game-amber: oklch(0.8 0.16 75);
-  --color-game-mint: oklch(0.76 0.16 165);
-  --color-game-pink: oklch(0.7 0.22 340);
-  --color-game-lime: oklch(0.85 0.19 125);
+  /* Theme-aware accents: `electric` = accent text/icons, `violet` = secondary accent */
+  --color-electric: var(--electric);
+  --color-violet: var(--violet);
+  /* Neutral tint for subtle surfaces/borders: white on dark, brand ink on light (bg-overlay/5) */
+  --color-overlay: var(--overlay);
 
-  --color-success: oklch(0.76 0.17 155);
-  --color-warning: oklch(0.82 0.16 80);
+  /* navy-950 is a fixed dark ink for text on bright game colours; 900–700 are theme-aware surfaces */
+  --color-navy-950: oklch(0.17 0.06 289);
+  --color-navy-900: var(--surface-1);
+  --color-navy-800: var(--surface-2);
+  --color-navy-700: var(--surface-3);
+
+  /* Game palette (answer tiles, modes, avatars) — deeper in light mode for contrast */
+  --color-game-coral: var(--game-coral);
+  --color-game-sky: var(--game-sky);
+  --color-game-amber: var(--game-amber);
+  --color-game-mint: var(--game-mint);
+  --color-game-pink: var(--game-pink);
+  --color-game-lime: var(--game-lime);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -81,41 +100,129 @@
   --animate-shimmer: shimmer 2.4s linear infinite;
 }
 
+/* ---------------------------------------------------------------- Light */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --radius: 0.875rem;
 
-  --background: oklch(0.15 0.035 268);
-  --foreground: oklch(0.97 0.01 268);
-  --card: oklch(0.2 0.045 268);
-  --card-foreground: oklch(0.97 0.01 268);
-  --popover: oklch(0.21 0.045 268);
-  --popover-foreground: oklch(0.97 0.01 268);
-  --primary: oklch(0.68 0.19 252);
-  --primary-foreground: oklch(0.15 0.035 268);
-  --secondary: oklch(0.26 0.05 270);
-  --secondary-foreground: oklch(0.97 0.01 268);
-  --muted: oklch(0.24 0.04 268);
-  --muted-foreground: oklch(0.72 0.03 268);
-  --accent: oklch(0.3 0.08 290);
-  --accent-foreground: oklch(0.97 0.01 268);
+  --background: oklch(0.985 0.007 289);
+  --foreground: oklch(0.21 0.06 289);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.06 289);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.06 289);
+  --primary: oklch(0.47 0.24 289);
+  --primary-foreground: oklch(0.99 0.004 289);
+  --secondary: oklch(0.94 0.04 289);
+  --secondary-foreground: oklch(0.3 0.15 289);
+  --muted: oklch(0.955 0.016 289);
+  --muted-foreground: oklch(0.47 0.045 289);
+  --accent: oklch(0.935 0.04 289);
+  --accent-foreground: oklch(0.3 0.17 289);
+  --destructive: oklch(0.56 0.22 25);
+  --border: oklch(0.9 0.025 289);
+  --input: oklch(0.87 0.03 289);
+  --ring: oklch(0.57 0.24 289);
+  --chart-1: oklch(0.47 0.24 289);
+  --chart-2: oklch(0.6 0.22 320);
+  --chart-3: oklch(0.65 0.2 18);
+  --chart-4: oklch(0.74 0.16 70);
+  --chart-5: oklch(0.67 0.14 165);
+  --sidebar: oklch(0.975 0.012 289);
+  --sidebar-foreground: oklch(0.21 0.06 289);
+  --sidebar-primary: oklch(0.47 0.24 289);
+  --sidebar-primary-foreground: oklch(0.99 0.004 289);
+  --sidebar-accent: oklch(0.935 0.04 289);
+  --sidebar-accent-foreground: oklch(0.3 0.17 289);
+  --sidebar-border: oklch(0.9 0.025 289);
+  --sidebar-ring: oklch(0.57 0.24 289);
+
+  --electric: oklch(0.47 0.24 289);
+  --violet: oklch(0.52 0.25 305);
+  --overlay: oklch(0.3 0.12 289);
+  --surface-1: oklch(1 0 0);
+  --surface-2: oklch(0.97 0.012 289);
+  --surface-3: oklch(0.93 0.03 289);
+
+  --glass-bg: oklch(1 0 0 / 78%);
+  --glass-border: oklch(0.352 0.2 289 / 12%);
+  --glass-shadow: 0 1px 2px oklch(0.352 0.2 289 / 6%), 0 10px 30px -14px oklch(0.352 0.2 289 / 22%);
+  --gradient-brand: linear-gradient(120deg, oklch(0.47 0.24 289), oklch(0.55 0.25 302) 60%, oklch(0.6 0.23 322));
+  --gradient-text: linear-gradient(100deg, oklch(0.42 0.23 289), oklch(0.5 0.25 302) 55%, oklch(0.56 0.24 340));
+  --glow-1: oklch(0.78 0.13 289 / 0.32);
+  --glow-2: oklch(0.85 0.1 330 / 0.28);
+  --grid-line: oklch(0.352 0.2 289 / 6%);
+
+  --game-coral: oklch(0.65 0.2 18);
+  --game-sky: oklch(0.63 0.15 240);
+  --game-amber: oklch(0.75 0.16 70);
+  --game-mint: oklch(0.68 0.14 165);
+  --game-pink: oklch(0.62 0.23 345);
+  --game-lime: oklch(0.74 0.18 130);
+  --success: oklch(0.62 0.16 155);
+  --warning: oklch(0.72 0.16 70);
+}
+
+/* ----------------------------------------------------------------- Dark */
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.155 0.045 287);
+  --foreground: oklch(0.97 0.012 289);
+  --card: oklch(0.2 0.055 287);
+  --card-foreground: oklch(0.97 0.012 289);
+  --popover: oklch(0.215 0.058 287);
+  --popover-foreground: oklch(0.97 0.012 289);
+  --primary: oklch(0.56 0.24 289);
+  --primary-foreground: oklch(0.99 0.004 289);
+  --secondary: oklch(0.26 0.06 287);
+  --secondary-foreground: oklch(0.97 0.012 289);
+  --muted: oklch(0.245 0.05 287);
+  --muted-foreground: oklch(0.74 0.035 289);
+  --accent: oklch(0.3 0.09 289);
+  --accent-foreground: oklch(0.97 0.012 289);
   --destructive: oklch(0.68 0.2 22);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 13%);
-  --ring: oklch(0.68 0.19 252);
-  --chart-1: oklch(0.68 0.19 252);
-  --chart-2: oklch(0.62 0.24 295);
+  --ring: oklch(0.68 0.19 289);
+  --chart-1: oklch(0.68 0.19 289);
+  --chart-2: oklch(0.7 0.2 320);
   --chart-3: oklch(0.69 0.2 15);
   --chart-4: oklch(0.8 0.16 75);
   --chart-5: oklch(0.76 0.16 165);
-  --sidebar: oklch(0.13 0.03 268);
-  --sidebar-foreground: oklch(0.92 0.015 268);
-  --sidebar-primary: oklch(0.68 0.19 252);
-  --sidebar-primary-foreground: oklch(0.15 0.035 268);
-  --sidebar-accent: oklch(0.22 0.05 268);
-  --sidebar-accent-foreground: oklch(0.97 0.01 268);
+  --sidebar: oklch(0.135 0.04 287);
+  --sidebar-foreground: oklch(0.93 0.015 289);
+  --sidebar-primary: oklch(0.56 0.24 289);
+  --sidebar-primary-foreground: oklch(0.99 0.004 289);
+  --sidebar-accent: oklch(0.22 0.06 287);
+  --sidebar-accent-foreground: oklch(0.97 0.012 289);
   --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.68 0.19 252);
+  --sidebar-ring: oklch(0.68 0.19 289);
+
+  --electric: oklch(0.79 0.135 289);
+  --violet: oklch(0.7 0.21 302);
+  --overlay: oklch(1 0 0);
+  --surface-1: oklch(0.185 0.05 287);
+  --surface-2: oklch(0.22 0.055 287);
+  --surface-3: oklch(0.29 0.07 287);
+
+  --glass-bg: oklch(1 0 0 / 4%);
+  --glass-border: oklch(1 0 0 / 10%);
+  --glass-shadow: 0 0 #0000;
+  --gradient-brand: linear-gradient(120deg, oklch(0.47 0.24 289), oklch(0.56 0.25 302) 60%, oklch(0.6 0.24 322));
+  --gradient-text: linear-gradient(100deg, oklch(0.82 0.11 289), oklch(0.72 0.2 302) 55%, oklch(0.75 0.19 345));
+  --glow-1: oklch(0.5 0.24 289 / 0.26);
+  --glow-2: oklch(0.58 0.22 322 / 0.14);
+  --grid-line: oklch(1 0 0 / 4%);
+
+  --game-coral: oklch(0.69 0.2 15);
+  --game-sky: oklch(0.7 0.16 235);
+  --game-amber: oklch(0.8 0.16 75);
+  --game-mint: oklch(0.76 0.16 165);
+  --game-pink: oklch(0.7 0.22 340);
+  --game-lime: oklch(0.85 0.19 125);
+  --success: oklch(0.76 0.17 155);
+  --warning: oklch(0.82 0.16 80);
 }
 
 @layer base {
@@ -128,8 +235,8 @@
   body {
     @apply bg-background text-foreground min-h-dvh;
     background-image:
-      radial-gradient(60rem 40rem at 10% -10%, oklch(0.62 0.24 295 / 0.16), transparent 60%),
-      radial-gradient(50rem 35rem at 100% 0%, oklch(0.68 0.19 252 / 0.14), transparent 60%);
+      radial-gradient(60rem 40rem at 10% -10%, var(--glow-1), transparent 60%),
+      radial-gradient(50rem 35rem at 100% 0%, var(--glow-2), transparent 60%);
     background-attachment: fixed;
   }
   button:not(:disabled),
@@ -145,25 +252,37 @@
 @layer components {
   /* Gradient brand text */
   .text-gradient {
-    background: linear-gradient(100deg, var(--color-electric), var(--color-violet) 55%, var(--color-game-pink));
+    background: var(--gradient-text);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+  /* Brand gradient surface — always paired with white text */
   .bg-brand-gradient {
-    background-image: linear-gradient(120deg, var(--color-electric), var(--color-violet));
+    background-image: var(--gradient-brand);
   }
   /* Frosted panel used for game surfaces */
   .glass {
-    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+    border: 1px solid var(--glass-border);
+    background-color: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
   }
   .grid-pattern {
     background-image:
-      linear-gradient(oklch(1 0 0 / 4%) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(1 0 0 / 4%) 1px, transparent 1px);
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   }
+}
+
+/* Circular theme-switch reveal (driven by useTheme via the View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @keyframes float {
@@ -171,8 +290,8 @@
   50% { transform: translateY(-12px) rotate(2deg); }
 }
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 oklch(0.68 0.19 252 / 0.5); }
-  100% { box-shadow: 0 0 0 18px oklch(0.68 0.19 252 / 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ring) 50%, transparent); }
+  100% { box-shadow: 0 0 0 18px color-mix(in oklab, var(--ring) 0%, transparent); }
 }
 @keyframes shimmer {
   from { background-position: 200% 0; }

@@ -45,7 +45,7 @@ export function LiveLeaderboard({
                   exit={{ opacity: 0 }}
                   transition={{ type: 'spring', stiffness: 350, damping: 30, delay: i * 0.03 }}
                   className={cn(
-                    'flex items-center gap-3 rounded-2xl bg-white/[0.04] px-3',
+                    'flex items-center gap-3 rounded-2xl bg-overlay/[0.04] px-3',
                     size === 'lg' ? 'py-3' : 'py-2',
                     e.player_id === highlightId && 'bg-electric/20 ring-1 ring-electric',
                   )}
@@ -98,7 +98,7 @@ export function TeamLeaderboard({ teams, className }: { teams: TeamStanding[]; c
                 </span>
                 <span className="font-black tabular-nums">{t.score.toLocaleString()}</span>
               </div>
-              <div className="h-3 overflow-hidden rounded-full bg-white/10">
+              <div className="h-3 overflow-hidden rounded-full bg-overlay/10">
                 <motion.div
                   className="h-full rounded-full"
                   style={{ backgroundColor: def?.color }}

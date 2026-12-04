@@ -180,7 +180,7 @@ function PackDialogBody({ onOpenChange, modes, ownerId, pack, defaultModeId, onS
                   aria-label={`Cover ${em}`}
                   onClick={() => set('cover_emoji', em)}
                   className={cn(
-                    'grid size-10 place-items-center rounded-xl bg-white/5 text-xl transition hover:scale-110 hover:bg-white/10',
+                    'grid size-10 place-items-center rounded-xl bg-overlay/5 text-xl transition hover:scale-110 hover:bg-overlay/10',
                     form.cover_emoji === em && 'bg-electric/20 ring-2 ring-electric',
                   )}
                 >

@@ -127,7 +127,7 @@ function LieReveal({ round, results }: { round: RoundState; results: LieResults 
               className={cn(
                 'flex items-center gap-3 rounded-2xl p-4 text-left text-lg font-semibold',
                 isLie ? 'bg-game-coral text-navy-950' : 'bg-success/15 text-foreground',
-                round.mine?.choice === String(i) && 'ring-4 ring-white',
+                round.mine?.choice === String(i) && 'ring-4 ring-foreground',
               )}
             >
               {isLie ? <VenetianMask className="size-6 shrink-0" /> : <ShieldCheck className="size-6 shrink-0 text-success" />}

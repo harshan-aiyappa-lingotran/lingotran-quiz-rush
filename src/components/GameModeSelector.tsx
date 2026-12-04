@@ -30,7 +30,7 @@ export function GameModeSelector({
             onClick={() => onChange(m.id)}
             className={cn(
               'relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors',
-              active ? 'text-white' : 'bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground',
+              active ? 'text-white' : 'bg-overlay/5 text-muted-foreground hover:bg-overlay/10 hover:text-foreground',
             )}
           >
             {active && (

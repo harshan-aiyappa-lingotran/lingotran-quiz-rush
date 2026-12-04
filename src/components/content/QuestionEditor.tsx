@@ -315,7 +315,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                                 onClick={() => set('lieIndex', i)}
                                 className={cn(
                                   'shrink-0 rounded-xl px-3 py-2 text-xs font-black transition',
-                                  form.lieIndex === i ? 'bg-game-coral text-navy-950' : 'bg-white/5 text-muted-foreground hover:bg-white/10',
+                                  form.lieIndex === i ? 'bg-game-coral text-navy-950' : 'bg-overlay/5 text-muted-foreground hover:bg-overlay/10',
                                 )}
                               >
                                 {form.lieIndex === i ? (
@@ -368,7 +368,7 @@ function QuestionEditorBody({ onOpenChange, engine, packId, question, position }
                               className="flex flex-col gap-1"
                             >
                               <div className="flex items-center gap-2">
-                                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/5 text-sm font-black">{i + 1}</span>
+                                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-overlay/5 text-sm font-black">{i + 1}</span>
                                 <Input
                                   value={c}
                                   maxLength={LIMITS.clue[1]}

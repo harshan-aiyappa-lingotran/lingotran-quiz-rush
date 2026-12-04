@@ -200,7 +200,7 @@ export default function JoinPage() {
                       onClick={() => setAvatar(a.id)}
                       whileHover={{ scale: 1.12 }}
                       whileTap={{ scale: 0.9 }}
-                      className={cn('grid place-items-center rounded-2xl p-1 transition-colors', avatar === a.id ? 'bg-electric/25 ring-2 ring-electric' : 'hover:bg-white/5')}
+                      className={cn('grid place-items-center rounded-2xl p-1 transition-colors', avatar === a.id ? 'bg-electric/25 ring-2 ring-electric' : 'hover:bg-overlay/5')}
                     >
                       <PlayerAvatar avatar={a.id} size="sm" />
                     </motion.button>

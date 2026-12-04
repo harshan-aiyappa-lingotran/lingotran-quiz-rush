@@ -166,7 +166,7 @@ function HostGame({ sessionId }: { sessionId: string }) {
               <Button variant="ghost" size="sm" onClick={() => setPeek((p) => !p)}>
                 {peek ? <EyeOff className="size-4" /> : <Eye className="size-4" />} {peek ? 'Hide answer' : 'Peek answer (only you)'}
               </Button>
-              {peek && <span className="rounded-full bg-white/10 px-3 py-1 font-semibold">{answer}</span>}
+              {peek && <span className="rounded-full bg-overlay/10 px-3 py-1 font-semibold">{answer}</span>}
             </div>
           )}
         </main>
@@ -188,14 +188,14 @@ function HostGame({ sessionId }: { sessionId: string }) {
             </h3>
             <ul className="flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1">
               {state.players.map((p) => (
-                <li key={p.id} className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-white/5">
+                <li key={p.id} className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-overlay/5">
                   <PlayerAvatar avatar={p.avatar} size="xs" online={online.has(p.id)} />
                   <span className="min-w-0 flex-1 truncate text-sm font-semibold">{p.nickname}</span>
                   <span className="text-xs font-black tabular-nums">{p.score ?? 0}</span>
                   <button
                     type="button"
                     onClick={() => setBonusFor(p)}
-                    className="rounded-lg p-1 text-muted-foreground hover:bg-white/10 hover:text-game-amber"
+                    className="rounded-lg p-1 text-muted-foreground hover:bg-overlay/10 hover:text-game-amber"
                     aria-label={`Award bonus to ${p.nickname}`}
                   >
                     <Gift className="size-4" />

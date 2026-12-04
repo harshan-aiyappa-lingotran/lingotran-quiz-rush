@@ -106,7 +106,7 @@ function HostLobby({ sessionId }: { sessionId: string }) {
               s.settings.teams ? `${s.settings.teams} teams` : 'Solo play',
               { always: 'Live scores', after_reveal: 'Scores after reveals', end: 'Scores at the end' }[s.settings.leaderboard],
             ].map((chip) => (
-              <span key={chip} className="rounded-full bg-white/10 px-3 py-1 font-semibold">
+              <span key={chip} className="rounded-full bg-overlay/10 px-3 py-1 font-semibold">
                 {chip}
               </span>
             ))}

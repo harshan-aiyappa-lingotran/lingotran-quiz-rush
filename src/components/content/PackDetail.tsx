@@ -167,7 +167,7 @@ export function PackDetail({
             <motion.span
               initial={{ scale: 0.6, rotate: -12 }}
               animate={{ scale: 1, rotate: 0 }}
-              className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white/10 text-4xl"
+              className="grid size-16 shrink-0 place-items-center rounded-2xl bg-overlay/10 text-4xl"
               aria-hidden
             >
               {pack.cover_emoji}
@@ -345,7 +345,7 @@ function QuestionRow({
       <span
         className={cn(
           'grid size-9 shrink-0 place-items-center rounded-xl text-sm font-black',
-          discussion ? 'bg-electric/20 text-electric' : 'bg-white/10',
+          discussion ? 'bg-electric/20 text-electric' : 'bg-overlay/10',
         )}
         aria-label={`Item ${index + 1}`}
       >

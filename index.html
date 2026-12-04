@@ -1,16 +1,34 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#120c2a" />
+    <!--
+      Apply the saved light/dark theme before first paint (no flash).
+      Keep the storage key and colours in sync with src/hooks/useTheme.tsx.
+    -->
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('quizrush:theme') || 'system';
+          var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#120c2a' : '#faf8ff');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/brand/lingotran-icon.png" />
     <link rel="apple-touch-icon" href="/brand/lingotran-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0d1124" />
-    <meta name="description" content="QuizRush by Lingotran — real-time multiplayer icebreaker games. Break the Ice. Spark Connections. Have Fun." />
-    <meta property="og:title" content="QuizRush — Break the Ice. Spark Connections. Have Fun." />
-    <meta property="og:description" content="Real-time multiplayer icebreaker games for teams, classrooms and events. Powered by Lingotran." />
+    <meta name="application-name" content="Lingotran QuizRush" />
+    <meta name="description" content="Lingotran QuizRush — real-time multiplayer icebreaker games from Lingotran. Break the Ice. Spark Connections. Have Fun." />
+    <meta property="og:site_name" content="Lingotran" />
+    <meta property="og:title" content="Lingotran QuizRush — Break the Ice. Spark Connections. Have Fun." />
+    <meta property="og:description" content="Real-time multiplayer icebreaker games for teams, classrooms and events — a Lingotran product." />
     <meta property="og:image" content="/brand/lingotran-icon.png" />
-    <title>QuizRush · Powered by Lingotran</title>
+    <title>Lingotran QuizRush · Break the Ice. Spark Connections. Have Fun.</title>
   </head>
   <body>
     <div id="root"></div>

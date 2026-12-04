@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Menu } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { getProfile } from '@/data/auth'
 import { useAuth } from '@/hooks/useAuth'
 
@@ -38,7 +39,8 @@ export function DashboardHeader({
       </motion.div>
       <div className="flex items-center gap-3">
         {actions}
-        <div className="hidden items-center gap-2 rounded-full bg-white/5 py-1 pr-3 pl-1 sm:flex" title={user?.email ?? undefined}>
+        <ThemeToggle />
+        <div className="hidden items-center gap-2 rounded-full bg-overlay/5 py-1 pr-3 pl-1 sm:flex" title={user?.email ?? undefined}>
           <span className="bg-brand-gradient grid size-8 place-items-center rounded-full text-sm font-black text-white uppercase">
             {name.slice(0, 1)}
           </span>

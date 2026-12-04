@@ -45,7 +45,7 @@ export function PlayerGrid({
               <span
                 className={cn(
                   'grid size-6 place-items-center rounded-full text-xs',
-                  p.submitted ? 'bg-success text-navy-950' : 'bg-white/10 text-muted-foreground',
+                  p.submitted ? 'bg-success text-navy-950' : 'bg-overlay/10 text-muted-foreground',
                 )}
                 aria-label={p.submitted ? 'Submitted' : 'Not submitted yet'}
               >

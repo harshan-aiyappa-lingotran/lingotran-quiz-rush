@@ -64,7 +64,7 @@ export function VotingPanel({
               'relative isolate flex flex-col items-center justify-center gap-2 overflow-hidden rounded-3xl bg-linear-to-br p-6 text-center text-white shadow-xl disabled:cursor-default',
               size === 'lg' ? 'min-h-44 md:min-h-64' : 'min-h-32',
               bg,
-              isSelected && 'ring-4 ring-white',
+              isSelected && 'ring-4 ring-foreground',
             )}
           >
             {pct !== null && (

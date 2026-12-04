@@ -27,7 +27,7 @@ export function PlayerAvatar({
   const Icon = a.icon
   return (
     <motion.span
-      className={cn('relative inline-grid shrink-0 place-items-center rounded-full shadow-md ring-2 ring-white/15', SIZES[size].tile, className)}
+      className={cn('relative inline-grid shrink-0 place-items-center rounded-full shadow-md ring-2 ring-overlay/15', SIZES[size].tile, className)}
       style={{ backgroundImage: `linear-gradient(135deg, ${a.from}, ${a.to})` }}
       initial={animate ? { scale: 0, rotate: -30 } : false}
       animate={animate ? { scale: 1, rotate: 0 } : undefined}

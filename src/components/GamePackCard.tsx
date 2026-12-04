@@ -30,12 +30,12 @@ export function GamePackCard({
       transition={{ type: 'spring', stiffness: 300, damping: 24, delay: index * 0.04 }}
       className={cn(
         'glass relative flex h-full w-full flex-col gap-3 rounded-2xl p-4 text-left transition-colors',
-        onSelect && 'cursor-pointer hover:bg-white/[0.07]',
+        onSelect && 'cursor-pointer hover:bg-overlay/[0.07]',
         selected && 'bg-electric/10 ring-2 ring-electric',
       )}
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-2xl" aria-hidden>
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-overlay/10 text-2xl" aria-hidden>
           {pack.cover_emoji}
         </span>
         <div className="min-w-0 flex-1">

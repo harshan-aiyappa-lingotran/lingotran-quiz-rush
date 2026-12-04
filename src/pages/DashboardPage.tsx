@@ -157,7 +157,7 @@ function SessionRow({ s }: { s: HostSessionSummary }) {
     <motion.div layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
       <Link
         to={sessionLink(s)}
-        className="glass group flex items-center gap-4 rounded-2xl p-3 pr-4 transition-colors hover:bg-white/[0.07]"
+        className="glass group flex items-center gap-4 rounded-2xl p-3 pr-4 transition-colors hover:bg-overlay/[0.07]"
       >
         <span className={cn('grid size-11 shrink-0 place-items-center rounded-xl bg-linear-to-br', v.gradient)}>
           <Icon className="size-5 text-white" />

@@ -41,7 +41,7 @@ export function CountdownTimer({
       aria-label={`${label}: ${seconds} seconds`}
     >
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="oklch(1 0 0 / 10%)" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="currentColor" className="text-overlay/10" strokeWidth={stroke} fill="none" />
         <circle
           cx={size / 2}
           cy={size / 2}
