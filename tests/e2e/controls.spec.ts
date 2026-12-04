@@ -51,7 +51,7 @@ test.describe('lobby and host controls', () => {
     await expect(h.getByRole('heading', { name: 'E2E Controls' })).toBeVisible()
     await expect(h.getByRole('img', { name: 'QR code to join the game' })).toBeVisible()
     await expect(h.getByRole('button', { name: new RegExp(`/join\\?pin=${pin}`) })).toBeVisible()
-    await expect(h.getByText('3 rounds')).toBeVisible()
+    await expect(h.getByText('3 questions')).toBeVisible()
     await expect(h.getByText('Waiting for players…')).toBeVisible()
     await expect(h.getByRole('button', { name: 'Start game' })).toBeDisabled()
 

@@ -83,7 +83,7 @@ test.describe('game setup options', () => {
       speedBonus: false,
       shuffle: true,
     })
-    await expectChips(h, ['2 rounds', '60s per round', '2 teams', 'Live scores'])
+    await expectChips(h, ['2 questions', '60s per question', '2 teams', 'Live scores'])
     const ava = await joinAsPlayer(browser, pin, 'Ava Team')
     const ben = await joinAsPlayer(browser, pin, 'Ben Team')
     // Players are dealt into teams in the order they join.
@@ -140,7 +140,7 @@ test.describe('game setup options', () => {
       liveVoteBars: false,
       lateJoin: false,
     })
-    await expectChips(h, ['1 round', '10s per round', 'Solo play', 'Scores at the end'])
+    await expectChips(h, ['1 question', '10s per question', 'Solo play', 'Scores at the end'])
     const ava = await joinAsPlayer(browser, pin, 'Ava Clock')
     const ben = await joinAsPlayer(browser, pin, 'Ben Clock')
     await startGame(h, [ava, ben])
@@ -187,7 +187,7 @@ test.describe('game setup options', () => {
   test('Would You Rather: live vote bars and scores after each reveal (the defaults)', async ({ browser }) => {
     const { context: hc, page: h } = await openAsHost(browser, host)
     const { sessionId, pin } = await createGame(h, 'would-you-rather', { rounds: 'min', durationSeconds: 60 })
-    await expectChips(h, ['1 round', 'Scores after reveals'])
+    await expectChips(h, ['1 question', 'Scores after reveals'])
     const ava = await joinAsPlayer(browser, pin, 'Ava Bars')
     const ben = await joinAsPlayer(browser, pin, 'Ben Bars')
     await startGame(h, [ava, ben])
@@ -236,7 +236,7 @@ test.describe('game setup options', () => {
   test("Two Truths and a Lie with the pack's statements: no writing, everyone votes", async ({ browser }) => {
     const { context: hc, page: h } = await openAsHost(browser, host)
     const { pin } = await createGame(h, 'two-truths-and-a-lie', { playerStatements: false, rounds: 'min', durationSeconds: 60 })
-    await expectChips(h, ['1 round', '60s per round'])
+    await expectChips(h, ['1 question', '60s per question'])
     const ava = await joinAsPlayer(browser, pin, 'Ava Pack')
     const ben = await joinAsPlayer(browser, pin, 'Ben Pack')
     await startGame(h, [ava, ben])

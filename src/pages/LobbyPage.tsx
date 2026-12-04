@@ -103,8 +103,8 @@ function HostLobby({ sessionId }: { sessionId: string }) {
           <QRCodeDisplay url={url} size={200} />
           <div className="flex flex-wrap justify-center gap-2 text-xs">
             {[
-              s.mode.engine === 'lie' && s.settings.use_player_submissions ? `${Math.round(s.settings.submission_seconds / 60)} min to write` : `${s.settings.rounds} round${s.settings.rounds === 1 ? '' : 's'}`,
-              `${s.settings.duration_seconds}s per round`,
+              s.mode.engine === 'lie' && s.settings.use_player_submissions ? `${Math.round(s.settings.submission_seconds / 60)} min to write` : `${s.settings.rounds} question${s.settings.rounds === 1 ? '' : 's'}`,
+              `${s.settings.duration_seconds}s per question`,
               s.settings.teams ? `${s.settings.teams} teams` : 'Solo play',
               { always: 'Live scores', after_reveal: 'Scores after reveals', end: 'Scores at the end' }[s.settings.leaderboard],
             ].map((chip) => (

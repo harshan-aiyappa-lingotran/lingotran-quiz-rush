@@ -231,18 +231,18 @@ export default function GameModePage() {
           ) : null}
           {(!isLie || !draft.use_player_submissions) && (
             <SliderRow
-              label="Rounds"
+              label="Number of questions"
               value={Math.min(draft.rounds, maxRounds)}
               min={1}
               max={maxRounds}
               step={1}
               format={(n) => `${n}`}
-              spoken={(n) => `${n} round${n === 1 ? '' : 's'}`}
+              spoken={(n) => `${n} question${n === 1 ? '' : 's'}`}
               onChange={(v) => set('rounds', v)}
             />
           )}
           <SliderRow
-            label="Time per round"
+            label="Time per question"
             value={draft.duration_seconds}
             min={5}
             max={120}

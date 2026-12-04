@@ -92,7 +92,7 @@ test.describe('full game in the browser', () => {
     await host.goto('/games/this-or-that')
     const create = host.getByRole('button', { name: 'Create game & open lobby' })
     await expect(create).toBeEnabled() // a pack is selected once packs load
-    const rounds = host.getByRole('slider', { name: 'Rounds', exact: true })
+    const rounds = host.getByRole('slider', { name: 'Number of questions', exact: true })
     await rounds.focus()
     await rounds.press('Home')
     await expect(rounds).toHaveAttribute('aria-valuenow', '1')

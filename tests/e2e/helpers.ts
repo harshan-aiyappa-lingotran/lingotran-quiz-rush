@@ -213,7 +213,7 @@ export interface GameOptions {
   shortWriting?: boolean
   /** Get-ready countdown in seconds (overrides keepGetReady). */
   readSeconds?: number
-  /** Time per round in seconds: 5, 10, … 120. */
+  /** Time per question in seconds: 5, 10, … 120. */
   durationSeconds?: number
   leaderboard?: 'Always visible' | 'After each reveal' | 'Only at the end'
   teams?: 'Individual play' | '2 teams' | '3 teams' | '4 teams'
@@ -252,11 +252,11 @@ export async function createGame(page: Page, modeId: string, o: GameOptions = {}
   if (o.title) await page.getByLabel('Game title').fill(o.title)
   if (o.playerStatements !== undefined) await setSwitch(page, 'Players write their own statements', o.playerStatements)
   if (o.rounds !== undefined) {
-    if (o.rounds === 'max') await setSlider(page, 'Rounds', 'End')
-    else await setSlider(page, 'Rounds', 'Home', o.rounds === 'min' ? 0 : o.rounds - 1)
+    if (o.rounds === 'max') await setSlider(page, 'Number of questions', 'End')
+    else await setSlider(page, 'Number of questions', 'Home', o.rounds === 'min' ? 0 : o.rounds - 1)
   }
   if (o.shortWriting) await setSlider(page, 'Writing time', 'Home')
-  if (o.durationSeconds !== undefined) await setSlider(page, 'Time per round', 'Home', (o.durationSeconds - 5) / 5)
+  if (o.durationSeconds !== undefined) await setSlider(page, 'Time per question', 'Home', (o.durationSeconds - 5) / 5)
   if (o.readSeconds !== undefined) {
     await setSlider(page, 'Get-ready time', 'Home', o.readSeconds)
   } else if (!o.keepGetReady) {
