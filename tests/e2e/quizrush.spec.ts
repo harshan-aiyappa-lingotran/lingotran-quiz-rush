@@ -43,8 +43,11 @@ async function deleteTestHosts() {
   const admin = createClient(SUPABASE_URL!, SERVICE_KEY!, { auth: { persistSession: false, autoRefreshToken: false } })
   const { data, error } = await admin.auth.admin.listUsers({ perPage: 1000 })
   if (error) throw error
+  // This run's host, plus leftovers older than 2 hours — never another run still in progress.
+  const cutoff = Date.now() - 2 * 3600_000
   for (const u of data.users) {
-    if (u.email?.startsWith(EMAIL_PREFIX)) await admin.auth.admin.deleteUser(u.id)
+    const stale = u.email?.startsWith(EMAIL_PREFIX) && Date.parse(u.created_at) < cutoff
+    if (u.email === hostEmail || stale) await admin.auth.admin.deleteUser(u.id)
   }
 }
 
@@ -89,7 +92,7 @@ test.describe('full game in the browser', () => {
     await host.goto('/games/this-or-that')
     const create = host.getByRole('button', { name: 'Create game & open lobby' })
     await expect(create).toBeEnabled() // a pack is selected once packs load
-    const rounds = host.locator('[aria-label="Rounds"] [role="slider"]')
+    const rounds = host.getByRole('slider', { name: 'Rounds', exact: true })
     await rounds.focus()
     await rounds.press('Home')
     await expect(rounds).toHaveAttribute('aria-valuenow', '1')
