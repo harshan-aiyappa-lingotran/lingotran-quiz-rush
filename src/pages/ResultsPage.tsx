@@ -1,0 +1,184 @@
+import { useCallback, useMemo } from 'react'
+import { motion } from 'framer-motion'
+import { BarChart3, Clock, Gamepad2, LayoutDashboard, RotateCcw, Target, Users } from 'lucide-react'
+import { Link, useParams } from 'react-router'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Button } from '@/components/ui/button'
+import { QuizRushMark, PoweredByLingotran } from '@/components/BrandLogo'
+import { ConfettiCelebration } from '@/components/ConfettiCelebration'
+import { ErrorPanel, PageLoader } from '@/components/Feedback'
+import { LiveLeaderboard, TeamLeaderboard } from '@/components/LiveLeaderboard'
+import { PlayerAvatar } from '@/components/PlayerAvatar'
+import { WinnerPodium } from '@/components/WinnerPodium'
+import { getSessionResults } from '@/data/player'
+import { loadCredentials } from '@/data/playerStorage'
+import { ordinal } from '@/game/engine'
+import { useSessionSignals } from '@/hooks/useSessionSignals'
+
+export default function ResultsPage() {
+  const { sessionId = '' } = useParams()
+  const queryClient = useQueryClient()
+  const creds = useMemo(() => loadCredentials(sessionId), [sessionId])
+  const { data, error, isLoading, refetch } = useQuery({
+    queryKey: ['results', sessionId],
+    queryFn: () => getSessionResults(sessionId),
+    refetchInterval: (q) => (q.state.data?.ready ? false : 5_000),
+  })
+  const onSignal = useCallback(() => void queryClient.invalidateQueries({ queryKey: ['results', sessionId] }), [queryClient, sessionId])
+  useSessionSignals(sessionId, onSignal, !data?.ready)
+
+  if (isLoading) return <PageLoader label="Tallying the scores…" />
+  if (error || !data) {
+    return (
+      <div className="grid min-h-dvh place-items-center p-6">
+        <ErrorPanel message={error?.message ?? 'Results not found'} onRetry={() => void refetch()} />
+      </div>
+    )
+  }
+
+  const s = data.session
+  if (!data.ready) {
+    return (
+      <div className="grid min-h-dvh place-items-center p-6 text-center">
+        <div className="glass flex max-w-md flex-col items-center gap-3 rounded-3xl p-8">
+          <span className="text-5xl">⏳</span>
+          <h1 className="text-2xl font-black">The game is still on!</h1>
+          <p className="text-muted-foreground">Final results appear here the moment {s.title} ends.</p>
+          {creds && (
+            <Button asChild className="bg-brand-gradient text-white">
+              <Link to={`/play/${sessionId}`}>Back to the game</Link>
+            </Button>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  const standings = data.standings ?? []
+  const me = creds ? standings.find((e) => e.player_id === creds.playerId) : undefined
+  const winner = standings[0]
+  const stats = data.stats
+  const duration =
+    s.started_at && s.ended_at ? Math.max(1, Math.round((Date.parse(s.ended_at) - Date.parse(s.started_at)) / 60000)) : null
+
+  return (
+    <div className="flex min-h-dvh flex-col gap-10 px-4 py-6 md:px-10">
+      {standings.length > 0 && <ConfettiCelebration pieces={120} />}
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <QuizRushMark />
+        <p className="text-sm font-semibold text-muted-foreground">
+          {s.mode.name}
+          {s.end_reason === 'cancelled' ? ' · cancelled' : s.end_reason === 'expired' ? ' · expired' : ''}
+        </p>
+      </header>
+
+      <section className="flex flex-col items-center gap-3 text-center">
+        <motion.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="text-sm font-bold tracking-[0.3em] text-electric uppercase">
+          Final results
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 14 }}
+          className="text-4xl font-black md:text-6xl"
+        >
+          {winner && winner.score > 0 ? (
+            <>
+              🏆 <span className="text-gradient">{winner.nickname}</span> wins!
+            </>
+          ) : (
+            s.title
+          )}
+        </motion.h1>
+        {me && (
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }} className="glass rounded-full px-5 py-2 text-lg font-bold">
+            You finished {ordinal(me.rank)} with {me.score.toLocaleString()} points
+          </motion.p>
+        )}
+      </section>
+
+      {standings.length > 0 ? (
+        <WinnerPodium entries={standings} highlightId={creds?.playerId} />
+      ) : (
+        <p className="text-center text-muted-foreground">No players took part in this game.</p>
+      )}
+
+      <div className="mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-2">
+        <div className="flex flex-col gap-6">
+          {data.awards && data.awards.length > 0 && (
+            <section aria-labelledby="awards-heading">
+              <h2 id="awards-heading" className="mb-3 text-sm font-bold tracking-widest text-muted-foreground uppercase">
+                Fun awards
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {data.awards.map((a, i) => (
+                  <motion.div
+                    key={a.key}
+                    initial={{ opacity: 0, rotateY: 90 }}
+                    animate={{ opacity: 1, rotateY: 0 }}
+                    transition={{ delay: 1.8 + i * 0.15, type: 'spring', stiffness: 200, damping: 18 }}
+                    style={{ transformPerspective: 800 }}
+                    className="glass flex items-center gap-3 rounded-2xl p-4"
+                  >
+                    <span className="text-4xl" aria-hidden>
+                      {a.emoji}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-black">{a.title}</p>
+                      <p className="flex items-center gap-1.5 truncate text-sm">
+                        <PlayerAvatar avatar={a.player.avatar} size="xs" /> {a.player.nickname}
+                      </p>
+                      <p className="text-xs text-muted-foreground">{a.value}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </section>
+          )}
+          {stats && (
+            <section className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Game statistics">
+              {[
+                { icon: Users, label: 'Players', value: stats.players },
+                { icon: Gamepad2, label: 'Rounds', value: stats.rounds_played },
+                { icon: Target, label: 'Participation', value: `${stats.participation_rate}%` },
+                duration ? { icon: Clock, label: 'Minutes', value: duration } : { icon: BarChart3, label: 'Answers', value: stats.answers },
+              ].map(({ icon: Icon, label, value }) => (
+                <div key={label} className="glass flex flex-col items-center gap-1 rounded-2xl p-4 text-center">
+                  <Icon className="size-5 text-electric" />
+                  <span className="text-2xl font-black tabular-nums">{value}</span>
+                  <span className="text-xs text-muted-foreground">{label}</span>
+                </div>
+              ))}
+            </section>
+          )}
+          {data.team_standings && data.team_standings.length > 0 && <TeamLeaderboard teams={data.team_standings} />}
+        </div>
+        <LiveLeaderboard entries={standings} highlightId={creds?.playerId} limit={50} title="Final standings" />
+      </div>
+
+      <footer className="mt-auto flex flex-col items-center gap-4">
+        <div className="flex flex-wrap justify-center gap-3">
+          {data.is_host ? (
+            <>
+              <Button asChild className="bg-brand-gradient text-white">
+                <Link to={`/games/${s.mode.id}`}>
+                  <RotateCcw className="size-4" /> Host again
+                </Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link to="/dashboard">
+                  <LayoutDashboard className="size-4" /> Dashboard
+                </Link>
+              </Button>
+            </>
+          ) : (
+            <Button asChild className="bg-brand-gradient text-white">
+              <Link to="/join">Join another game</Link>
+            </Button>
+          )}
+        </div>
+        <PoweredByLingotran />
+      </footer>
+    </div>
+  )
+}

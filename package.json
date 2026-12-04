@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vitest run tests/integration",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "db:push": "supabase db push"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

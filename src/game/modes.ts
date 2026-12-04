@@ -132,3 +132,16 @@ export const ANSWER_COLORS = [
   { bg: 'bg-game-amber', ring: 'ring-game-amber', text: 'text-game-amber', label: 'C' },
   { bg: 'bg-game-mint', ring: 'ring-game-mint', text: 'text-game-mint', label: 'D' },
 ] as const
+
+/**
+ * Static copy of the built-in catalogue (mirrors the seed migration) used as
+ * placeholder data on public pages before / without a database round trip.
+ */
+export const BUILT_IN_MODES: import('@/data/types').GameMode[] = [
+  { id: 'would-you-rather', name: 'Would You Rather?', tagline: 'Two choices. One room. Endless debate.', description: 'Players pick between two dilemmas and watch the room split in real time. No right answers — just great conversations.', engine: 'poll', priority: 1, default_settings: {}, is_enabled: true, sort_order: 1 },
+  { id: 'this-or-that', name: 'This or That', tagline: 'Fast picks. Instant vibes.', description: 'Rapid-fire A/B choices with a ticking clock. Discover what your group has in common in seconds.', engine: 'poll', priority: 1, default_settings: {}, is_enabled: true, sort_order: 2 },
+  { id: 'two-truths-and-a-lie', name: 'Two Truths and a Lie', tagline: 'Spot the fib. Fool your friends.', description: 'Everyone writes three statements about themselves — one is a lie. The room votes, then the truth comes out.', engine: 'lie', priority: 1, default_settings: {}, is_enabled: true, sort_order: 3 },
+  { id: 'rapid-fire', name: 'Rapid Fire', tagline: 'Think fast. Score big.', description: 'Multiple-choice questions against the clock. Correct answers score, quick answers score more.', engine: 'quiz', priority: 1, default_settings: {}, is_enabled: true, sort_order: 4 },
+  { id: 'who-am-i', name: 'Who Am I?', tagline: 'Clue by clue, crack the identity.', description: 'Clues unlock one at a time. Guess early for bonus points — but you only get a few tries.', engine: 'clues', priority: 2, default_settings: {}, is_enabled: true, sort_order: 5 },
+  { id: 'guess-the-emoji', name: 'Guess the Emoji', tagline: 'Decode the emoji. Type the answer.', description: 'A string of emoji hides a movie, phrase or idiom. Type your guess — speed earns bonus points.', engine: 'guess', priority: 2, default_settings: {}, is_enabled: true, sort_order: 6 },
+]

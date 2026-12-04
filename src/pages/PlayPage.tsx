@@ -1,0 +1,185 @@
+import { useEffect, useMemo } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Navigate, useNavigate, useParams } from 'react-router'
+import { ConfettiCelebration } from '@/components/ConfettiCelebration'
+import { CountdownTimer, GetReadyCountdown } from '@/components/CountdownTimer'
+import { PageLoader } from '@/components/Feedback'
+import { LiveLeaderboard } from '@/components/LiveLeaderboard'
+import { PlayerAvatar } from '@/components/PlayerAvatar'
+import { ResultReveal } from '@/components/ResultReveal'
+import { loadCredentials } from '@/data/playerStorage'
+import type { GameState, PlayerCredentials } from '@/data/types'
+import { deriveStage, hasAnswered, ordinal } from '@/game/engine'
+import { PlayerRound } from '@/game/rounds/PlayerRound'
+import { SubmissionForm } from '@/game/rounds/SubmissionForm'
+import { useLiveGame } from '@/hooks/useLiveGame'
+import { useServerNow } from '@/hooks/useNow'
+import { ConnectionPill, PlayerAccessError } from './LobbyPage'
+
+export default function PlayPage() {
+  const { sessionId = '' } = useParams()
+  const creds = useMemo(() => loadCredentials(sessionId), [sessionId])
+  if (!creds) return <Navigate to="/join" replace />
+  return <PlayerGame sessionId={sessionId} creds={creds} />
+}
+
+function PlayerGame({ sessionId, creds }: { sessionId: string; creds: PlayerCredentials }) {
+  const navigate = useNavigate()
+  const { state, error, connected, hostOnline, refetch } = useLiveGame(sessionId, 'player', creds)
+  const now = useServerNow(250)
+
+  const status = state?.session.status
+  useEffect(() => {
+    if (status === 'created' || status === 'waiting') navigate(`/lobby/${sessionId}`, { replace: true })
+    if (status === 'completed') {
+      const t = window.setTimeout(() => navigate(`/results/${sessionId}`, { replace: true }), 1200)
+      return () => window.clearTimeout(t)
+    }
+  }, [status, sessionId, navigate])
+
+  if (error) return <PlayerAccessError error={error} sessionId={sessionId} onRetry={refetch} />
+  if (!state?.me) return <PageLoader label="Getting you back in the game…" />
+
+  const stage = deriveStage(state, now)
+  const me = state.me
+  const round = state.round
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      {/* Player status bar */}
+      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-white/5 bg-background/80 px-4 py-2.5 backdrop-blur-xl">
+        <PlayerAvatar avatar={me.avatar} size="sm" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-bold">{me.nickname}</p>
+          <p className="text-xs text-muted-foreground">
+            {state.session.phase === 'rounds' && round ? `Round ${round.index}/${state.session.round_count}` : state.session.mode.name}
+            {me.rank ? ` · ${ordinal(me.rank)} place` : ''}
+          </p>
+        </div>
+        <motion.span
+          key={me.score}
+          initial={{ scale: 1.5, color: 'var(--color-game-amber)' }}
+          animate={{ scale: 1, color: 'var(--color-foreground)' }}
+          className="text-xl font-black tabular-nums"
+          aria-label={`${me.score} points`}
+        >
+          {me.score.toLocaleString()}
+        </motion.span>
+        <ConnectionPill connected={connected} />
+      </header>
+
+      {!hostOnline && connected && stage !== 'completed' && (
+        <p className="bg-warning/15 px-4 py-1.5 text-center text-xs font-semibold text-warning">
+          The host's screen is offline — the game continues on the server clock.
+        </p>
+      )}
+
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-5">
+        {stage === 'answering' && round && round.kind === 'question' && round.ends_at && (
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-semibold text-muted-foreground">
+              {round.answered_count}/{round.eligible_count} answered
+            </p>
+            <CountdownTimer endsAt={round.ends_at} totalSeconds={round.duration_seconds} pausedAt={state.session.paused_at} size={64} />
+          </div>
+        )}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${stage}-${round?.id ?? state.session.phase}-${hasAnswered(round)}`}
+            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+            className="flex flex-col gap-5"
+          >
+            <StageView state={state} creds={creds} stage={stage} />
+          </motion.div>
+        </AnimatePresence>
+      </main>
+    </div>
+  )
+}
+
+function StageView({ state, creds, stage }: { state: GameState; creds: PlayerCredentials; stage: ReturnType<typeof deriveStage> }) {
+  const round = state.round
+  switch (stage) {
+    case 'submissions':
+      return <SubmissionForm state={state} creds={creds} />
+    case 'get_ready':
+      return <GetReadyCountdown opensAt={round!.opens_at!} title={`Round ${round!.index}`} />
+    case 'answering':
+      return <PlayerRound state={state} creds={creds} />
+    case 'revealed':
+      return <RevealView state={state} />
+    case 'paused':
+      return (
+        <div className="glass flex flex-col items-center gap-3 rounded-3xl py-14 text-center">
+          <motion.span animate={{ scale: [1, 1.15, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="text-6xl">
+            ⏸️
+          </motion.span>
+          <h2 className="text-2xl font-black">Paused</h2>
+          <p className="text-muted-foreground">Hang tight — the host will resume shortly.</p>
+        </div>
+      )
+    case 'completed':
+      return (
+        <div className="flex flex-col items-center gap-3 py-14 text-center">
+          <ConfettiCelebration />
+          <span className="text-6xl">🏁</span>
+          <h2 className="text-3xl font-black">That's a wrap!</h2>
+          <p className="text-muted-foreground">Loading the final results…</p>
+        </div>
+      )
+    default:
+      return (
+        <div className="flex flex-col items-center gap-3 py-14 text-center">
+          <motion.span animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 2 }} className="text-6xl">
+            👀
+          </motion.span>
+          <h2 className="text-2xl font-black">Eyes on the host screen</h2>
+          <p className="text-muted-foreground">The next round is coming up…</p>
+        </div>
+      )
+  }
+}
+
+function RevealView({ state }: { state: GameState }) {
+  const round = state.round!
+  const points = round.my_points ?? 0
+  const scored = points > 0
+  const big = scored && round.results?.type !== 'poll' && round.results?.type !== 'discussion'
+  return (
+    <>
+      {big && <ConfettiCelebration pieces={70} />}
+      {round.kind === 'question' && (
+        <motion.div
+          initial={{ scale: 0.4, opacity: 0, rotate: -8 }}
+          animate={{ scale: 1, opacity: 1, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 14 }}
+          className={
+            scored
+              ? 'bg-brand-gradient rounded-3xl p-5 text-center text-white shadow-xl shadow-violet/30'
+              : 'glass rounded-3xl p-5 text-center'
+          }
+        >
+          <p className="text-4xl font-black">{scored ? `+${points}` : round.is_mine ? '🎭' : '+0'}</p>
+          <p className="font-semibold opacity-90">
+            {round.is_mine
+              ? scored
+                ? 'Your statements kept them guessing!'
+                : 'They saw right through you 😄'
+              : scored
+                ? round.results?.type === 'poll'
+                  ? 'Thanks for voting!'
+                  : 'Nice one!'
+                : round.mine
+                  ? 'Not this time — keep going!'
+                  : 'You missed this one — no penalty!'}
+          </p>
+        </motion.div>
+      )}
+      <ResultReveal round={round} size="md" />
+      {state.leaderboard && <LiveLeaderboard entries={state.leaderboard} highlightId={state.me?.id} limit={5} title="Top players" />}
+    </>
+  )
+}
